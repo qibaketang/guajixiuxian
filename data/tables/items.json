@@ -1,0 +1,40 @@
+{
+	"pill_heal_small": {
+		"name": "回气丹",
+		"type": "consumable",
+		"quality": 0,
+		"price": 50,
+		"heal_ratio": 0.3,
+		"desc": "服用后恢复 30% 气血上限。战斗中可以使用，一回合限用一枚。"
+	},
+	"rune_attack": {
+		"name": "灵纹·锐金",
+		"type": "permanent",
+		"quality": 1,
+		"price": 300,
+		"price_growth": 1.6,
+		"max_level": 30,
+		"atk_add": 40,
+		"desc": "刻入兵器的永久灵纹，每级攻击 +40。每买一级价格涨到 1.6 倍。"
+	},
+	"rune_defense": {
+		"name": "灵纹·厚土",
+		"type": "permanent",
+		"quality": 1,
+		"price": 300,
+		"price_growth": 1.6,
+		"max_level": 30,
+		"def_add": 8,
+		"desc": "刻入护体的永久灵纹，每级防御 +8。每买一级价格涨到 1.6 倍。"
+	},
+	"rune_vitality": {
+		"name": "灵纹·生气",
+		"type": "permanent",
+		"quality": 1,
+		"price": 400,
+		"price_growth": 1.6,
+		"max_level": 30,
+		"hp_add": 300,
+		"desc": "温养气血的永久灵纹，每级气血上限 +300。每买一级价格涨到 1.6 倍。"
+	}
+}

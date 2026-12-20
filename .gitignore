@@ -1,0 +1,20 @@
+# Godot 4 keeps import metadata alongside the source assets.
+/.godot/
+/.import/
+/export_credentials.cfg
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.pck
+*.exe
+*.zip
+Thumbs.db
+.DS_Store
+/.vscode/
+/.idea/

@@ -1,0 +1,140 @@
+extends "res://tests/outfit_ui.gd"
+const REGION="realm_forest"
+
+func journal():
+	assert(view.get_child(-1) is ColorRect)
+	return view.get_child(-1).get_child(-1)
+
+func run():
+	if not OS.get_environment("APPDATA").ends_with("JournalDesk"):
+		quit(2)
+		return
+	prefs=root.get_node("SettingsManager")
+	prefs.interface_motion=false
+	db=root.get_node("DataDB")
+	view=load("res://main.tscn").instantiate()
+	root.add_child(view)
+	view.set_process(false)
+	await frames(3)
+	view.start(2,true)
+	g=view.g
+	sim=view.sim
+	view.report()
+	await frames(4)
+	assert(journal().back.has_focus())
+	await hit(journal().tabs[2])
+	assert(journal().last_event.is_empty() and journal().site_buttons.realm_abyss.disabled)
+	await hit(journal().tabs[3])
+	assert(journal().estimates.size()==1)
+	await hit(journal().back)
+	stock()
+	var plans=load("res://core/systems/outfit.gd")
+	g.auto_breakthrough=false
+	g.item_counts.pill_heal_small=4
+	sim.r.root="木"
+	sim.rng.seed=925711
+	sim.refresh()
+	assert(plans.store(sim,"挑战"))
+	assert(plans.apply(sim,plans.pairing(sim,"rain")))
+	assert(plans.store(sim,"静修"))
+	assert(plans.apply(sim,plans.read_preset(sim,"挑战")))
+	view.enter(REGION,false)
+	sim.advance(12)
+	var m=sim.battle()
+	m.level=1000
+	m.best=999
+	m.target=m.level
+	m.retry=0
+	sim.spawn(REGION,m)
+	for i in 120:
+		sim.advance(1)
+		if m.turn==0: break
+	assert(sim.journal.latest(REGION).level==1000)
+	view.refresh()
+	await shot("交锋-自动进度")
+	await hit(view.activity)
+	var desk=journal()
+	assert(desk.page==1 and desk.live.size()==13)
+	await shot("修行录-实时交锋")
+	await hit(desk.tabs[0])
+	assert(desk.live[0].text!="")
+	await shot("修行录-本次收益")
+	await hit(desk.tabs[2])
+	assert(desk.last_event.level==1000)
+	await shot("修行录-关卡复盘")
+	var before=g.to_dict().duplicate(true)
+	var original_state=sim.rng.state
+	await hit(desk.tabs[3])
+	await hit(desk.samples[1])
+	assert(desk.choice=="静修")
+	await shot("修行录-试阵")
+	await gray_check("修行录-试阵灰阶")
+	await hit(find_button("限次挑战",desk))
+	assert(desk.is_trial)
+	await hit(desk.samples[3])
+	await hit(find_button("重新试阵",desk))
+	assert(g.to_dict()==before and original_state==sim.rng.state)
+	await hit(find_button("搭配预设",desk))
+	await frames(4)
+	assert(view.page=="搭配" and view.outfit.selected=="挑战")
+	await hit(view.outfit.close_button)
+	assert(view.page=="交锋")
+	print("JOURNAL PASS empty, live, gate or loss, 12 trials, read-only comparison, preset return")
+	for dim in prefs.get_resolutions():
+		if DisplayServer.get_name()!="headless": root.size=dim
+		await frames(4)
+		await hit(find_button("关卡复盘"))
+		await shot("复盘-"+str(dim.x))
+		await hit(journal().tabs[3])
+		await hit(journal().site_buttons.realm_mountain)
+		assert(journal().location=="realm_mountain")
+		await shot("试阵-"+str(dim.x))
+		await hit(journal().back)
+		view.trial_preview(REGION)
+		await frames(3)
+		var shade=view.get_child(-1)
+		await hit(find_button("搭配试阵",shade))
+		await frames(4)
+		assert(journal().is_trial and journal().location==REGION)
+		await shot("挑战试阵-"+str(dim.x))
+		await hit(journal().back)
+		await frames(4)
+		assert(find_button("暂不挑战",view.get_child(-1)).has_focus())
+		await hit(find_button("暂不挑战",view.get_child(-1)))
+		assert(sim.r.spent==0)
+		print("JOURNAL PASS challenge return, no charges ",dim)
+	view.show_page("秘境")
+	view.trial_preview("realm_ravine")
+	await frames(4)
+	await hit(find_button("搭配试阵",view.get_child(-1)))
+	await frames(4)
+	await hit(find_button("搭配预设",journal().right))
+	await frames(4)
+	assert(view.page=="搭配" and view.back_page()=="挑战预览")
+	await hit(view.outfit.tabs["属性"])
+	key(KEY_ESCAPE)
+	await frames(4)
+	assert(view.page=="秘境" and view.gallery.active=="realm_ravine" and sim.r.spent==0)
+	await hit(find_button("暂不挑战",view.get_child(-1)))
+	assert(view.challenge_return=="")
+	view.enter(REGION,true)
+	await frames(3)
+	await hit(view.activity)
+	assert(journal().tabs[3].disabled)
+	for i in 120:
+		view.previous_tick=Time.get_ticks_msec()
+		view._process(1.01)
+		if sim.r.trial=="": break
+	await frames(4)
+	assert(view.get_child(-1)==view.note and sim.r.spent==1)
+	view.report()
+	await frames(3)
+	await hit(find_button("查看复盘   ›",journal()))
+	assert(journal().last_event.trial)
+	await hit(journal().back)
+	print("JOURNAL COMPLETE trial close + replay")
+	sim=null
+	view.queue_free()
+	await frames(5)
+	await root.get_node("AudioManager").drain()
+	quit()

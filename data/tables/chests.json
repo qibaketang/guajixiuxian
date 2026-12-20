@@ -1,0 +1,955 @@
+{
+  "chest_wood": {
+    "name": "木匣",
+    "tier": 1,
+    "cap": 5,
+    "weight_top": 7,
+    "weight_near": 28,
+    "weight_far": 65,
+    "desc": "普通木匣，多是从低阶秘境里顺出来的。"
+  },
+  "chest_iron": {
+    "name": "铁匣",
+    "tier": 1,
+    "cap": 8,
+    "weight_top": 6,
+    "weight_near": 26,
+    "weight_far": 68,
+    "desc": "铁皮包角的匣子，里面往往有像样的东西。"
+  },
+  "chest_jade": {
+    "name": "玉匣",
+    "tier": 2,
+    "cap": 11,
+    "weight_top": 6,
+    "weight_near": 24,
+    "weight_far": 70,
+    "desc": "温润玉匣，隐约有灵气流转，是筑基以上秘境才有的。"
+  },
+  "chest_gold": {
+    "name": "金匣",
+    "tier": 3,
+    "cap": 14,
+    "weight_top": 5,
+    "weight_near": 20,
+    "weight_far": 75,
+    "desc": "赤金打造，匣面刻着不知名的镇物纹，非高阶秘境不得见。"
+  },
+  "chest_immortal": {
+    "name": "仙匣",
+    "tier": 3,
+    "cap": 14,
+    "weight_top": 15,
+    "weight_near": 30,
+    "weight_far": 55,
+    "desc": "传说中仙人遗落的匣子，紫气自开合间溢出。"
+  },
+  "forest0": {
+    "name": "幽林木匣",
+    "source": "realm_forest",
+    "grade": 0,
+    "pool": [
+      "weapon_forest",
+      "armor_forest",
+      "g_qingxin",
+      "spell_forest",
+      "mind_forest",
+      "hat_forest",
+      "boots_forest",
+      "ring_forest",
+      "neck_forest",
+      "artifact_forest"
+    ],
+    "trial": false
+  },
+  "forest1": {
+    "name": "青藤匣",
+    "source": "realm_forest",
+    "grade": 1,
+    "pool": [
+      "weapon_forest",
+      "armor_forest",
+      "g_qingxin",
+      "spell_forest",
+      "mind_forest",
+      "hat_forest",
+      "boots_forest",
+      "ring_forest",
+      "neck_forest",
+      "artifact_forest"
+    ],
+    "trial": false
+  },
+  "forest2": {
+    "name": "蛇纹匣",
+    "source": "realm_forest",
+    "grade": 2,
+    "pool": [
+      "weapon_forest",
+      "armor_forest",
+      "g_qingxin",
+      "spell_forest",
+      "mind_forest",
+      "hat_forest",
+      "boots_forest",
+      "ring_forest",
+      "neck_forest",
+      "artifact_forest"
+    ],
+    "trial": false
+  },
+  "forest3": {
+    "name": "碧鳞灵匣",
+    "source": "realm_forest",
+    "grade": 3,
+    "pool": [
+      "weapon_forest",
+      "armor_forest",
+      "g_qingxin",
+      "spell_forest",
+      "mind_forest",
+      "hat_forest",
+      "boots_forest",
+      "ring_forest",
+      "neck_forest",
+      "artifact_forest"
+    ],
+    "trial": false
+  },
+  "forest4": {
+    "name": "幽林蛇王匣",
+    "source": "realm_forest",
+    "grade": 4,
+    "pool": [
+      "weapon_forest",
+      "armor_forest",
+      "g_qingxin",
+      "spell_forest",
+      "mind_forest",
+      "hat_forest",
+      "boots_forest",
+      "ring_forest",
+      "neck_forest",
+      "artifact_forest"
+    ],
+    "trial": false
+  },
+  "trial_forest0": {
+    "name": "秘藏·幽林木匣",
+    "source": "realm_forest",
+    "grade": 0,
+    "pool": [
+      "weapon_trial_forest",
+      "armor_trial_forest",
+      "manual_trial_forest",
+      "spell_trial_forest",
+      "mind_trial_forest",
+      "hat_trial_forest",
+      "boots_trial_forest",
+      "ring_trial_forest",
+      "neck_trial_forest",
+      "artifact_trial_forest"
+    ],
+    "trial": true
+  },
+  "trial_forest1": {
+    "name": "秘藏·青藤匣",
+    "source": "realm_forest",
+    "grade": 1,
+    "pool": [
+      "weapon_trial_forest",
+      "armor_trial_forest",
+      "manual_trial_forest",
+      "spell_trial_forest",
+      "mind_trial_forest",
+      "hat_trial_forest",
+      "boots_trial_forest",
+      "ring_trial_forest",
+      "neck_trial_forest",
+      "artifact_trial_forest"
+    ],
+    "trial": true
+  },
+  "trial_forest2": {
+    "name": "秘藏·蛇纹匣",
+    "source": "realm_forest",
+    "grade": 2,
+    "pool": [
+      "weapon_trial_forest",
+      "armor_trial_forest",
+      "manual_trial_forest",
+      "spell_trial_forest",
+      "mind_trial_forest",
+      "hat_trial_forest",
+      "boots_trial_forest",
+      "ring_trial_forest",
+      "neck_trial_forest",
+      "artifact_trial_forest"
+    ],
+    "trial": true
+  },
+  "trial_forest3": {
+    "name": "秘藏·碧鳞灵匣",
+    "source": "realm_forest",
+    "grade": 3,
+    "pool": [
+      "weapon_trial_forest",
+      "armor_trial_forest",
+      "manual_trial_forest",
+      "spell_trial_forest",
+      "mind_trial_forest",
+      "hat_trial_forest",
+      "boots_trial_forest",
+      "ring_trial_forest",
+      "neck_trial_forest",
+      "artifact_trial_forest"
+    ],
+    "trial": true
+  },
+  "trial_forest4": {
+    "name": "秘藏·幽林蛇王匣",
+    "source": "realm_forest",
+    "grade": 4,
+    "pool": [
+      "weapon_trial_forest",
+      "armor_trial_forest",
+      "manual_trial_forest",
+      "spell_trial_forest",
+      "mind_trial_forest",
+      "hat_trial_forest",
+      "boots_trial_forest",
+      "ring_trial_forest",
+      "neck_trial_forest",
+      "artifact_trial_forest"
+    ],
+    "trial": true
+  },
+  "ravine0": {
+    "name": "涧石匣",
+    "source": "realm_ravine",
+    "grade": 0,
+    "pool": [
+      "weapon_ravine",
+      "armor_ravine",
+      "manual_ravine",
+      "spell_ravine",
+      "mind_ravine",
+      "hat_ravine",
+      "boots_ravine",
+      "ring_ravine",
+      "neck_ravine",
+      "artifact_ravine"
+    ],
+    "trial": false
+  },
+  "ravine1": {
+    "name": "寒铁匣",
+    "source": "realm_ravine",
+    "grade": 1,
+    "pool": [
+      "weapon_ravine",
+      "armor_ravine",
+      "manual_ravine",
+      "spell_ravine",
+      "mind_ravine",
+      "hat_ravine",
+      "boots_ravine",
+      "ring_ravine",
+      "neck_ravine",
+      "artifact_ravine"
+    ],
+    "trial": false
+  },
+  "ravine2": {
+    "name": "狼纹匣",
+    "source": "realm_ravine",
+    "grade": 2,
+    "pool": [
+      "weapon_ravine",
+      "armor_ravine",
+      "manual_ravine",
+      "spell_ravine",
+      "mind_ravine",
+      "hat_ravine",
+      "boots_ravine",
+      "ring_ravine",
+      "neck_ravine",
+      "artifact_ravine"
+    ],
+    "trial": false
+  },
+  "ravine3": {
+    "name": "啸月灵匣",
+    "source": "realm_ravine",
+    "grade": 3,
+    "pool": [
+      "weapon_ravine",
+      "armor_ravine",
+      "manual_ravine",
+      "spell_ravine",
+      "mind_ravine",
+      "hat_ravine",
+      "boots_ravine",
+      "ring_ravine",
+      "neck_ravine",
+      "artifact_ravine"
+    ],
+    "trial": false
+  },
+  "ravine4": {
+    "name": "断魂狼王匣",
+    "source": "realm_ravine",
+    "grade": 4,
+    "pool": [
+      "weapon_ravine",
+      "armor_ravine",
+      "manual_ravine",
+      "spell_ravine",
+      "mind_ravine",
+      "hat_ravine",
+      "boots_ravine",
+      "ring_ravine",
+      "neck_ravine",
+      "artifact_ravine"
+    ],
+    "trial": false
+  },
+  "trial_ravine0": {
+    "name": "秘藏·涧石匣",
+    "source": "realm_ravine",
+    "grade": 0,
+    "pool": [
+      "weapon_trial_ravine",
+      "armor_trial_ravine",
+      "manual_trial_ravine",
+      "spell_trial_ravine",
+      "mind_trial_ravine",
+      "hat_trial_ravine",
+      "boots_trial_ravine",
+      "ring_trial_ravine",
+      "neck_trial_ravine",
+      "artifact_trial_ravine"
+    ],
+    "trial": true
+  },
+  "trial_ravine1": {
+    "name": "秘藏·寒铁匣",
+    "source": "realm_ravine",
+    "grade": 1,
+    "pool": [
+      "weapon_trial_ravine",
+      "armor_trial_ravine",
+      "manual_trial_ravine",
+      "spell_trial_ravine",
+      "mind_trial_ravine",
+      "hat_trial_ravine",
+      "boots_trial_ravine",
+      "ring_trial_ravine",
+      "neck_trial_ravine",
+      "artifact_trial_ravine"
+    ],
+    "trial": true
+  },
+  "trial_ravine2": {
+    "name": "秘藏·狼纹匣",
+    "source": "realm_ravine",
+    "grade": 2,
+    "pool": [
+      "weapon_trial_ravine",
+      "armor_trial_ravine",
+      "manual_trial_ravine",
+      "spell_trial_ravine",
+      "mind_trial_ravine",
+      "hat_trial_ravine",
+      "boots_trial_ravine",
+      "ring_trial_ravine",
+      "neck_trial_ravine",
+      "artifact_trial_ravine"
+    ],
+    "trial": true
+  },
+  "trial_ravine3": {
+    "name": "秘藏·啸月灵匣",
+    "source": "realm_ravine",
+    "grade": 3,
+    "pool": [
+      "weapon_trial_ravine",
+      "armor_trial_ravine",
+      "manual_trial_ravine",
+      "spell_trial_ravine",
+      "mind_trial_ravine",
+      "hat_trial_ravine",
+      "boots_trial_ravine",
+      "ring_trial_ravine",
+      "neck_trial_ravine",
+      "artifact_trial_ravine"
+    ],
+    "trial": true
+  },
+  "trial_ravine4": {
+    "name": "秘藏·断魂狼王匣",
+    "source": "realm_ravine",
+    "grade": 4,
+    "pool": [
+      "weapon_trial_ravine",
+      "armor_trial_ravine",
+      "manual_trial_ravine",
+      "spell_trial_ravine",
+      "mind_trial_ravine",
+      "hat_trial_ravine",
+      "boots_trial_ravine",
+      "ring_trial_ravine",
+      "neck_trial_ravine",
+      "artifact_trial_ravine"
+    ],
+    "trial": true
+  },
+  "mountain0": {
+    "name": "山岩匣",
+    "source": "realm_mountain",
+    "grade": 0,
+    "pool": [
+      "weapon_mountain",
+      "armor_mountain",
+      "manual_mountain",
+      "spell_mountain",
+      "mind_mountain",
+      "hat_mountain",
+      "boots_mountain",
+      "ring_mountain",
+      "neck_mountain",
+      "artifact_mountain"
+    ],
+    "trial": false
+  },
+  "mountain1": {
+    "name": "玄石匣",
+    "source": "realm_mountain",
+    "grade": 1,
+    "pool": [
+      "weapon_mountain",
+      "armor_mountain",
+      "manual_mountain",
+      "spell_mountain",
+      "mind_mountain",
+      "hat_mountain",
+      "boots_mountain",
+      "ring_mountain",
+      "neck_mountain",
+      "artifact_mountain"
+    ],
+    "trial": false
+  },
+  "mountain2": {
+    "name": "地脉匣",
+    "source": "realm_mountain",
+    "grade": 2,
+    "pool": [
+      "weapon_mountain",
+      "armor_mountain",
+      "manual_mountain",
+      "spell_mountain",
+      "mind_mountain",
+      "hat_mountain",
+      "boots_mountain",
+      "ring_mountain",
+      "neck_mountain",
+      "artifact_mountain"
+    ],
+    "trial": false
+  },
+  "mountain3": {
+    "name": "山魈灵匣",
+    "source": "realm_mountain",
+    "grade": 3,
+    "pool": [
+      "weapon_mountain",
+      "armor_mountain",
+      "manual_mountain",
+      "spell_mountain",
+      "mind_mountain",
+      "hat_mountain",
+      "boots_mountain",
+      "ring_mountain",
+      "neck_mountain",
+      "artifact_mountain"
+    ],
+    "trial": false
+  },
+  "mountain4": {
+    "name": "镇山古匣",
+    "source": "realm_mountain",
+    "grade": 4,
+    "pool": [
+      "weapon_mountain",
+      "armor_mountain",
+      "manual_mountain",
+      "spell_mountain",
+      "mind_mountain",
+      "hat_mountain",
+      "boots_mountain",
+      "ring_mountain",
+      "neck_mountain",
+      "artifact_mountain"
+    ],
+    "trial": false
+  },
+  "trial_mountain0": {
+    "name": "秘藏·山岩匣",
+    "source": "realm_mountain",
+    "grade": 0,
+    "pool": [
+      "weapon_trial_mountain",
+      "armor_trial_mountain",
+      "manual_trial_mountain",
+      "spell_trial_mountain",
+      "mind_trial_mountain",
+      "hat_trial_mountain",
+      "boots_trial_mountain",
+      "ring_trial_mountain",
+      "neck_trial_mountain",
+      "artifact_trial_mountain"
+    ],
+    "trial": true
+  },
+  "trial_mountain1": {
+    "name": "秘藏·玄石匣",
+    "source": "realm_mountain",
+    "grade": 1,
+    "pool": [
+      "weapon_trial_mountain",
+      "armor_trial_mountain",
+      "manual_trial_mountain",
+      "spell_trial_mountain",
+      "mind_trial_mountain",
+      "hat_trial_mountain",
+      "boots_trial_mountain",
+      "ring_trial_mountain",
+      "neck_trial_mountain",
+      "artifact_trial_mountain"
+    ],
+    "trial": true
+  },
+  "trial_mountain2": {
+    "name": "秘藏·地脉匣",
+    "source": "realm_mountain",
+    "grade": 2,
+    "pool": [
+      "weapon_trial_mountain",
+      "armor_trial_mountain",
+      "manual_trial_mountain",
+      "spell_trial_mountain",
+      "mind_trial_mountain",
+      "hat_trial_mountain",
+      "boots_trial_mountain",
+      "ring_trial_mountain",
+      "neck_trial_mountain",
+      "artifact_trial_mountain"
+    ],
+    "trial": true
+  },
+  "trial_mountain3": {
+    "name": "秘藏·山魈灵匣",
+    "source": "realm_mountain",
+    "grade": 3,
+    "pool": [
+      "weapon_trial_mountain",
+      "armor_trial_mountain",
+      "manual_trial_mountain",
+      "spell_trial_mountain",
+      "mind_trial_mountain",
+      "hat_trial_mountain",
+      "boots_trial_mountain",
+      "ring_trial_mountain",
+      "neck_trial_mountain",
+      "artifact_trial_mountain"
+    ],
+    "trial": true
+  },
+  "trial_mountain4": {
+    "name": "秘藏·镇山古匣",
+    "source": "realm_mountain",
+    "grade": 4,
+    "pool": [
+      "weapon_trial_mountain",
+      "armor_trial_mountain",
+      "manual_trial_mountain",
+      "spell_trial_mountain",
+      "mind_trial_mountain",
+      "hat_trial_mountain",
+      "boots_trial_mountain",
+      "ring_trial_mountain",
+      "neck_trial_mountain",
+      "artifact_trial_mountain"
+    ],
+    "trial": true
+  },
+  "volcano0": {
+    "name": "火砂匣",
+    "source": "realm_volcano",
+    "grade": 0,
+    "pool": [
+      "weapon_volcano",
+      "armor_volcano",
+      "manual_volcano",
+      "spell_volcano",
+      "mind_volcano",
+      "hat_volcano",
+      "boots_volcano",
+      "ring_volcano",
+      "neck_volcano",
+      "artifact_volcano"
+    ],
+    "trial": false
+  },
+  "volcano1": {
+    "name": "炎玉匣",
+    "source": "realm_volcano",
+    "grade": 1,
+    "pool": [
+      "weapon_volcano",
+      "armor_volcano",
+      "manual_volcano",
+      "spell_volcano",
+      "mind_volcano",
+      "hat_volcano",
+      "boots_volcano",
+      "ring_volcano",
+      "neck_volcano",
+      "artifact_volcano"
+    ],
+    "trial": false
+  },
+  "volcano2": {
+    "name": "鸦羽匣",
+    "source": "realm_volcano",
+    "grade": 2,
+    "pool": [
+      "weapon_volcano",
+      "armor_volcano",
+      "manual_volcano",
+      "spell_volcano",
+      "mind_volcano",
+      "hat_volcano",
+      "boots_volcano",
+      "ring_volcano",
+      "neck_volcano",
+      "artifact_volcano"
+    ],
+    "trial": false
+  },
+  "volcano3": {
+    "name": "离火灵匣",
+    "source": "realm_volcano",
+    "grade": 3,
+    "pool": [
+      "weapon_volcano",
+      "armor_volcano",
+      "manual_volcano",
+      "spell_volcano",
+      "mind_volcano",
+      "hat_volcano",
+      "boots_volcano",
+      "ring_volcano",
+      "neck_volcano",
+      "artifact_volcano"
+    ],
+    "trial": false
+  },
+  "volcano4": {
+    "name": "赤阳天匣",
+    "source": "realm_volcano",
+    "grade": 4,
+    "pool": [
+      "weapon_volcano",
+      "armor_volcano",
+      "manual_volcano",
+      "spell_volcano",
+      "mind_volcano",
+      "hat_volcano",
+      "boots_volcano",
+      "ring_volcano",
+      "neck_volcano",
+      "artifact_volcano"
+    ],
+    "trial": false
+  },
+  "trial_volcano0": {
+    "name": "秘藏·火砂匣",
+    "source": "realm_volcano",
+    "grade": 0,
+    "pool": [
+      "weapon_trial_volcano",
+      "armor_trial_volcano",
+      "manual_trial_volcano",
+      "spell_trial_volcano",
+      "mind_trial_volcano",
+      "hat_trial_volcano",
+      "boots_trial_volcano",
+      "ring_trial_volcano",
+      "neck_trial_volcano",
+      "artifact_trial_volcano"
+    ],
+    "trial": true
+  },
+  "trial_volcano1": {
+    "name": "秘藏·炎玉匣",
+    "source": "realm_volcano",
+    "grade": 1,
+    "pool": [
+      "weapon_trial_volcano",
+      "armor_trial_volcano",
+      "manual_trial_volcano",
+      "spell_trial_volcano",
+      "mind_trial_volcano",
+      "hat_trial_volcano",
+      "boots_trial_volcano",
+      "ring_trial_volcano",
+      "neck_trial_volcano",
+      "artifact_trial_volcano"
+    ],
+    "trial": true
+  },
+  "trial_volcano2": {
+    "name": "秘藏·鸦羽匣",
+    "source": "realm_volcano",
+    "grade": 2,
+    "pool": [
+      "weapon_trial_volcano",
+      "armor_trial_volcano",
+      "manual_trial_volcano",
+      "spell_trial_volcano",
+      "mind_trial_volcano",
+      "hat_trial_volcano",
+      "boots_trial_volcano",
+      "ring_trial_volcano",
+      "neck_trial_volcano",
+      "artifact_trial_volcano"
+    ],
+    "trial": true
+  },
+  "trial_volcano3": {
+    "name": "秘藏·离火灵匣",
+    "source": "realm_volcano",
+    "grade": 3,
+    "pool": [
+      "weapon_trial_volcano",
+      "armor_trial_volcano",
+      "manual_trial_volcano",
+      "spell_trial_volcano",
+      "mind_trial_volcano",
+      "hat_trial_volcano",
+      "boots_trial_volcano",
+      "ring_trial_volcano",
+      "neck_trial_volcano",
+      "artifact_trial_volcano"
+    ],
+    "trial": true
+  },
+  "trial_volcano4": {
+    "name": "秘藏·赤阳天匣",
+    "source": "realm_volcano",
+    "grade": 4,
+    "pool": [
+      "weapon_trial_volcano",
+      "armor_trial_volcano",
+      "manual_trial_volcano",
+      "spell_trial_volcano",
+      "mind_trial_volcano",
+      "hat_trial_volcano",
+      "boots_trial_volcano",
+      "ring_trial_volcano",
+      "neck_trial_volcano",
+      "artifact_trial_volcano"
+    ],
+    "trial": true
+  },
+  "abyss0": {
+    "name": "潮汐匣",
+    "source": "realm_abyss",
+    "grade": 0,
+    "pool": [
+      "weapon_abyss",
+      "armor_abyss",
+      "manual_abyss",
+      "spell_abyss",
+      "mind_abyss",
+      "hat_abyss",
+      "boots_abyss",
+      "ring_abyss",
+      "neck_abyss",
+      "artifact_abyss"
+    ],
+    "trial": false
+  },
+  "abyss1": {
+    "name": "珊瑚匣",
+    "source": "realm_abyss",
+    "grade": 1,
+    "pool": [
+      "weapon_abyss",
+      "armor_abyss",
+      "manual_abyss",
+      "spell_abyss",
+      "mind_abyss",
+      "hat_abyss",
+      "boots_abyss",
+      "ring_abyss",
+      "neck_abyss",
+      "artifact_abyss"
+    ],
+    "trial": false
+  },
+  "abyss2": {
+    "name": "蛟鳞匣",
+    "source": "realm_abyss",
+    "grade": 2,
+    "pool": [
+      "weapon_abyss",
+      "armor_abyss",
+      "manual_abyss",
+      "spell_abyss",
+      "mind_abyss",
+      "hat_abyss",
+      "boots_abyss",
+      "ring_abyss",
+      "neck_abyss",
+      "artifact_abyss"
+    ],
+    "trial": false
+  },
+  "abyss3": {
+    "name": "藏海灵匣",
+    "source": "realm_abyss",
+    "grade": 3,
+    "pool": [
+      "weapon_abyss",
+      "armor_abyss",
+      "manual_abyss",
+      "spell_abyss",
+      "mind_abyss",
+      "hat_abyss",
+      "boots_abyss",
+      "ring_abyss",
+      "neck_abyss",
+      "artifact_abyss"
+    ],
+    "trial": false
+  },
+  "abyss4": {
+    "name": "归墟龙匣",
+    "source": "realm_abyss",
+    "grade": 4,
+    "pool": [
+      "weapon_abyss",
+      "armor_abyss",
+      "manual_abyss",
+      "spell_abyss",
+      "mind_abyss",
+      "hat_abyss",
+      "boots_abyss",
+      "ring_abyss",
+      "neck_abyss",
+      "artifact_abyss"
+    ],
+    "trial": false
+  },
+  "trial_abyss0": {
+    "name": "秘藏·潮汐匣",
+    "source": "realm_abyss",
+    "grade": 0,
+    "pool": [
+      "weapon_trial_abyss",
+      "armor_trial_abyss",
+      "manual_trial_abyss",
+      "spell_trial_abyss",
+      "mind_trial_abyss",
+      "hat_trial_abyss",
+      "boots_trial_abyss",
+      "ring_trial_abyss",
+      "neck_trial_abyss",
+      "artifact_trial_abyss"
+    ],
+    "trial": true
+  },
+  "trial_abyss1": {
+    "name": "秘藏·珊瑚匣",
+    "source": "realm_abyss",
+    "grade": 1,
+    "pool": [
+      "weapon_trial_abyss",
+      "armor_trial_abyss",
+      "manual_trial_abyss",
+      "spell_trial_abyss",
+      "mind_trial_abyss",
+      "hat_trial_abyss",
+      "boots_trial_abyss",
+      "ring_trial_abyss",
+      "neck_trial_abyss",
+      "artifact_trial_abyss"
+    ],
+    "trial": true
+  },
+  "trial_abyss2": {
+    "name": "秘藏·蛟鳞匣",
+    "source": "realm_abyss",
+    "grade": 2,
+    "pool": [
+      "weapon_trial_abyss",
+      "armor_trial_abyss",
+      "manual_trial_abyss",
+      "spell_trial_abyss",
+      "mind_trial_abyss",
+      "hat_trial_abyss",
+      "boots_trial_abyss",
+      "ring_trial_abyss",
+      "neck_trial_abyss",
+      "artifact_trial_abyss"
+    ],
+    "trial": true
+  },
+  "trial_abyss3": {
+    "name": "秘藏·藏海灵匣",
+    "source": "realm_abyss",
+    "grade": 3,
+    "pool": [
+      "weapon_trial_abyss",
+      "armor_trial_abyss",
+      "manual_trial_abyss",
+      "spell_trial_abyss",
+      "mind_trial_abyss",
+      "hat_trial_abyss",
+      "boots_trial_abyss",
+      "ring_trial_abyss",
+      "neck_trial_abyss",
+      "artifact_trial_abyss"
+    ],
+    "trial": true
+  },
+  "trial_abyss4": {
+    "name": "秘藏·归墟龙匣",
+    "source": "realm_abyss",
+    "grade": 4,
+    "pool": [
+      "weapon_trial_abyss",
+      "armor_trial_abyss",
+      "manual_trial_abyss",
+      "spell_trial_abyss",
+      "mind_trial_abyss",
+      "hat_trial_abyss",
+      "boots_trial_abyss",
+      "ring_trial_abyss",
+      "neck_trial_abyss",
+      "artifact_trial_abyss"
+    ],
+    "trial": true
+  },
+  "starter": {
+    "name": "山门赠礼",
+    "source": "realm_forest",
+    "pool": [
+      "weapon_forest"
+    ],
+    "grade": 0
+  }
+}

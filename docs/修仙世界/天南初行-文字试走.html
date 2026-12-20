@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>天南初行 · 云海归途文字示意</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123735;--soft:#466560;--pine:#126655;--dark:#092f32;--ash:#c7d4c6;--gold:#855119;--paper:#fcfbf3;--serif:"STKaiti","KaiTi","FangSong","Noto Serif SC",serif}
+body{margin:0;color:var(--ink);font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;background:linear-gradient(135deg,#eef3e8 5%,#e6efea 55%,#f4f0de)}
+button{font:inherit;cursor:pointer;line-height:1.45;padding:10px 19px;background:transparent;border:1px solid #a3bbae;color:var(--ink);border-radius:6px;min-height:44px;transition:background-color .16s}
+button:hover:not(:disabled){color:#11554c;border-color:var(--pine);background:#e1f1e8}
+button:focus-visible,summary:focus-visible{outline:3px solid #d98925;outline-offset:4px}
+button:disabled{cursor:default;color:#637674;background:#edf0ea;border-color:#cfd7d1}
+.mainbtn{background:#0c6054;border-color:#0c6054;color:white;font-weight:600}
+.mainbtn:hover:not(:disabled){background:#144b44;color:white}
+a{color:var(--pine);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong.big{font-family:var(--serif);font-weight:600;line-height:1.28}
+h1{font-size:clamp(34px,3.8vw,51px);letter-spacing:.08em}
+h2{font-size:clamp(26px,3.1vw,36px);letter-spacing:.03em}
+h3{font-size:24px}
+.wrap{width:min(1160px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 18px;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:17px}
+.seal{writing-mode:vertical-rl;color:#fff8dc;background:#a33c2a;letter-spacing:3px;padding:7px 3px 4px;font:20px/1.3 var(--serif);border:3px double #f6d5a0;border-radius:6px}
+.lead{color:var(--soft);font-size:14px;letter-spacing:.1em;margin-top:4px}
+.scenarios,.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scenarios button{padding:9px 14px;font-size:15px}
+.scenarios button[aria-pressed=true]{background:#d9e8df;border:1px solid #658e81;color:#0b5749;box-shadow:inset 0 -2px 0 #5a9181}
+.panel{border:1px solid #b1c8b9;background:var(--paper);box-shadow:0 18px 55px #103e3510;border-radius:9px;overflow:hidden}
+.status{color:#eff8e8;background:#0b3738;display:flex;gap:20px;padding:15px 29px;align-items:center;justify-content:space-between;border-bottom:2px solid #c9a569;flex-wrap:wrap}
+.status b{font:600 23px/1.35 var(--serif);color:#ffdfa3}
+.status button{border-color:#b2be9b;color:#faedd3;font-size:15px}
+.status span{color:#d1e9dc;font-size:14px}
+.status div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:100%;background:#74e0c2;margin-right:10px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ash);background:#f1f5ee}
+nav button{border:0;border-radius:0;padding:15px 6px;background:none;font-size:16px;color:var(--soft)}
+nav button[aria-current=page]{color:#075046;background:var(--paper);box-shadow:inset 0 -3px 0 var(--pine);font-weight:bold}
+nav button:focus-visible{outline-offset:-4px}
+nav small{font:15px Georgia,serif;color:var(--gold);margin-right:9px}
+main{padding:clamp(22px,3.1vw,40px);min-height:430px}
+main:focus{outline:none}
+.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(22px,4vw,54px)}
+.columns>div{min-width:0}
+aside,.box{border:1px solid #c4d5c5;border-radius:6px;background:linear-gradient(125deg,#eef5ea,#f6f5e9);padding:25px}
+aside{align-self:start;position:relative}
+.eyebrow{font-size:14px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px;font-weight:600}
+p,.muted{color:var(--soft)}p{margin-top:10px}
+.line{display:flex;gap:18px;justify-content:space-between;align-items:center;border-bottom:1px solid #d6ddcf;padding:14px 0}
+.line>span{color:var(--soft);flex-shrink:0}
+.line>b{text-align:right;font-weight:500}
+strong.big{font-size:30px;color:var(--pine);display:block;margin:8px 0}
+.buttons{margin-top:22px}hr{border:none;border-top:1px solid var(--ash);margin:20px 0}
+.quote{font:22px/1.7 var(--serif);color:var(--ink);padding-left:18px;border-left:2px solid #bf9145;margin:17px 0}
+.cue{border-left:3px solid var(--pine);padding:9px 14px;background:#edf2e8;color:var(--pine);font-size:15px;margin-top:20px}
+.path{font-family:var(--serif);font-size:21px;letter-spacing:.02em;color:var(--pine);margin:17px 0;line-height:1.8}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0 12px}
+.places button{background:#f6f7ee;padding:16px;text-align:left;min-height:102px}
+.places b,.places span{display:block}
+.places b{font:600 23px var(--serif)}
+.places span{font-size:14px;margin-top:6px;color:var(--soft)}
+.places .sel{background:#def0e4;border:2px solid #287367;padding:15px}
+.places .sel b{color:var(--pine)}
+.tiny{font-size:14px;color:var(--soft)}
+.branch{white-space:pre-line;margin:20px 0;line-height:1.95}
+.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;background:#edf2e9;border-top:1px solid #d9e2d5;padding:15px 32px}
+.foot p{margin:0;color:#2d544d;font-size:15px}
+.foot a{white-space:nowrap;font-size:14px}
+details{margin:16px auto 26px;border-radius:7px;background:#fbfcf4;border:1px solid var(--ash)}
+summary{padding:16px 22px;cursor:pointer;color:var(--pine);font-weight:600}
+.plan{padding:0 25px 23px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.plan p{font-size:15px}
+.plan b{color:#704514}
+.end{border-top:1px solid var(--ash);padding:12px 23px;font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:18px}td,th{border-bottom:1px solid #ccd7cc;padding:12px 4px;text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--soft);font-weight:400}td:last-child{color:var(--pine);font-weight:bold}
+@media(max-width:820px){.columns{grid-template-columns:1fr}.plan{grid-template-columns:1fr 1fr}.status{gap:10px;padding:14px 17px}.status div{gap:8px}.status b{font-size:19px}nav small{display:none}nav button{font-size:14px}.foot{flex-wrap:wrap;gap:8px;padding:14px 18px}aside{padding:18px}.wrap{width:95%}.line{gap:8px}.lead{letter-spacing:0}main{padding:20px}.scenarios{gap:7px}.scenarios button{padding:8px;font-size:14px}.places button{padding:10px}.places .sel{padding:9px}button{padding:10px 12px}}
+@media(max-width:485px){.plan{grid-template-columns:1fr}nav button{font-size:13px;padding:12px 3px}h1{font-size:34px}.status span{display:block}.status div{display:grid}.line{font-size:15px}.places span{font-size:13px}.places b{font-size:21px}.scenarios button{min-height:38px}.status button{padding:8px}.places{gap:8px}header{gap:12px}.quote{font-size:20px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head><body>
+<div class="wrap">
+<header>
+ <div class="brand"><span class="seal">天南</span><div><h1>天南初行</h1><div class="lead">云海归途　/　可点击的文字示意图</div></div></div>
+ <div class="scenarios" aria-label="选择示例境界"><button data-act="low" id="low">炼气时</button><button data-act="high" id="high">筑基后</button><button data-act="reset">重新试走</button></div>
+</header>
+<section class="panel">
+ <div class="status" id="bar"></div>
+ <nav id="nav" aria-label="试走页面"></nav>
+ <main tabindex="-1" id="screen"></main>
+ <div class="foot"><p id="feedback" role="status"></p><a href="#plan" data-act="plan">查看实施顺序 ↓</a></div>
+</section>
+<details id="plan">
+ <summary>从一张地图开始，分四批试玩</summary>
+ <div class="plan">
+  <div><b>一　舆图与续关</b><p>用两地和一条隐藏支路验证跨图续战。打开地图前后，原有挂机和收益照旧。</p></div>
+  <div><b>二　拜师与散修</b><p>先做青篁剑门、听泉观和散修。内门自动学法，再验证他门记名与改投。</p></div>
+  <div><b>三　坊市与故人</b><p>松针集与寒灯街各有一件陈设。挂灯、送药或搁置，在下一地听到不同的第一句话。</p></div>
+  <div><b>四　法宝与战报</b><p>用碧鳞印、赤羽印和镇岳印试验不同器性。战报标出哪一回合生效。</p></div>
+ </div>
+ <div class="end">后续再扩大陆、接掌师门与开山。随机奇遇与弟子管理暂缓。 <a href="天南初行-实施方案与文字示意图.md">阅读完整方案 ↗</a></div>
+</details>
+<p class="tiny" style="margin:0 0 24px;text-align:center">设计讨论稿　·　示例没有实时计时或真实掉落，刷新即可重来，不读取游戏存档。</p>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const stages = {return:"归来",map:"舆图",sect:"师门",letter:"渡口",gear:"换装"};
+const routes = {forest:"幽林 · 第 98 层",ravine:"断魂涧 · 第 1 层",cave:"听雨洞 · 打坐"};
+const labels = {pine:"松陵郡",snow:"听雪川",reed:"芦溪镇",dock:"藏潮坞"};
+const fresh = () => ({page:"return",high:true,route:"forest",place:"snow",seen:0,school:"散修",letter:"none",charged:false,receipt:"forest",registered:false});
+let s=fresh();
+const btn=(act,label,main=false,disabled=false)=>'<button data-act="'+act+'" class="'+(main?'mainbtn':'')+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+const row=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+const head=(a,b)=>'<div class="eyebrow">'+a+'</div><h2>'+b+'</h2>';
+const split=(a,b)=>'<div class="columns"><div>'+a+'</div><aside>'+b+'</aside></div>';
+const tips=(s)=>'<div class="cue">'+s+'</div>';
+const buttons=(...items)=>'<div class="buttons">'+items.join('')+'</div>';
+function backButton(){return btn('idle','回到当前挂机')}
+function receipt(){
+ const cave=s.receipt==='cave';
+ const left=head('离线回顾　/　示例已入账',cave?'听雨洞 · 静修归来':'幽林秘境 · 历练归来')+
+ '<p>这张记录保留结算时的结果。关闭后，原定修行照常进行。</p>'+
+ row('境界',s.high?'炼气九层 → 筑基一层':'炼气八层 → 炼气九层')+
+ (cave?row('修为','本层已满 → 突破后结余 18%')+row('气血上限','提高 60')+row('去处','原洞府继续打坐'):
+ row('战况','第 100 层受挫 → 回刷第 98 层')+row('再战','约 02:57 后重试第 100 层')+row('带回','修为、晶石与幽林宝匣'))+
+ buttons(btn('idle','继续挂机',true),btn('receipt','换看'+(cave?'推层':'打坐')+'示例'));
+ const right=s.high?head('本次变化','断魂涧可入')+'<p>你手里那把青梢剑，和涧里的「掠影诀」正好凑成一套。</p><div class="path">青梢剑 ＋ 掠影诀 → 逐影</div><p>首回合命中后追加一次攻击。普通匣有机会开出，限次挑战另有自己的秘藏。</p>'+buttons(btn('snow','看去处',true),btn('gear','先看换装')):
+ head('早一步看看','听雪川已经能去了')+'<p>寒灯街的铺子已经开门。你可以看货、访山门，也可以先看看断魂涧的掉落。</p><p class="path">进涧历练，还差一次突破。</p>'+buttons(btn('snow','去听雪川看看',true));
+ return split(left,right);
+}
+function idle(){
+ let copy=s.route==='forest'?'正回刷第 98 层。待重试倒计时结束，打完当场再战第 100 层。':s.route==='cave'?'洞府持续积累修为。当前没有自动战斗，原秘境的进度保留。':'在断魂涧自动出招。幽林的第 98 层战局和重试余秒已经保留。';
+ let extra=s.charged?'鳞纹袍 ＋ 碧鳞心经 · 已激活回澜':'鳞纹袍已穿戴，青梢剑已佩上';
+ return split(head('当前挂机　/　无需确认下一关',routes[s.route])+'<p>'+copy+'</p>'+row('身份',s.school)+row('穿戴',extra)+row('限次挑战','由你主动开启')+buttons(btn('map','打开舆图',true),btn('return','看离线示例')),
+ head('想换去处时','只运行一种挂机')+'<p>去洞府早些突破，去秘境找宝匣。只看地图、来信或师门都不换地点。</p>'+buttons(btn('cave','去听雨洞打坐',false,s.route==='cave'),btn('forest','回幽林挂机',false,s.route==='forest'),btn('snow','查看断魂涧')));
+}
+function place(id,note){
+ return '<button class="'+(s.place===id?'sel':'')+'" data-act="'+id+'"><b>'+labels[id]+'</b><span>'+note+'</span></button>'
+}
+function map(){
+ const left=head('天下　/　天南大陆','想往哪里去？')+
+ '<p>点地名即可到访。切换挂机需要另选修行地点。</p><div class="places">'+
+ place('pine','白芦渡 · 松针集')+place('snow','寒灯街 · 断魂涧')+place('reed',s.seen===1?'船匠认得这枚封泥':'下游的修船小镇')+
+ (s.seen>=2?place('dock',s.seen===3?'已到访 · 可直接回访':'位置已知 · 未到访'):'')+'</div>'+
+ '<div class="branch tiny">天下远望　苍玄大陆 · 元婴可往\n　　　　　灵界 · 炼虚可往　／　九天仙域 · 渡劫可往</div>'+
+ buttons(backButton());
+ let right=head('正在查看　/　同陆直达',labels[s.place]);
+ if(s.place==='snow'){
+  right+=row('寒灯街','可逛 · 暖雪炭盆')+row('霜桥卫',s.registered?'已记名':'可访 · 可先记名')+row('断魂涧',s.high?'筑基已达 · 可进入':'筑基可入 · 可预览')+
+  '<p>断魂涧普通匣可出掠影诀。能和青梢剑组合成「逐影」。</p>'+
+  buttons(btn('ravine',s.route==='ravine'?'断魂涧挂机中':'去断魂涧挂机',true,!s.high||s.route==='ravine'),btn('bridge','拜访霜桥卫'))+
+  (s.high?'':tips('切到上方「筑基后」可以看开放变化。'));
+ } else if(s.place==='pine'){
+  right+=row('白芦渡',s.letter==='light'?'渡灯已亮':s.letter==='medicine'?'药箱已送出':'温芦的旧信')+row('松针集','可逛 · 芦花灯')+row('山门','青篁剑门、听泉观')+
+   buttons(btn('letter','去白芦渡',true),btn('sect','比较师门'),btn('forest',s.route==='forest'?'幽林挂机中':'回幽林挂机',false,s.route==='forest'));
+ } else if(s.place==='reed'){
+  right+=s.seen===0?'<p>船匠在晒半幅旧图。岸边只有芦苇和一排木桩。</p>'+buttons(btn('letter','去白芦渡看旧信',true)):
+   s.seen===1?'<p>船匠把旧信贴上船图，竹叶封泥严丝合缝。</p>'+buttons(btn('locate','请他指出位置',true)):
+   '<p>船匠在旧图的河湾处，补上了「藏潮坞」三个字。</p>'+buttons(btn('dock','前往藏潮坞',true));
+ } else {
+  right+='<p class="quote">水边那艘旧船模，龙骨上只有载货的刻度。</p>'+row('发现记录','已知位置 · 已到访')+buttons(btn('reed','回芦溪镇'));
+ }
+ return split(left,right);
+}
+function sect(){
+ const panel=head('师承提案　/　当前 · '+s.school,'在白芦渡选师门')+
+ '<div class="line"><div><h3>青篁剑门 · 陆檐</h3><p>「折枝」每战首次命中增伤。</p></div>'+btn('sword',s.school==='青篁剑门'?'本门':'选剑门',false,s.school==='青篁剑门')+'</div>'+
+ '<div class="line"><div><h3>听泉观 · 许澄</h3><p>「听息」提高洞府打坐速度。</p></div>'+btn('spring',s.school==='听泉观'?'本门':'选道观',false,s.school==='听泉观')+'</div>'+
+ buttons(btn('free','暂做散修',false,s.school==='散修'),btn('bridge','看他门记名'),backButton());
+ return split(panel,head('同一段挂机时间','拜师后会怎样？')+'<div class="path">外门 → 自动升内门 → 自选考核</div><p>打坐与普通推层都能积累贡献，内门后自动学会本门门法。只选一门正式师承，其他门派可以记名。</p>'+
+ row('霜桥卫',s.registered?'已记名':'尚未记名')+tips('这里可自由对照身份。正式游戏里改投会单独确认，已学门法和已有法宝保留。'));
+}
+function bridge(){
+ const line=s.letter==='light'?'昨夜那一点光，让最后一辆车找到了桥。':s.letter==='medicine'?'封泥没破。我把你那份热茶留着了。':'借过，雪要埋过车辙了。';
+ return split(head('听雪川　/　霜桥卫','桥尉裴霜')+'<div class="quote">'+(s.high?line:'先来看看桥。待你筑基，再试试能不能守住第三回合。')+'</div>'+row('正式师门',s.school)+row('霜桥卫',s.registered?'已记名':'可先记名')+buttons(btn('mark',s.registered?'已记名':'在此记名',true,s.registered),btn('snow','回听雪川')),
+ head('另一种入门方式','记名与转正分开')+'<p>达成筑基、在试阵中撑过第三回合，再由你申请正式入门。记名不会顶掉原来的师门，也不会消耗挑战次数。</p>'+tips('去白芦渡试选挂灯或送药，再以筑基身份来看裴霜的第一句话。')+buttons(btn('letter','去白芦渡'),backButton()));
+}
+function letter(){
+ const answer=s.letter==='light'?'白芦渡亮起一盏灯。':s.letter==='medicine'?'药箱送往雪桥，案上多了一张回执。':'信搁在灯边，随时能再来。';
+ const letter=head('白芦渡　/　温芦的信','灯要往哪里挂？')+'<div class="quote">信要往高处送，船要往低处接。可这封信，一百年都没写上往哪儿送。</div>'+
+ buttons(btn('light','先把灯挂起来'),btn('medicine','托人送药过桥'),btn('later','先放在案上'))+tips(answer)+'<p class="tiny">试走时可以切换选项，比较后续的变化。</p>';
+ return split(letter,head('北边的回信','同一座桥，两种重逢')+'<p>筑基以后，桥尉裴霜会认出灯号或药箱封签。没碰过这封信也能过桥。</p>'+buttons(btn('bridge','听裴霜怎么说',true))+'<hr><h3>信角的竹叶封泥</h3><p>芦溪镇的船匠也许认得。常驻线索不会过期。</p>'+buttons(btn('clue','带旧信去找船匠'),backButton()));
+}
+function gear(){
+ return split(head('装备对照　/　幽林','只换一件，试试回澜')+
+ row('衣袍','鳞纹袍 · 已穿戴')+row('心法',s.high?(s.charged?'碧鳞心经 · 已装入':'碧鳞心经 · 在行囊'):'筑基开放')+
+ '<div class="path">鳞纹袍 ＋ 碧鳞心经 → 回澜</div><p>第三回合受到攻击时抵挡伤害。下一次命中附带反震，落空保留。</p>'+
+ buttons(btn('equip',s.high?(s.charged?'卸下心经':'装入心经'):'筑基后可穿戴',true,!s.high),backButton()),
+ head('固定测试卷　/　幽林第 200 层','同一只蛇妖长老')+
+ '<table><thead><tr><th>对照项</th><th>只穿袍</th><th>配上心经</th></tr></thead><tbody><tr><td>第三回合受伤</td><td>43</td><td>0</td></tr><tr><td>下一击伤害</td><td>519</td><td>633</td></tr></tbody></table>'+
+ '<p class="tiny">取自同一随机序列的工程测试，实际数值随角色和敌人而变。这份战报独立于上面的示例层数。</p>'+tips(s.charged?'已选择回澜。你仍在原地挂机。':'预览不会替你穿戴。'));
+}
+const pages={return:receipt,idle,map,sect,letter,bridge,gear};
+function render(message){
+ const home=s.page==='idle'?'return':s.page==='bridge'?'sect':s.page;
+ $('nav').innerHTML=Object.keys(stages).map((id,i)=>'<button data-act="'+id+'" '+(id===home?'aria-current="page"':'')+'><small>0'+(i+1)+'</small>'+stages[id]+'</button>').join('');
+ $('bar').innerHTML='<div><b><i class="dot"></i>'+routes[s.route]+'</b><span>'+(s.high?'筑基一层':'炼气九层')+'　·　'+s.school+'　·　'+(s.charged?'回澜已激活':'青梢剑已佩上')+'</span></div>'+btn(s.page==='idle'?'map':'idle',s.page==='idle'?'看舆图':'回到挂机');
+ $('low').setAttribute('aria-pressed',String(!s.high));$('high').setAttribute('aria-pressed',String(s.high));
+ $('screen').innerHTML=pages[s.page]();
+ $('feedback').textContent=message||'试走建议　先切到「炼气时」看舆图，再切回「筑基后」看断魂涧的变化。';
+}
+function act(a){
+ let msg='正在查看其他内容，原挂机地点没有改变。';
+ if(a==='plan'){$('plan').open=true;$('plan').scrollIntoView({block:'nearest'});return}
+ if(a==='reset'){s=fresh();render();return}
+ if(a==='low'||a==='high'){
+  s.high=a==='high';
+  if(!s.high){s.charged=false;if(s.route==='ravine')s.route='forest'}
+  msg=s.high?'筑基后可以进断魂涧。没有主动换图，原挂机仍在继续。':'已切换到炼气示例。听雪川可以到访，断魂涧暂时只能看掉落。';
+ }else if(Object.hasOwn(pages,a)){
+  s.page=a;
+  if(a==='idle')msg='到这里就可以离开。没有待领取的奖励，也没有需要确认的下一关。';
+  if(a==='return')msg='回看归来记录不会重复发放奖励。';
+ }else if(Object.hasOwn(labels,a)){
+  if(a==='dock'&&s.seen<2)return;
+  s.place=a;s.page='map';
+  if(a==='dock'){s.seen=3;msg='藏潮坞已到访。以后可以从舆图直达。'}
+ }else if(a==='receipt'){
+  s.receipt=s.receipt==='forest'?'cave':'forest';s.route=s.receipt;
+  msg='已切换到另一份独立的离线示例。';
+ }else if(Object.hasOwn(routes,a)){
+  if(a==='ravine'&&!s.high)return;
+  const old=routes[s.route];s.route=a;s.page='idle';
+  msg='你选择了新的修行地点。'+old+' 的进度已保留。';
+ }else if(['sword','spring','free'].includes(a)){
+  s.school={sword:'青篁剑门',spring:'听泉观',free:'散修'}[a];
+  msg='身份示例改为'+s.school+'。门法在升到内门后学会。';
+ }else if(a==='mark'){
+  s.registered=true;msg='已在霜桥卫记名。正式身份和修行地点保持原样。';
+ }else if(['light','medicine','later'].includes(a)){
+  s.letter=a;msg='变化已留在渡口。切到筑基后，去听听裴霜说什么。';
+ }else if(a==='clue'){
+  s.seen=Math.max(s.seen,1);s.place='reed';s.page='map';msg='已到芦溪镇。船匠还记得那块封泥。';
+ }else if(a==='locate'&&s.seen===1){
+  s.seen=2;msg='藏潮坞出现在地图上。标出位置不算到访。';
+ }else if(a==='equip'&&s.high){
+  s.charged=!s.charged;msg=s.charged?'已激活回澜，静修或推层照旧。':'已卸下心经，回澜随之失效。';
+ }
+ render(msg);
+}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-act]');if(!el||el.disabled)return;
+ ev.preventDefault();
+ const action=el.dataset.act;
+ act(action);
+ if(action==='plan')return;
+ if(!el.isConnected)$('screen').focus({preventScroll:true});
+ if(innerWidth<821)$('bar').scrollIntoView({block:'start'});
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'){
+  if($('plan').open){$('plan').open=false;return}
+  act(s.page==='bridge'?'snow':s.page==='idle'?'return':'idle');
+ }
+});
+render();
+</script>
+</body></html>

@@ -1,0 +1,1430 @@
+{
+  "g_iron_sword": {
+    "name": "精铁剑",
+    "type": "weapon",
+    "slot": "weapon",
+    "tier": 1,
+    "attack": 14,
+    "desc": "凡铁所铸，剑身有细密锻痕。修行者最初的手中之物。"
+  },
+  "g_azure_sword": {
+    "name": "青锋剑",
+    "type": "weapon",
+    "slot": "weapon",
+    "tier": 2,
+    "attack": 32,
+    "desc": "剑光泛青，出鞘有鸣。斩妖除魔，可当一面。"
+  },
+  "g_demon_blade": {
+    "name": "斩妖刀",
+    "type": "weapon",
+    "slot": "weapon",
+    "tier": 3,
+    "attack": 70,
+    "desc": "刀背刻满伏魔符文，斩过的妖气都被压在刀身里。"
+  },
+  "g_cloth_robe": {
+    "name": "素布道袍",
+    "type": "armor",
+    "slot": "armor",
+    "tier": 1,
+    "defense": 3,
+    "hp": 90,
+    "desc": "寻常道袍，胜在轻便，能挡些碎石与利爪。"
+  },
+  "g_iron_armor": {
+    "name": "玄铁甲",
+    "type": "armor",
+    "slot": "armor",
+    "tier": 2,
+    "defense": 8,
+    "hp": 220,
+    "desc": "玄铁片片相扣，压手，但也真能挡住妖物的扑咬。"
+  },
+  "g_purple_armor": {
+    "name": "紫金甲",
+    "type": "armor",
+    "slot": "armor",
+    "tier": 3,
+    "defense": 18,
+    "hp": 520,
+    "desc": "紫金丝缠成的软甲，贴身如无物，防御却骇人。"
+  },
+  "g_qingxin": {
+    "name": "清心诀",
+    "type": "manual",
+    "slot": "manual",
+    "tier": 1,
+    "cult_pct": 0.06,
+    "desc": "静心凝神的入门功法，运转时杂念自消，打坐更快。",
+    "source": "realm_forest"
+  },
+  "g_gengjin": {
+    "name": "庚金诀",
+    "type": "manual",
+    "slot": "manual",
+    "tier": 2,
+    "cult_pct": 0.05,
+    "atk_pct": 0.05,
+    "desc": "以金气淬体，既助修行，也让出手更利。"
+  },
+  "g_taixu": {
+    "name": "太虚经",
+    "type": "manual",
+    "slot": "manual",
+    "tier": 3,
+    "cult_pct": 0.08,
+    "desc": "残卷三篇，通篇只讲一个“虚”字，读懂了境界自涨。"
+  },
+  "g_soul_bell": {
+    "name": "摄魂铃",
+    "type": "artifact",
+    "slot": "artifact",
+    "tier": 1,
+    "attack": 8,
+    "hp": 60,
+    "desc": "摇之摄魂，妖物闻声会有一瞬迟滞。"
+  },
+  "g_mountain_seal": {
+    "name": "镇山印",
+    "type": "artifact",
+    "slot": "artifact",
+    "tier": 2,
+    "attack": 18,
+    "hp": 140,
+    "desc": "一方小印，重逾千斤，落下时如山岳压顶。"
+  },
+  "g_river_cauldron": {
+    "name": "山河鼎",
+    "type": "artifact",
+    "slot": "artifact",
+    "tier": 3,
+    "attack": 40,
+    "hp": 320,
+    "desc": "鼎内自成山河气象，攻守兼备，非大修士不能驭。"
+  },
+  "g_gather_array": {
+    "name": "聚灵阵",
+    "type": "formation",
+    "slot": "formation",
+    "tier": 1,
+    "cult_pct": 0.1,
+    "desc": "以灵石为眼布下的阵法，把天地灵气往阵中聚。"
+  },
+  "g_kill_array": {
+    "name": "杀伐阵",
+    "type": "formation",
+    "slot": "formation",
+    "tier": 2,
+    "atk_pct": 0.08,
+    "desc": "阵起则剑意如雨，伤敌于无形，只是颇为耗神。"
+  },
+  "weapon_forest": {
+    "name": "青梢剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 20.0,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_forest": {
+    "name": "鳞纹袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "defense": 5.0,
+    "hp": 65.0,
+    "mods": {
+      "木抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "spell_forest": {
+    "name": "碧鳞破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 7.0,
+    "mods": {
+      "木系增伤": 12
+    }
+  },
+  "mind_forest": {
+    "name": "碧鳞心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "hp": 85.0,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_forest": {
+    "name": "碧鳞冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "defense": 4.0,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_forest": {
+    "name": "碧鳞履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "hp": 75.0,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_forest": {
+    "name": "碧鳞戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "atk_pct": 0.035,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_forest": {
+    "name": "碧鳞坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "cult_pct": 0.07,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_forest": {
+    "name": "碧鳞印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 16.0,
+    "hp": 70.0,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_trial_forest": {
+    "name": "蛇王剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 33.0,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_trial_forest": {
+    "name": "蛇王袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "defense": 8.25,
+    "hp": 107.25,
+    "mods": {
+      "木抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_trial_forest": {
+    "name": "蛇王诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "cult_pct": 0.1485,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_trial_forest": {
+    "name": "蛇王破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 11.549999999999999,
+    "mods": {
+      "木系增伤": 12
+    }
+  },
+  "mind_trial_forest": {
+    "name": "蛇王心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "hp": 140.25,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_trial_forest": {
+    "name": "蛇王冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "defense": 6.6,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_trial_forest": {
+    "name": "蛇王履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "hp": 123.75,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_trial_forest": {
+    "name": "蛇王戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "atk_pct": 0.05775,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_trial_forest": {
+    "name": "蛇王坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "cult_pct": 0.1155,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_trial_forest": {
+    "name": "蛇王印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_forest",
+    "element": "木",
+    "attack": 26.4,
+    "hp": 115.5,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_ravine": {
+    "name": "银狼剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 34.0,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_ravine": {
+    "name": "银狼袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "defense": 8.5,
+    "hp": 110.5,
+    "mods": {
+      "金抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_ravine": {
+    "name": "银狼诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "cult_pct": 0.153,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_ravine": {
+    "name": "掠影诀",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 11.9,
+    "mods": {
+      "金系增伤": 12
+    }
+  },
+  "mind_ravine": {
+    "name": "听雨篇",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "hp": 144.5,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_ravine": {
+    "name": "银狼冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "defense": 6.8,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_ravine": {
+    "name": "银狼履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "hp": 127.5,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_ravine": {
+    "name": "银狼戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "atk_pct": 0.059500000000000004,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_ravine": {
+    "name": "银狼坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "cult_pct": 0.11900000000000001,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_ravine": {
+    "name": "银狼印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 27.2,
+    "hp": 119.0,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_trial_ravine": {
+    "name": "月魄剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 56.099999999999994,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_trial_ravine": {
+    "name": "月魄袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "defense": 14.024999999999999,
+    "hp": 182.325,
+    "mods": {
+      "金抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_trial_ravine": {
+    "name": "月魄诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "cult_pct": 0.25244999999999995,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_trial_ravine": {
+    "name": "月魄破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 19.634999999999998,
+    "mods": {
+      "金系增伤": 12
+    }
+  },
+  "mind_trial_ravine": {
+    "name": "月魄心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "hp": 238.42499999999998,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_trial_ravine": {
+    "name": "月魄冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "defense": 11.219999999999999,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_trial_ravine": {
+    "name": "月魄履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "hp": 210.37499999999997,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_trial_ravine": {
+    "name": "月魄戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "atk_pct": 0.098175,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_trial_ravine": {
+    "name": "月魄坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "cult_pct": 0.19635,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_trial_ravine": {
+    "name": "月魄印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_ravine",
+    "element": "金",
+    "attack": 44.879999999999995,
+    "hp": 196.34999999999997,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_mountain": {
+    "name": "磐岩剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 48.0,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_mountain": {
+    "name": "磐岩袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "defense": 12.0,
+    "hp": 156.0,
+    "mods": {
+      "土抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_mountain": {
+    "name": "磐岩诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "cult_pct": 0.216,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_mountain": {
+    "name": "磐岩破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 16.8,
+    "mods": {
+      "土系增伤": 12
+    }
+  },
+  "mind_mountain": {
+    "name": "磐岩心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "hp": 204.0,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_mountain": {
+    "name": "磐岩冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "defense": 9.6,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_mountain": {
+    "name": "磐岩履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "hp": 180.0,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_mountain": {
+    "name": "磐岩戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "atk_pct": 0.084,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_mountain": {
+    "name": "磐岩坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "cult_pct": 0.168,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_mountain": {
+    "name": "磐岩印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 38.4,
+    "hp": 168.0,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_trial_mountain": {
+    "name": "镇岳剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 79.19999999999999,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_trial_mountain": {
+    "name": "镇岳袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "defense": 19.799999999999997,
+    "hp": 257.4,
+    "mods": {
+      "土抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_trial_mountain": {
+    "name": "镇岳诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "cult_pct": 0.35639999999999994,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_trial_mountain": {
+    "name": "镇岳破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 27.719999999999995,
+    "mods": {
+      "土系增伤": 12
+    }
+  },
+  "mind_trial_mountain": {
+    "name": "镇岳心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "hp": 336.59999999999997,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_trial_mountain": {
+    "name": "镇岳冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "defense": 15.839999999999998,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_trial_mountain": {
+    "name": "镇岳履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "hp": 296.99999999999994,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_trial_mountain": {
+    "name": "镇岳戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "atk_pct": 0.1386,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_trial_mountain": {
+    "name": "镇岳坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "cult_pct": 0.2772,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_trial_mountain": {
+    "name": "镇岳印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_mountain",
+    "element": "土",
+    "attack": 63.35999999999999,
+    "hp": 277.2,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_volcano": {
+    "name": "赤羽剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 61.99999999999999,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_volcano": {
+    "name": "赤羽袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "defense": 15.499999999999998,
+    "hp": 201.49999999999997,
+    "mods": {
+      "火抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_volcano": {
+    "name": "赤羽诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "cult_pct": 0.27899999999999997,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_volcano": {
+    "name": "赤羽破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 21.699999999999996,
+    "mods": {
+      "火系增伤": 12
+    }
+  },
+  "mind_volcano": {
+    "name": "赤羽心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "hp": 263.49999999999994,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_volcano": {
+    "name": "赤羽冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "defense": 12.399999999999999,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_volcano": {
+    "name": "赤羽履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "hp": 232.49999999999997,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_volcano": {
+    "name": "赤羽戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "atk_pct": 0.1085,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_volcano": {
+    "name": "赤羽坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "cult_pct": 0.217,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_volcano": {
+    "name": "赤羽印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 49.599999999999994,
+    "hp": 216.99999999999997,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_trial_volcano": {
+    "name": "焚天剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 102.29999999999998,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_trial_volcano": {
+    "name": "焚天袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "defense": 25.574999999999996,
+    "hp": 332.47499999999997,
+    "mods": {
+      "火抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_trial_volcano": {
+    "name": "焚天诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "cult_pct": 0.4603499999999999,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_trial_volcano": {
+    "name": "焚天破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 35.80499999999999,
+    "mods": {
+      "火系增伤": 12
+    }
+  },
+  "mind_trial_volcano": {
+    "name": "焚天心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "hp": 434.7749999999999,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_trial_volcano": {
+    "name": "焚天冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "defense": 20.459999999999997,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_trial_volcano": {
+    "name": "焚天履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "hp": 383.62499999999994,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_trial_volcano": {
+    "name": "焚天戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "atk_pct": 0.179025,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_trial_volcano": {
+    "name": "焚天坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "cult_pct": 0.35805,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_trial_volcano": {
+    "name": "焚天印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_volcano",
+    "element": "火",
+    "attack": 81.83999999999999,
+    "hp": 358.04999999999995,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_abyss": {
+    "name": "玄潮剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 76.0,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_abyss": {
+    "name": "玄潮袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "defense": 19.0,
+    "hp": 247.0,
+    "mods": {
+      "水抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_abyss": {
+    "name": "玄潮诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "cult_pct": 0.34199999999999997,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_abyss": {
+    "name": "玄潮破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 26.599999999999998,
+    "mods": {
+      "水系增伤": 12
+    }
+  },
+  "mind_abyss": {
+    "name": "玄潮心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "hp": 323.0,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_abyss": {
+    "name": "玄潮冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "defense": 15.2,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_abyss": {
+    "name": "玄潮履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "hp": 285.0,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_abyss": {
+    "name": "玄潮戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "atk_pct": 0.133,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_abyss": {
+    "name": "玄潮坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "cult_pct": 0.266,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_abyss": {
+    "name": "玄潮印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 60.8,
+    "hp": 266.0,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "weapon_trial_abyss": {
+    "name": "沧溟剑",
+    "slot": "weapon",
+    "type": "weapon",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 125.39999999999999,
+    "mods": {
+      "破甲": 6,
+      "暴击率": 5
+    }
+  },
+  "armor_trial_abyss": {
+    "name": "沧溟袍",
+    "slot": "armor",
+    "type": "armor",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "defense": 31.349999999999998,
+    "hp": 407.54999999999995,
+    "mods": {
+      "水抗": 10,
+      "伤害减免": 4
+    }
+  },
+  "manual_trial_abyss": {
+    "name": "沧溟诀",
+    "slot": "manual",
+    "type": "manual",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "cult_pct": 0.5642999999999999,
+    "mods": {
+      "伤害减免": 5
+    }
+  },
+  "spell_trial_abyss": {
+    "name": "沧溟破",
+    "slot": "spell",
+    "type": "spell",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 43.89,
+    "mods": {
+      "水系增伤": 12
+    }
+  },
+  "mind_trial_abyss": {
+    "name": "沧溟心经",
+    "slot": "mind",
+    "type": "mind",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "hp": 532.9499999999999,
+    "mods": {
+      "控制抵抗": 7,
+      "吸血": 3
+    }
+  },
+  "hat_trial_abyss": {
+    "name": "沧溟冠",
+    "slot": "hat",
+    "type": "hat",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "defense": 25.08,
+    "mods": {
+      "控制命中": 12,
+      "命中": 4
+    }
+  },
+  "boots_trial_abyss": {
+    "name": "沧溟履",
+    "slot": "boots",
+    "type": "boots",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "hp": 470.24999999999994,
+    "mods": {
+      "速度": 10,
+      "闪避": 5
+    }
+  },
+  "ring_trial_abyss": {
+    "name": "沧溟戒",
+    "slot": "ring",
+    "type": "ring",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "atk_pct": 0.21945,
+    "mods": {
+      "连击": 5,
+      "暴击伤害": 10
+    }
+  },
+  "neck_trial_abyss": {
+    "name": "沧溟坠",
+    "slot": "neck",
+    "type": "neck",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "cult_pct": 0.4389,
+    "mods": {
+      "反击": 8,
+      "晶石获取": 6,
+      "宝箱掉率": 3
+    }
+  },
+  "artifact_trial_abyss": {
+    "name": "沧溟印",
+    "slot": "artifact",
+    "type": "artifact",
+    "tier": 99,
+    "source": "realm_abyss",
+    "element": "水",
+    "attack": 100.32,
+    "hp": 438.9,
+    "mods": {
+      "真实伤害": 8,
+      "蕴养速度": 8
+    }
+  },
+  "school_bamboo": {
+    "name": "分竹剑谱", "slot": "manual", "type": "manual", "tier": 99,
+    "source": "school_bamboo", "school": 0, "element": "木",
+    "atk_pct": 0.04, "desc": "陆檐留给内门弟子的剑谱。与青梢剑合用可悟竹影分光。"
+  },
+  "school_spring": {
+    "name": "澄潭心经", "slot": "mind", "type": "mind", "tier": 99,
+    "source": "school_spring", "school": 1, "element": "水",
+    "hp": 68.0, "desc": "许澄批注的内门心经。与清心诀同修可悟一泓照月。"
+  }
+}

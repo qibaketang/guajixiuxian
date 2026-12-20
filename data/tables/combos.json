@@ -1,0 +1,109 @@
+{
+  "rain": {
+    "name": "松间听雨",
+    "needs": [
+      "g_qingxin",
+      "mind_ravine"
+    ],
+    "desc": "修炼速度提高 25%",
+    "mods": {}
+  },
+  "shadow": {
+    "name": "逐影",
+    "needs": [
+      "weapon_forest",
+      "spell_ravine"
+    ],
+    "desc": "首回合命中追加一次攻击",
+    "mods": {}
+  },
+  "tide": {
+    "name": "回澜",
+    "needs": [
+      "armor_forest",
+      "mind_forest"
+    ],
+    "desc": "第三回合抵挡伤害，下一击反震",
+    "mods": {}
+  },
+  "mount": {
+    "name": "不动如山",
+    "needs": [
+      "manual_mountain",
+      "mind_mountain"
+    ],
+    "desc": "减伤 +6%   控制抵抗 +15%",
+    "mods": {
+      "伤害减免": 6,
+      "控制抵抗": 15
+    }
+  },
+  "burn": {
+    "name": "赤羽焚云",
+    "needs": [
+      "spell_volcano",
+      "artifact_volcano"
+    ],
+    "desc": "火系增伤 +24%   暴击率 +6%",
+    "mods": {
+      "火系增伤": 24,
+      "暴击率": 6
+    }
+  },
+  "mist": {
+    "name": "踏浪寻珍",
+    "needs": [
+      "boots_abyss",
+      "neck_abyss"
+    ],
+    "desc": "晶石获取 +12%   蕴养速度 +12%",
+    "mods": {
+      "晶石获取": 12,
+      "蕴养速度": 12
+    }
+  },
+  "hunt": {
+    "name": "月下追魂",
+    "needs": [
+      "weapon_trial_forest",
+      "ring_trial_ravine"
+    ],
+    "desc": "连击 +12%   破甲 +10%",
+    "mods": {
+      "连击": 12,
+      "破甲": 10
+    }
+  },
+  "sea": {
+    "name": "山海同归",
+    "needs": [
+      "artifact_trial_mountain",
+      "spell_trial_abyss"
+    ],
+    "desc": "真实伤害 +70   水系增伤 +24%",
+    "mods": {
+      "真实伤害": 70,
+      "水系增伤": 24
+    }
+  },
+  "shell": {
+    "name": "熔金护体",
+    "needs": [
+      "armor_trial_volcano",
+      "mind_trial_mountain"
+    ],
+    "desc": "火抗 +25%   反击 +12%",
+    "mods": {
+      "火抗": 25,
+      "反击": 12
+    }
+  },
+  "bamboo": {
+    "name": "竹影分光", "needs": ["school_bamboo","weapon_forest"],
+    "desc": "每战首次蓄势主击增伤 15%", "mods": {}
+  },
+  "moon": {
+    "name": "一泓照月", "needs": ["school_spring","g_qingxin"],
+    "desc": "静修 +20%，在穿法宝静修蕴养另加 8%", "mods": {}
+  }
+}

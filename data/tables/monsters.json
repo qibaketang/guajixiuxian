@@ -1,0 +1,102 @@
+{
+  "snake_demon": {
+    "name": "青鳞蛇妖",
+    "hp": 120,
+    "attack": 18,
+    "defense": 3,
+    "cultivation": 45,
+    "crystal": 12,
+    "image": "res://assets/art/enemies/forest_v03.png",
+    "tile": 0
+  },
+  "snake_elder": {
+    "name": "蛇妖长老",
+    "hp": 320,
+    "attack": 30,
+    "defense": 6,
+    "cultivation": 200,
+    "crystal": 60,
+    "image": "res://assets/art/enemies/forest_v03.png",
+    "tile": 5
+  },
+  "wolf_demon": {
+    "name": "赤目狼妖",
+    "hp": 520,
+    "attack": 52,
+    "defense": 14,
+    "cultivation": 260,
+    "crystal": 70,
+    "image": "res://assets/art/enemies/ravine_v03.png",
+    "tile": 1
+  },
+  "wolf_elder": {
+    "name": "狼王",
+    "hp": 1300,
+    "attack": 78,
+    "defense": 20,
+    "cultivation": 900,
+    "crystal": 240,
+    "image": "res://assets/art/enemies/ravine_v03.png",
+    "tile": 6
+  },
+  "stone_demon": {
+    "name": "石皮山魈",
+    "hp": 1900,
+    "attack": 110,
+    "defense": 45,
+    "cultivation": 1600,
+    "crystal": 300,
+    "image": "res://assets/art/enemies/mountain_v03.png",
+    "tile": 2
+  },
+  "corpse_king": {
+    "name": "阴尸王",
+    "hp": 4600,
+    "attack": 160,
+    "defense": 55,
+    "cultivation": 6000,
+    "crystal": 1000,
+    "image": "res://assets/art/enemies/mountain_v03.png",
+    "tile": 7
+  },
+  "fire_crow": {
+    "name": "赤炎火鸦",
+    "hp": 7000,
+    "attack": 330,
+    "defense": 110,
+    "cultivation": 4000000,
+    "crystal": 5000,
+    "image": "res://assets/art/enemies/volcano_v03.png",
+    "tile": 3
+  },
+  "fire_lord": {
+    "name": "三足火乌",
+    "hp": 19000,
+    "attack": 460,
+    "defense": 150,
+    "cultivation": 8000000,
+    "crystal": 15000,
+    "image": "res://assets/art/enemies/volcano_v03.png",
+    "tile": 8
+  },
+  "water_demon": {
+    "name": "怨水魔",
+    "hp": 26000,
+    "attack": 560,
+    "defense": 190,
+    "cultivation": 150000000,
+    "crystal": 30000,
+    "image": "res://assets/art/enemies/abyss_v03.png",
+    "tile": 4
+  },
+  "dragon_soul": {
+    "name": "上古蛟魂",
+    "hp": 70000,
+    "attack": 780,
+    "defense": 260,
+    "cultivation": 320000000,
+    "crystal": 90000,
+    "image": "res://assets/art/enemies/abyss_v03.png",
+    "tile": 9
+  }
+}

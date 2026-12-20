@@ -1,0 +1,38 @@
+{
+  "cave_01": {
+    "name": "松风台",
+    "tier": 1,
+    "price": 0,
+    "cultivation_mult": 1.0,
+    "desc": "古松临崖遮日，云海间一席蒲团。",
+    "tile": -1,
+    "background": "res://assets/art/scenes/cave_01_bg_v03.png"
+  },
+  "cave_02": {
+    "name": "青云洞",
+    "tier": 1,
+    "price": 800,
+    "cultivation_mult": 1.5,
+    "desc": "翠竹掩映洞门，山中灵气自来。",
+    "tile": 0,
+    "background": "res://assets/art/scenes/cave_02_bg_v03.png"
+  },
+  "cave_03": {
+    "name": "听雨洞",
+    "tier": 1,
+    "price": 3000,
+    "cultivation_mult": 2.5,
+    "desc": "一帘飞瀑落碧潭，听雨最宜入定。",
+    "tile": 1,
+    "background": "res://assets/art/scenes/cave_03_bg_v03.png"
+  },
+  "cave_04": {
+    "name": "聚灵洞府",
+    "tier": 2,
+    "price": 9000,
+    "cultivation_mult": 4.0,
+    "desc": "灵泉深处夕阳照，吐纳间气满丹田。",
+    "tile": 2,
+    "background": "res://assets/art/scenes/cave_04_bg_v03.png"
+  }
+}

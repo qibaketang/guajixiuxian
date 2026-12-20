@@ -1,0 +1,44 @@
+{
+  "talent_tuna_yellow": {
+    "name": "气感绵长",
+    "family": "吐纳",
+    "quality": 1,
+    "cultivation_mult": 1.15,
+    "desc": "静修和普通秘境的通用修炼倍率提高 15%。"
+  },
+  "talent_tuna_mystic": {
+    "name": "先天道体",
+    "family": "吐纳",
+    "quality": 2,
+    "cultivation_mult": 1.3,
+    "desc": "静修和普通秘境的通用修炼倍率提高 30%。"
+  },
+  "talent_ruijin_yellow": {
+    "name": "剑骨",
+    "family": "锐金",
+    "quality": 1,
+    "attack_mult": 1.15,
+    "desc": "攻击力提高 15%。"
+  },
+  "talent_fuyuan_yellow": {
+    "name": "小有福缘",
+    "family": "福缘",
+    "quality": 1,
+    "crystal_mult": 1.15,
+    "desc": "秘境中获得的晶石提高 15%。"
+  },
+  "talent_leigu_common": {
+    "name": "筋骨结实",
+    "family": "雷骨",
+    "quality": 0,
+    "tribulation_bonus": 0.03,
+    "desc": "气血上限提高 10%。"
+  },
+  "talent_jingxin_common": {
+    "name": "心静如水",
+    "family": "静心",
+    "quality": 0,
+    "cultivation_mult": 1.05,
+    "desc": "静修和普通秘境的通用修炼倍率提高 5%。"
+  }
+}
