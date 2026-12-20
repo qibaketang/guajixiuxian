@@ -72,7 +72,6 @@ static func begin(v,i):
 	g.set_realm(6,1)
 	g.talent_id="talent_jingxin_common"
 	g.crystal=3280
-	g.auto_breakthrough=false
 	g.chests={"forest1":12,"volcano3":3,"trial_abyss4":1}
 	gear(g,"artifact_volcano","artifact_1",3)
 	gear(g,"artifact_trial_mountain","artifact_2",0)

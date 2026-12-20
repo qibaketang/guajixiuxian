@@ -20,6 +20,7 @@
     "trial_reference_minutes": 30
   },
   "combat_growth": {
+    "absorbed_fraction": 0.30,
     "compound_from_realm": 5,
     "minor_factor": 1.05,
     "major_factor": 1.20

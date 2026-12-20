@@ -22,6 +22,14 @@ static func geo(base: float, growth: float, n: int) -> float:
 	return base * pow(growth, n)
 
 
+## 修为主读数保留个位，避免单位缩写吞掉每秒增量。
+static func grouped_total(value: float) -> String:
+	var digits := str(floori(value))
+	for pos in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(pos, ",")
+	return digits
+
+
 ## 大数字缩写。超过万位用“万”，超过亿位用“亿”。
 ## 例：format_number(123456) 返回 "12.3万"
 static func format_number(value: float) -> String:

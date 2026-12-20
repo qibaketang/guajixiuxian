@@ -499,8 +499,11 @@ func check_retries():
 	assert(m.level==98 and m.target==100)
 	s.select("")
 	s.advance(500)
+	# 只验重试时钟。测试用的境界冻结不再写入存档，清掉这段模拟的修为再读档。
+	g.cultivation=0.
 	s.select(FOREST)
 	restore(snapshot())
+	g.auto_breakthrough=false
 	m=s.battle()
 	s.resume_game(405)
 	assert(m.target==100 and m.best==99 and m.retry>0 and m.retry<=180)

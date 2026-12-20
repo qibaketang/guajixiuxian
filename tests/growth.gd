@@ -184,15 +184,28 @@ func attributes():
 	sim.advance(5)
 	assert(g.hp_max==300. and g.growth_ticks()==0)
 	sim.advance(1)
-	assert(g.growth_ticks()==1 and g.hp_max==306. and g.get_power()>start)
-	g.auto_breakthrough=false
-	sim.advance(54)
-	assert(g.growth_ticks()==9 and g.sub_level==1 and g.hp_max==354.)
-	assert(g.try_breakthrough() and g.growth_ticks()==0 and g.hp_max==360.)
+	assert(g.growth_ticks()==1 and g.hp_max==302. and g.get_power()>start)
+	sim.advance(48)
+	assert(g.growth_ticks()==9 and g.sub_level==1 and g.hp_max==318.)
+	assert(g.total_cultivation()==54.)
+	sim.advance(6)
+	assert(g.sub_level==2 and g.growth_ticks()==0 and g.hp_max==360.)
+	assert(g.cultivation==0. and g.total_cultivation()==60.)
+	sim.cultivate(103.)
+	assert(g.sub_level==3 and g.cultivation==13. and g.total_cultivation()==163.)
+	var legacy=g.to_dict()
+	legacy.auto_breakthrough=false
+	legacy.auto_stop_realm=0
+	legacy.cultivation=g.get_cultivation_required()+5.
+	g.from_dict(legacy)
+	assert(g.sub_level==4 and g.cultivation==5. and g.total_cultivation()==290.)
+	assert(g._can_auto_break() and not g.to_dict().has("auto_stop_realm"))
+	assert(MathUtils.grouped_total(10528.99)=="10,528")
+	assert(MathUtils.grouped_total(g.total_at(g.LAST_STEP,0.)).count(",")==5)
 	fresh(5)
 	var hp=g.hp_max
 	sim.cultivate(.63*g.get_cultivation_required())
-	assert(g.growth_ticks()==6 and is_equal_approx(g.hp_max,hp*1.03))
+	assert(g.growth_ticks()==6 and is_equal_approx(g.hp_max,hp*1.01))
 	var after=g.get_power()
 	g.current_slot=1
 	assert(g.autosave())
@@ -212,5 +225,5 @@ func attributes():
 	assert(is_equal_approx(g.hp_max,2460.*pow(1.05,40)*pow(1.2,4)))
 	sim.advance(500)
 	assert(g.cultivation==0. and g.growth_ticks()==0)
-	print("PASS 10% growth, no double on load, manual, HP +5% / +20%, gate and cap")
+	print("PASS total, 30/70 growth, legacy saves, HP +5% / +20%, gate and cap")
 	return true

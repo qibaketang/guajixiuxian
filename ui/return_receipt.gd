@@ -81,7 +81,7 @@ static func present(v,shade,data,replay):
 		line.tooltip_text = line.text
 		line.mouse_filter = Control.MOUSE_FILTER_PASS
 	elif cave:
-		v.txt("小境界可自动突破。九层圆满后，继续修炼可以提高渡劫成功率。" if data.after.step>data.before.step else "洞府打坐专注积累修为。前往普通秘境可同时收集晶石与宝匣。",50,530,1030,20,Style.TEA,wrap)
+		v.txt("小境界已晋升，九层圆满后可亲自引雷渡劫。" if data.after.step>data.before.step else "洞府打坐专注积累修为。前往普通秘境可同时收集晶石与宝匣。",50,530,1030,20,Style.TEA,wrap)
 	v.ribbon(46,578,1044,wrap)
 	var footer = "上次离线记录，收益已入账" if replay else "已在"+data.location+("继续静修" if cave else "接续自动战斗")
 	v.txt(footer,49,612,527 if cave else 355,21 if cave else 19,Style.TEA,wrap)
@@ -106,7 +106,7 @@ static func cave_detail(v,wrap,data):
 		var meter = v.put(Meter.new(),x,419,431,15,wrap)
 		meter.value = 100 if full else 100.0*stat.balance/stat.required
 		meter.pigment = Color("5c9790") if i==0 else Color("12aa88")
-		var amount = "修为圆满" if full else "修为    "+v.num(stat.balance)+" / "+v.num(stat.required)
+		var amount = "修为    "+MathUtils.grouped_total(v.g.total_at(stat.step,stat.balance))
 		if not stat.get("storm",{}).is_empty():
 			amount="九层圆满    ·    渡劫把握 "+stat.storm.label
 			meter.value=stat.storm.odds/10.

@@ -49,7 +49,7 @@ func run():
 		assert(World.area_at(book.SPOTS[id][1])==book.SPOTS[id][2],id)
 	assert(not book.spot_known("yard") and not book.allowed("w02"))
 	assert(not book.consult() and not book.use_chart() and not book.decide("w02","den"))
-	await hit(find_button("案上来信"))
+	await hit(view.mail_btn)
 	hides("藏潮坞")
 	hides("抱月楼")
 	await picture("天南尺牍-渡边问路")

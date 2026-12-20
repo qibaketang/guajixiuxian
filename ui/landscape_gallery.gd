@@ -175,10 +175,9 @@ func refresh_caves():
 		card.run.disabled=(not owned and not here and g.crystal<d.price) or (here and v.sim.current()=="")
 		card.run.tooltip_text="购入后立即入住，原秘境进度保留" if not owned else "入住后继续静修"
 		if id!=active: continue
-		var duration=v.sim.estimated_rest(g.get_cultivation_required()-g.cultivation,ratio)
-		lead.text="已达最高境界" if finished else "距本层圆满约 "+v.time_left(duration)
+		lead.text="已达最高境界" if finished else g.get_realm_text()+"层    ·    修为 "+MathUtils.grouped_total(g.total_cultivation())
 		if not gate.is_empty():
-			lead.text="十成把握   ·   额外修为按五成封存" if gate.odds==1000 else "距十成把握约 "+v.time_left(v.sim.estimated_rest(gate.remaining,ratio))
+			lead.text="十成把握   ·   额外修为按五成封存" if gate.odds==1000 else gate.name+"    ·    蓄势中"
 		if not here and not finished: lead.text+="     ·     相比当前洞府 %+.1f%%"%((ratio-1.0)*100.0)
 		hint.text="入住后开始静修，既有秘境进度保留。"
 		if not owned and not here:

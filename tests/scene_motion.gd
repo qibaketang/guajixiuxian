@@ -14,6 +14,9 @@ func run():
 	root.position = Vector2i(-4000,-4000)
 	root.size = Vector2i(1280,720)
 	game.start(2,true)
+	game.g.credit(game.g.get_cultivation_required()*.96)
+	game.refresh()
+	assert(game.meditation.nearing>.95)
 	game.enjoy_view()
 	game.set_process(false)
 	var start_time = game.meditation.time

@@ -80,11 +80,8 @@ var has_save: bool = false
 
 # ==================== 挂机设置 ====================
 
-## 小境界修满后自动突破，默认开启。
+## 仅供数值验证冻结境界，正式游玩小境界自然晋升。
 var auto_breakthrough: bool = true
-
-## 保留旧存档的停靠设置。无论是否停靠，大境界都只允许手动渡劫。
-var auto_stop_realm: int = -1
 
 ## 是否正在挂机秘境。true 时战斗界面会自动出招、打完自动进下一轮
 var idle_active: bool = false
@@ -126,7 +123,6 @@ var gear_seq: int = 1
 ## 新开一局时调用，把所有数据恢复成开局状态
 func reset_new_game() -> void:
 	journey = {}
-	auto_stop_realm = -1
 	auto_breakthrough = true
 	realm = Enums.Realm.QI_REFINING
 	sub_level = 1
@@ -209,7 +205,7 @@ const LAST_STEP := Enums.Realm.TRIBULATION * 9 - 1
 func at_limit(step: int = -1) -> bool:
 	return (get_step() if step < 0 else step) >= LAST_STEP
 
-## 只从当前进度推导，不保存已发放次数。最后一份在正式突破时计入。
+## 前九个进度点只吸收部分属性，余量在晋升时计入。
 func growth_ticks(required: float = 0.0) -> int:
 	if sub_level >= 9: return 0
 	if required <= 0.0: required = get_cultivation_required()
@@ -292,11 +288,18 @@ func get_step() -> int:
 	return realm_index * 9 + (sub_level - 1)
 
 
-## 取得突破当前小境界需要多少修为。
-## 公式：基础值 60 × 1.5 的(已走步数)次方。
-## 每层修为按原公式保留。实际基础时长由 progression.json 控制。
+const FIRST_COST := 60.0
+const COST_RATIO := 1.5
+
 func get_cultivation_required() -> float:
-	return 60.0 * pow(1.5, get_step())
+	return FIRST_COST * pow(COST_RATIO, get_step())
+
+## 已跨过的层数按等比和还原，余额保持存档原值。渡劫蓄势和封存不提前入账。
+static func total_at(step: int, balance: float) -> float:
+	return FIRST_COST * (pow(COST_RATIO, step) - 1.0) / (COST_RATIO - 1.0) + balance
+
+func total_cultivation() -> float:
+	return total_at(get_step(), cultivation)
 
 
 ## 取得洞府带来的打坐倍率
@@ -363,12 +366,12 @@ func get_cultivation_rate() -> float:
 	return get_cultivation_required() / base_seconds() * gain
 
 ## 炼气至化神一层保留每层 +18、+2、+60。此后每八个小境界接一次大境界突破。
-## 每一成修为按本层起始基础值发放，装备和灵纹不参与这次插值。
+## 只插值境界基础值，装备和灵纹沿用各自的加成。
 func realm_stats() -> Dictionary:
 	var cfg := DataDB.get_entry("progression","combat_growth")
 	var origin := (int(cfg.compound_from_realm) - 1) * 9
 	var step := get_step()
-	var progress := growth_ticks() / 10.0
+	var progress := growth_ticks() / 9.0 * float(cfg.absorbed_fraction)
 	var level := minf(step + progress, origin)
 	var factor := 1.0
 	if step >= origin:
@@ -404,15 +407,11 @@ func try_breakthrough() -> bool:
 	recalculate_stats()
 	return true
 
-## 是否还能继续自动突破。判断两条：功能是开的、还没到玩家设的停靠境界
 func _can_auto_break() -> bool:
-	if not auto_breakthrough or sub_level>=9:
-		return false
-	return auto_stop_realm < 0 or realm <= auto_stop_realm
+	return auto_breakthrough and sub_level < 9
 
 
-## 修为够了就一路自动往上突破，直到修为不够或碰到停靠境界。
-## 返回这次一共突破了几层，界面可以用它来播“突破”提示
+## 仅结算当前大境界内的小层，九层后保留主动渡劫。
 func try_auto_breakthrough() -> int:
 	var count: int = 0
 	# 加个保险上限，防止某些异常数据导致死循环
@@ -839,8 +838,6 @@ func to_dict() -> Dictionary:
 		"item_counts": item_counts,
 		"upgrades": upgrades,
 		"last_save_time": last_save_time,
-		"auto_breakthrough": auto_breakthrough,
-		"auto_stop_realm": auto_stop_realm,
 		"idle_realm_id": idle_realm_id,
 		"current_slot": current_slot,
 		"gears": gears,
@@ -925,9 +922,8 @@ func from_dict(d: Dictionary) -> void:
 	for item in gears: gear_seq = maxi(gear_seq,int(item.uid)+1)
 
 	last_save_time = float(d.get("last_save_time", 0.0))
-	# 挂机设置：老存档里没有这些字段时，用默认值兜住
-	auto_breakthrough = bool(d.get("auto_breakthrough", true))
-	auto_stop_realm = int(d.get("auto_stop_realm", -1))
+	# 旧版关闭自动突破、设置停靠的存档也按自然晋升处理。
+	auto_breakthrough = true
 	idle_realm_id = str(d.get("idle_realm_id", ""))
 	current_slot = int(d.get("current_slot", 1))
 	# 读档时一律不处于挂机状态，避免刚进游戏就自动开打
@@ -936,6 +932,7 @@ func from_dict(d: Dictionary) -> void:
 	has_save = true
 	# 攻防血由境界推算，读档后重算一次，保证和存档里的境界一致
 	hp = float(d.get("hp", 300.0))
+	try_auto_breakthrough()
 	recalculate_stats()
 
 

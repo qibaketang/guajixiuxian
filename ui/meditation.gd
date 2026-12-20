@@ -57,7 +57,7 @@ func _init_sky():
 
 func sync(sim):
 	stage=sim.g.realm
-	nearing=clampf(sim.g.cultivation/sim.g.get_cultivation_required(),0.,1.)
+	nearing=1.0 if sim.g.at_limit() else clampf(sim.g.cultivation/sim.g.get_cultivation_required(),0.,1.)
 	waiting=sim.g.gate_ready()
 	set_sky(int(sim.r.seconds))
 
@@ -92,34 +92,46 @@ func _light():
 
 func aura(animated):
 	var anchor=Vector2(805,488)
-	var pct=smoothstep(.65,1.,nearing)
+	var pct=smoothstep(.0,1.,nearing)
+	var gold=smoothstep(.78,1.,nearing)
 	var t=time if animated else 0.
-	var intensity=.13+minf(.19,stage*.029)+pct*.17
-	var tone=Color("80f5ed") if stage<3 else Color("f8d690")
-	if stage>=6: tone=Color("c3c7ff")
-	if stage>=2 or nearing>.65:
-		draw_texture_rect(haze,Rect2(518,209,566,561),false,Color(tone,intensity))
-	if stage>=5:
+	var intensity=.07+minf(.17,stage*.024)+pct*.18
+	var tone=Color("76f7e2") if stage<6 else Color("c3c7ff")
+	tone=tone.lerp(Color("ffda86"),gold)
+	draw_texture_rect(haze,Rect2(518,209,566,561),false,Color(tone,intensity))
+	# 临近圆满，内圈金辉沿人物两侧收拢，避开脸部和界面文字。
+	if gold>0.:
+		var glow=gold*(.88+.12*cos(t*1.8))
+		var halo_center=anchor-Vector2(0,36)
+		for n in 2:
+			var radius=211.+n*10.-gold*12.
+			for i in 8:
+				var a=TAU*i/8.+t*(.063 if n==0 else -.052)
+				draw_arc(halo_center,radius,a+.04,a+.68,28,Color(1.,.87,.56,glow*(.66-.22*n)),1.45,true)
+				var spot=halo_center+Vector2.from_angle(a)*radius
+				draw_circle(spot,2.4,Color(1.,.96,.8,.9*glow),true,-1,true)
+				draw_texture_rect(haze,Rect2(spot-Vector2.ONE*16,Vector2.ONE*32),false,Color(1.,.76,.31,.8*glow))
+	if stage>=5 and gold<1.:
 		for n in 2:
 			var r=195+26*n
 			for i in 12:
 				var angle=TAU*i/12.+t*(.049 if n==1 else -.043)
-				draw_arc(anchor+Vector2(0,-33),r,angle+.02,angle+.49,28,Color(tone,.45),1.5,true)
+				draw_arc(anchor+Vector2(0,-33),r,angle+.02,angle+.49,28,Color(tone,.45*(1.-gold)),1.5,true)
 				var p=anchor+Vector2(0,-33)+Vector2.from_angle(angle)*r
-				draw_circle(p,2.1,Color("ffe6ab"),true,-1,true)
+				draw_circle(p,2.1,Color("ffe6ab",1.-gold),true,-1,true)
 	if not animated: return
 	var center=Vector2(799,674)
 	var phase=fposmod(t,6.)/6.
 	draw_set_transform(center,0,Vector2(1,.218))
 	draw_arc(Vector2.ZERO,169+phase*232,0,TAU,124,Color(tone,.49*sin(PI*phase)),2.1,true)
 	draw_set_transform(Vector2.ZERO)
-	var count=21+stage*3+int(pct*17)
+	var count=16+stage*2+int(pct*32)
 	for i in count:
 		var u=fposmod(t*(.104+.008*(i%5)) + i*.618034,1.)
-		var a=i*2.39996+u*(.59+stage*.052)
+		var a=i*2.39996+u*(.59+stage*.052+pct*.82)
 		var rad=(1.-u*u)*(315+i%7*39.)
 		var q=anchor+Vector2(rad*cos(a),rad*.5*sin(a)+70.-sin(u*PI)*80.)
-		var alpha=sin(u*PI)*(.52+.36*pct)
+		var alpha=sin(u*PI)*(.49+.44*pct)
 		draw_texture_rect(haze,Rect2(q-Vector2.ONE*14.,Vector2.ONE*28.),false,Color(tone,alpha*.54))
 		draw_circle(q,1.5+(i%3)*.4,Color(tone.lerp(Color.WHITE,.57),alpha),true,-1,true)
 
@@ -192,7 +204,7 @@ func _draw():
 		draw_set_transform(Vector2.ZERO)
 	if field: draw_field(center,animated)
 	aura(animated)
-	if animated and time-awakening<2.4: illumination((time-awakening)/2.4)
+	if animated and time-awakening<2.05: illumination((time-awakening)/2.05)
 	for id in decorations: draw_prop(id)
 	draw_texture_rect(POT,BURNER,false,Color.WHITE.lerp(Color("a9c4dd"),night))
 	if show_smoke:

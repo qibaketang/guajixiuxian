@@ -62,7 +62,9 @@ func run():
 	sim.cultivate(g.get_cultivation_required()+g.Storm.capacity(g)*.52)
 	sim.r.seconds=2770
 	view.refresh()
-	assert(view.storm_button.visible and not view.manual_btn.visible and not view.idle_toggle.visible)
+	assert(view.storm_button.visible and view.meter.value==100)
+	assert(view.pace.text=="筑基雷劫" and not view.status.text.contains("%"))
+	assert(not view.storm_button.text.contains("%") and not view.headers[2].tooltip_text.contains("%"))
 	await shot("筑基劫-蓄势")
 	await hit(view.storm_button)
 	var rite=view.storm

@@ -204,6 +204,8 @@ func compare():
 	var results=[]
 	for mode in 4:
 		create(4)
+		# 四组按正式存档的自然晋升规则比较，含中途重载。
+		g.auto_breakthrough=true
 		equip("artifact_forest","artifact_1")
 		assert(act("home",0))
 		if mode>0:

@@ -1,11 +1,10 @@
 extends ProgressBar
 ## 金丝镶玉，空条、满条及临界值均可一眼辨认。
 const Ink = preload("res://ui/inkwork.gd")
-var pigment := Color.WHITE
-var growth_marks := false:
-	set(enabled):
-		if growth_marks == enabled: return
-		growth_marks = enabled
+var pigment := Color.WHITE:
+	set(color):
+		if pigment == color: return
+		pigment = color
 		queue_redraw()
 
 func _init():
@@ -29,12 +28,6 @@ func _draw():
 		if fill>6:
 			draw_line(Vector2(9,4),Vector2(4+fill,4),Color("fffce9bb"),1.4)
 			Ink.lozenge(self,Vector2(5+fill,mid),Vector2(3,mid-2),Color("fffbea"))
-	if growth_marks:
-		for i in range(1,10):
-			var x=6.5+(w-13)*i/10.0
-			var unlocked=get_as_ratio()+0.000001>=i/10.0
-			var ink=Color("11483ecc") if unlocked else Color("e3c89499")
-			draw_line(Vector2(x,mid-2.5),Vector2(x,mid+2.5),ink,1.4,true)
 	for x in [0,w]:
 		Ink.lozenge(self,Vector2(x,mid),Vector2(6.3,6.3),Color("b78b4b"))
 		Ink.lozenge(self,Vector2(x,mid),Vector2(4.4,4.4),Color("ffe2aa"))

@@ -15,6 +15,7 @@ var page := ""
 var ui := Control.new()
 var content: Control
 var note := Label.new()
+var promotion_banner: Control
 var life := 0.0
 var closing := false
 var previous_tick := 0
@@ -25,7 +26,6 @@ var sim
 var selected = -1
 var last_summary := {}
 var slot_id = 1
-var eta
 var hero_hp
 var enemy_hp
 var hpbar
@@ -163,7 +163,7 @@ func tell(s):
 	if is_instance_valid(hero_window): hero_window.feedback(s)
 	note.text = s
 	place_note()
-	note.visible = ui.visible
+	note.visible = ui.visible and not is_instance_valid(promotion_banner)
 	life = 3.2
 
 func skin(col,edge):
@@ -242,15 +242,10 @@ var pace
 var seal_btn
 var chronicle
 var mail_btn
-var manual_btn
 var storm
 var storm_button
-var storm_bar
 var climate_label
 var retreat_label
-var pulse_income=0.
-var pulse_time=0
-var idle_toggle
 var map_cards = {}
 var gallery
 var chest_counts = {}
@@ -752,77 +747,21 @@ func action_button(label,x,y,w,job):
 	return b
 
 func home():
-	outline(txt(DataDB.get_entry("caves",g.cave_id).name,45,563,164,35,Style.GOLD),4)
-	retreat_label=outline(txt("·  静修中",190,575,155,23,Style.JADE),4)
-	climate_label=outline(txt("",344,575,204,21,Style.MIST),4)
-	pulse_time=sim.r.seconds
-	pulse_income=sim.earned
-	storm_bar=bar(46,646,440,0,Style.GOLD)
-	pace = outline(txt("",46,620,526,23,Style.WHITE),4)
-	eta = outline(txt("",46,659,519,21,Style.MIST),4)
-	activity = action_button("修行记录",42,712,153,return_to_run)
-	idle_toggle = action_button("",207,712,175,toggle)
-	idle_toggle.tooltip_text="只自动突破小境界，九层圆满后须亲自渡劫"
-	storm_button=gilt("渡 劫",207,712,175,open_storm)
+	var cave_name = DataDB.get_entry("caves",g.cave_id).name
+	outline(txt(cave_name,45,638,151,34,Style.GOLD),4)
+	var gap=46+cave_name.length()*34+23
+	ornament(gap,653,4,28,Court.divider)
+	climate_label=outline(txt("",gap+22,650,207,21,Style.MIST),4)
+	ornament(44,700,24,24,Court.glint)
+	retreat_label=outline(txt("",79,693,104,23,Style.JADE),4)
+	pace = outline(txt("",186,694,309,22,Style.WHITE),4)
+	storm_button=gilt("渡 劫",334,688,126,open_storm)
 	storm_button.size.y=48
-	manual_btn = gilt("突 破",394,712,104,advance)
-	manual_btn.size.y = 48
-	mail_btn=action_button("案上来信",394,712,151,read_mail)
-	mail_btn.tooltip_text="天南尺牍    ·    可随时合卷，原处照常修行"
-	var gift = g.gears.is_empty() and (g.chests.get("starter",0)>0 or g.chests.get("chest_wood",0)>0)
-	var action = ""
-	var tip = ""
-	var job = Callable()
-	if gift:
-		action = "开启赠礼"
-		tip = "山门赠礼 · 领取青梢剑"
-		job = first_chest
-	elif not g.equipped_gear.has("weapon"):
-		for gear in g.gears:
-			if DataDB.get_entry("gear",gear.template).type=="weapon":
-				action = "查看佩剑"
-				tip = "装上佩剑提升战力"
-				job = equip.bind(gear.uid,"")
-				break
-	if action=="" and sim.r.maps.has(sim.r.last_map):
-		var id = sim.r.last_map
-		var last = sim.track(id)
-		action = "续战"+DataDB.get_entry("secret_realms",id).name+" · 第%d层"%last.level
-		tip = "最高通关 %d 层"%last.best
-		if last.target>0: tip += " · 待战 %d 层"%last.target
-		job = enter.bind(id,false)
-	var seal_x = 1164
-	if action!="":
-		var w = 300 if action.length()>5 else 196
-		seal_x -= w+12
-		var goal=gilt(action,1550-w,712,w,job)
-		goal.size.y=48
-		goal.add_theme_font_size_override("font_size",21)
-		goal.tooltip_text = tip
-	seal_btn = action_button("",seal_x,712,386,inspect_mark.bind("still"))
-	seal_btn.add_theme_font_size_override("font_size",19)
+	activity = action_button("修行录",1414,692,139,return_to_run)
+	activity.tooltip_text="查看修行记录与离线收益"
 
 func first_chest():
 	unpack("starter" if g.chests.get("starter",0)>0 else "chest_wood",1)
-
-func toggle():
-	g.auto_breakthrough = not g.auto_breakthrough
-	if g.auto_breakthrough: g.auto_stop_realm = -1
-	g.autosave()
-	show_page("静修")
-
-func advance():
-	var power=g.get_power()
-	var health=g.hp_max
-	if g.try_breakthrough():
-		meditation.awaken()
-		AudioManager.play_sfx("breakthrough")
-		g.autosave()
-		tell("突破至 "+g.get_realm_text()+"层    战力 %+.1f   气血 %+d"%[g.get_power()-power,g.hp_max-health])
-	else:
-		tell("修为不足或已达圆满")
-	sim.refresh()
-	refresh()
 
 func time_left(seconds):
 	if seconds>=86400: return "%d 天 %02d 时 %02d 分"%[int(seconds/86400),int(seconds/3600)%24,int(seconds/60)%60]
@@ -843,54 +782,19 @@ func refresh():
 		storm_button.visible=not gate.is_empty()
 		if page=="交锋":
 			temper_status.size.x=480 if storm_button.visible else 735
-			if storm_button.visible: storm_button.text="渡劫  ·  "+gate.label
+			if storm_button.visible: storm_button.text="渡 劫"
 	if page=="静修":
 		meditation.sync(sim)
-		climate_label.text=meditation.sky_title
-		retreat_label.text="·  待渡劫" if storm_button.visible else "·  静修中"
-		idle_toggle.visible=not storm_button.visible and not g.at_limit()
-		idle_toggle.text = "自动突破  "+("开" if g.auto_breakthrough else "关")
-		var stage = sim.imprint_rank("still")
-		var target = sim.imprints.still
-		seal_btn.text = "松风印  ·  圆满    ›" if stage==4 else "松风印  ·  "+sim.RANKS[stage+1]+"还需 "+time_left(int(target.thresholds[stage])-int(sim.r.still_seconds))+"  ›"
-		if stage>0 and sim.r.imprint=="": seal_btn.text = "已悟松风印  ·  前往佩戴  ›"
-		seal_btn.tooltip_text = "山海志 · 累计静修可提升松风印"
-		var need = g.get_cultivation_required()
-		var finished = g.at_limit()
-		pace.text = "已达最高境界" if finished else "修为 +%s / 分钟  ·  本次 +%s"%[num(60*sim.sitting_rate),num(sim.earned)]
-		var left = sim.estimated_rest(need-g.cultivation)
-		manual_btn.disabled = left>0 or finished
-		manual_btn.visible = g.sub_level<9 and (not manual_btn.disabled or not g._can_auto_break())
-		manual_btn.tooltip_text = "修为圆满后可手动突破"
-		mail_btn.position.x=510 if manual_btn.visible else 394
-		eta.text = "渡劫圆满" if finished else ("修为已满，随时可突破" if left==0 else "距圆满 "+time_left(left))
-		if g.sub_level<9 and left>0 and g.growth_ticks()<9:
-			eta.text+="    ·    下次成长 %d%%"%[(g.growth_ticks()+1)*10]
-		elif g.sub_level<9 and left>0:
-			eta.text+="    ·    "+("即将自动突破" if g._can_auto_break() else "圆满后可手动突破")
 		meditation.field=sim.lineage.ticking_field()
-		if meditation.field: eta.text+="   阵余 "+time_left(sim.lineage.row(1).field)
-		pace.tooltip_text="洞府 ×%.1f    ·    "%g.get_cave_mult()+sim.Lineage.method_name(sim.lineage.state.method)+("    ·    聚灵阵 ×1.10" if meditation.field else "")
-		if g.sub_level<9: pace.tooltip_text+="\n每一成修为自动提升攻击、防御和气血，突破时补齐最后一成。"
-		pace.mouse_filter=Control.MOUSE_FILTER_PASS
-		storm_bar.visible=storm_button.visible
-		pace.position.y=606 if storm_button.visible else 620
+		climate_label.text=meditation.sky_title
+		retreat_label.text="静修中"
+		pace.text="修为 +%s / 秒"%num(sim.sitting_rate)
 		if storm_button.visible:
-			storm_bar.value=gate.odds/10.
-			pace.text=gate.name+"    ·    渡劫成功率  "+gate.label
-			eta.text="距十成把握约 "+time_left(sim.estimated_rest(gate.remaining)) if gate.remaining>0 else "已封存 "+num(gate.bank)+" 修为    ·    后续按 %d%% 封存"%roundi(gate.factor*100)
-			pace.tooltip_text="九层圆满    ·    静修和秘境修为均转为渡劫把握，十成必成"
-		elif g.sub_level==9 and not finished:
-			eta.text="距圆满 "+time_left(left)+"     圆满后可渡劫"
-		# 含万亿单位的收益和长倒计时仍留在静修区内。
-		for info in [pace,eta]:
-			var sz=23 if info==pace else 21
-			var width=526 if info==pace else 519
-			var font=info.get_theme_font("font")
-			while sz>17 and font.get_string_size(info.text,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x>width:
-				sz-=1
-			if info.get_theme_font_size("font_size")!=sz: info.add_theme_font_size_override("font_size",sz)
-			info.size.x=width
+			retreat_label.text="待渡劫"
+			pace.text=gate.name
+		elif g.at_limit():
+			retreat_label.text="已圆满"
+			pace.text=""
 	elif is_instance_valid(hall):
 		hall.refresh()
 	elif is_instance_valid(village):
@@ -911,8 +815,9 @@ func refresh():
 		chronicle.refresh()
 
 func _process(delta):
-	life -= delta
-	note.visible = ui.visible and life>0 and get_child(-1)==note
+	# 晋升与领悟可能在同一秒触发，先展示晋升，再读后续通知。
+	if not is_instance_valid(promotion_banner): life -= delta
+	note.visible = ui.visible and life>0 and get_child(-1)==note and not is_instance_valid(promotion_banner)
 	if art.title or sim==null: return
 	if is_instance_valid(storm) and storm.phase=="casting":
 		previous_tick=Time.get_ticks_msec()
@@ -928,11 +833,10 @@ func _process(delta):
 		sim.daily()
 		g.autosave()
 		previous_tick = Time.get_ticks_msec()
-		tell("已补算暂停期间的挂机收益，可在修行记录回看")
+		tell("已补算暂停期间的挂机收益，可在修行录回看")
 		refresh()
 		return
 	var old_step = g.get_step()
-	var old_ticks = g.growth_ticks()
 	var was_ready = g.gate_ready()
 	var was_certain = was_ready and g.storm_charge>=g.Storm.capacity(g)
 	var old_power = g.get_power() if sim.r.fraction+delta>=1.0 else 0.0
@@ -942,23 +846,21 @@ func _process(delta):
 	sim.advance(delta)
 	if prev==sim.r.seconds: return
 	sim.daily()
-	if page=="静修" and sim.r.seconds-pulse_time>=6:
-		sitting_feedback(old_step)
 	if old_step!=g.get_step():
 		if page=="静修": meditation.awaken()
 		var unlocked = []
 		for k in g.SLOT_KEYS:
 			if g.OPEN_AT[g.SLOT_KEYS.find(k)]==g.realm and g.sub_level==1:
 				unlocked.append(g.SLOT_NAMES[k])
-		tell("突破至 "+g.get_realm_text()+"层   战力 %+.1f   气血 %+d"%[g.get_power()-old_power,g.hp_max-old_hp]+("    新增 "+"、".join(unlocked) if unlocked else ""))
-	elif g.growth_ticks()>old_ticks and g.realm>=5 and was=="" and page in ["静修","交锋"]:
-		tell("修为达 %d%%    战力 %+.1f    气血 %+d"%[g.growth_ticks()*10,g.get_power()-old_power,g.hp_max-old_hp])
+		var gain="战力 %+d    气血 %+d"%[int(g.get_power())-int(old_power),int(g.hp_max)-int(old_hp)]
+		if unlocked: gain+="    新增 "+"、".join(unlocked)
+		promotion_feedback(gain)
 	if g.gate_ready() and sim.r.trial=="" and not was_certain:
 		var ready=g.Storm.status(g)
 		if not was_ready or ready.odds==1000:
 			AudioManager.play_sfx("breakthrough",-4.)
 			if page=="静修": meditation.awaken()
-			tell(ready.name+"已有十成把握    ·    后续修为按五成封存" if ready.odds==1000 else g.get_realm_text()+"层圆满    ·    可以渡劫，继续修炼可提高成功率")
+			tell(ready.name+"  ·  蓄势已满" if ready.odds==1000 else g.get_realm_text()+"层圆满  ·  天劫将至")
 			g.autosave()
 	if was!="" and sim.r.trial=="":
 		if is_instance_valid(battle_record): battle_record.queue_free()
@@ -997,7 +899,7 @@ func _process(delta):
 	if not sim.discoveries.is_empty():
 		if page=="静修": meditation.awaken()
 		var notice = "山海志    "+"、".join(sim.discoveries.values())
-		if old_step!=g.get_step():
+		if old_step!=g.get_step() and not is_instance_valid(promotion_banner) and ui.visible:
 			notice = note.text+"    ·    "+notice
 		tell(notice)
 		g.autosave()
@@ -1008,17 +910,28 @@ func _process(delta):
 		tell(text_note)
 		g.autosave()
 
-func sitting_feedback(old_step):
-	var amount=sim.earned-pulse_income
-	pulse_time=sim.r.seconds
-	pulse_income=sim.earned
-	if amount<=0 or g.get_step()!=old_step or g.gate_ready() or get_child(-1)!=note: return
-	if not ui.visible or not SettingsManager.interface_motion: return
-	var gain=outline(center("修为 +"+num(amount),592,249,416,25,Style.JADE),4)
-	var tw=gain.create_tween()
-	tw.tween_property(gain,"position:y",194.,1.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(gain,"modulate:a",0.,.68).set_delay(.87)
-	tw.tween_callback(gain.queue_free)
+func promotion_feedback(gain):
+	if not ui.visible: return
+	var title="晋升  ·  "+g.get_realm_text()+"层"
+	if page!="静修" or get_child(-1)!=note:
+		tell(title+"    "+gain)
+		return
+	life=0.
+	note.hide()
+	if is_instance_valid(promotion_banner): promotion_banner.queue_free()
+	var plaque=ornament(519,124,562,99,Court.promotion_wash)
+	promotion_banner=plaque
+	outline(center(title,0,6,562,31,Style.GOLD,plaque),4)
+	outline(center(gain,0,55,562,21,Style.WHITE,plaque),4)
+	var tween=plaque.create_tween()
+	if SettingsManager.interface_motion:
+		plaque.modulate.a=0.
+		tween.tween_property(plaque,"modulate:a",1.,.17)
+		tween.tween_interval(1.56)
+		tween.tween_property(plaque,"modulate:a",0.,.32)
+	else:
+		tween.tween_interval(2.05)
+	tween.tween_callback(plaque.queue_free)
 
 func sound_turn():
 	if not SettingsManager.combat_sounds or get_child(-1)!=note: return

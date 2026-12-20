@@ -146,18 +146,11 @@ func refresh():
 		l.text=str(values[key])
 		var large=l.text.length()>8
 		l.add_theme_font_size_override("font_size",(31 if large else 44) if key=="power" else (18 if large else 24))
-	var need=g.get_cultivation_required()
-	fields.cultivation.text=v.num(g.cultivation)+" / "+v.num(need) if not g.at_limit() else "渡劫圆满"
-	progress.growth_marks=g.sub_level<9
-	progress.value=g.cultivation*100.0/maxf(need,1.0) if not g.at_limit() else 100.0
+	fields.cultivation.text=MathUtils.grouped_total(g.total_cultivation())
 	fields.cultivation.mouse_filter=MOUSE_FILTER_PASS
-	fields.cultivation.tooltip_text="每积累一成修为，攻击、防御和气血同步提升。突破时补足最后一成。" if progress.growth_marks else "九层圆满后由你决定何时引雷。" if not g.at_limit() else ""
-	var gate=g.Storm.status(g)
-	fields.meter_title.text="修为" if gate.is_empty() else "渡劫"
-	progress.pigment=Color("4cddbd") if gate.is_empty() else Style.GOLD
-	if not gate.is_empty():
-		progress.value=gate.odds/10.
-		fields.cultivation.text=gate.name+"    "+gate.label
+	fields.cultivation.tooltip_text="九层圆满，待渡劫" if g.gate_ready() else "当前总修为"
+	progress.value=100.0 if g.at_limit() else g.cultivation*100.0/g.get_cultivation_required()
+	progress.pigment=Style.GOLD if g.gate_ready() else Style.JADE
 	var line=v.sim.lineage
 	var home=line.state.home
 	fields["宗门"].text=line.NAMES[home] if home!=line.FREE else "尚未入门"

@@ -26,7 +26,7 @@ func key(code):
 
 func press(caption):
 	for b in game.ui.find_children("*","Button",true,false):
-		if b.text==caption and not b.disabled:
+		if (b.text==caption or b.accessibility_name==caption) and not b.disabled:
 			b.pressed.emit()
 			return
 	assert(false,"Button not found "+caption)
@@ -54,7 +54,7 @@ func run():
 	await snap("松风台赏景-4K",Vector2i(3840,2160))
 	key(KEY_ESCAPE)
 	assert(game.ui.visible)
-	press("赏景  ·  H")
+	press("赏景")
 	assert(not game.ui.visible)
 	var click = InputEventMouseButton.new()
 	click.pressed = true
