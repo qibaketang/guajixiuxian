@@ -17,6 +17,7 @@ var field=false:
 	set(value):
 		if field==value: return
 		field=value
+		if is_node_ready(): light_plate.material.set_shader_parameter("field",1. if field else 0.)
 		queue_redraw()
 var time := 0.0
 var awakening := -10.0
@@ -38,6 +39,16 @@ var waiting=false
 var tempest=0.
 var gleam=0.
 var in_ritual=false
+var light_plate=ColorRect.new()
+var foreground=Node2D.new()
+var breath=.5
+var breeze=1.
+var bloom=0.
+var energy=0.
+var held_energy=0.
+var last_tick_light=0.
+var light_tick_time=-1.
+var jade=Color("76f7e2")
 static var sky_tex:Texture2D
 const WEATHER=[0,1,2,1,0,0,1,2,0,1,0,2]
 
@@ -56,8 +67,13 @@ func _init_sky():
 	background.material.set_shader_parameter("vapor",sky_tex)
 
 func sync(sim):
+	var step_light=1.0 if sim.g.at_limit() else clampf(sim.g.cultivation/sim.g.get_cultivation_required(),0.,1.)
+	# Blend ordinary one-second ticks only. Jumps during a load or cave change snap to the real state.
+	if step_light!=nearing:
+		last_tick_light=energy if int(sim.r.seconds)==world_second+1 and step_light>nearing and step_light-nearing<.12 else step_light
+		light_tick_time=time
+		nearing=step_light
 	stage=sim.g.realm
-	nearing=1.0 if sim.g.at_limit() else clampf(sim.g.cultivation/sim.g.get_cultivation_required(),0.,1.)
 	waiting=sim.g.gate_ready()
 	set_sky(int(sim.r.seconds))
 
@@ -80,66 +96,127 @@ func set_sky(seconds):
 func _light():
 	var mat=background.material
 	var w=tempest if in_ritual else (.33 if waiting else 0.)
+	var moving=SettingsManager.interface_motion
+	# A single breath drives the shoulders, palm light and intake of motes.
+	var phase=time*TAU/5.6
+	breath=.5-.5*cos(phase+.19*sin(phase)) if moving else .44
+	var draft=.80+.24*sin(time*.79-.42)+.15*sin(time*.349+1.6)
+	breeze=(draft+.22*rain+w*.60)*(.57 if tile==0 else 1.)
+	var since=time-awakening
+	bloom=sin(PI*since/2.05) if moving and since>=0. and since<2.05 else 0.
+	# Carry the pre-promotion light into the burst, independently of the reset meter.
+	var gathering=lerpf(last_tick_light,nearing,smoothstep(0.,.76,time-light_tick_time))
+	energy=maxf(gathering,held_energy*(1.-smoothstep(.0,1.65,since))) if moving else nearing
+	jade=Color("66f4df") if stage<6 else Color("c2daff")
+	var fx=light_plate.material
+	fx.set_shader_parameter("clock_s",time)
+	fx.set_shader_parameter("charge",energy)
+	fx.set_shader_parameter("breath",breath)
+	fx.set_shader_parameter("bloom",bloom)
+	fx.set_shader_parameter("rank_glow",smoothstep(3.,8.,float(stage)))
+	fx.set_shader_parameter("field",1. if field else 0.)
+	fx.set_shader_parameter("floor_visible",1. if show_ribbons else 0.)
+	fx.set_shader_parameter("dim",1.-.43*w)
+	fx.set_shader_parameter("jade",Vector3(jade.r,jade.g,jade.b))
+	foreground.queue_redraw()
 	mat.set_shader_parameter("atmosphere",Vector4(night,warmth,clouds,rain))
 	mat.set_shader_parameter("location",tile+1)
+	mat.set_shader_parameter("drift_enabled",show_mist)
 	mat.set_shader_parameter("tempest",w)
 	mat.set_shader_parameter("gleam",gleam)
 	mat.set_shader_parameter("sky_time",time)
 	var light=Vector3.ONE.lerp(Vector3(.56,.76,.94),night)
 	light=light.lerp(Vector3(1.06,.945,.84),warmth).lerp(Vector3(.75,.88,.97),clouds*.67)
 	light=light.lerp(Vector3(.68,.8,.96),w)
-	adept.illuminate(time,SettingsManager.interface_motion,light,rain+w*2.,stage,nearing,gleam)
+	adept.illuminate(time,moving,light,breeze,stage,energy,gleam,breath,bloom)
 
 func aura(animated):
-	var anchor=Vector2(805,488)
-	var pct=smoothstep(.0,1.,nearing)
-	var gold=smoothstep(.78,1.,nearing)
-	var t=time if animated else 0.
-	var intensity=.07+minf(.17,stage*.024)+pct*.18
-	var tone=Color("76f7e2") if stage<6 else Color("c3c7ff")
-	tone=tone.lerp(Color("ffda86"),gold)
-	draw_texture_rect(haze,Rect2(518,209,566,561),false,Color(tone,intensity))
-	# 临近圆满，内圈金辉沿人物两侧收拢，避开脸部和界面文字。
-	if gold>0.:
-		var glow=gold*(.88+.12*cos(t*1.8))
-		var halo_center=anchor-Vector2(0,36)
-		for n in 2:
-			var radius=211.+n*10.-gold*12.
-			for i in 8:
-				var a=TAU*i/8.+t*(.063 if n==0 else -.052)
-				draw_arc(halo_center,radius,a+.04,a+.68,28,Color(1.,.87,.56,glow*(.66-.22*n)),1.45,true)
-				var spot=halo_center+Vector2.from_angle(a)*radius
-				draw_circle(spot,2.4,Color(1.,.96,.8,.9*glow),true,-1,true)
-				draw_texture_rect(haze,Rect2(spot-Vector2.ONE*16,Vector2.ONE*32),false,Color(1.,.76,.31,.8*glow))
-	if stage>=5 and gold<1.:
-		for n in 2:
-			var r=195+26*n
-			for i in 12:
-				var angle=TAU*i/12.+t*(.049 if n==1 else -.043)
-				draw_arc(anchor+Vector2(0,-33),r,angle+.02,angle+.49,28,Color(tone,.45*(1.-gold)),1.5,true)
-				var p=anchor+Vector2(0,-33)+Vector2.from_angle(angle)*r
-				draw_circle(p,2.1,Color("ffe6ab",1.-gold),true,-1,true)
 	if not animated: return
-	var center=Vector2(799,674)
-	var phase=fposmod(t,6.)/6.
-	draw_set_transform(center,0,Vector2(1,.218))
-	draw_arc(Vector2.ZERO,169+phase*232,0,TAU,124,Color(tone,.49*sin(PI*phase)),2.1,true)
-	draw_set_transform(Vector2.ZERO)
-	var count=16+stage*2+int(pct*32)
-	for i in count:
-		var u=fposmod(t*(.104+.008*(i%5)) + i*.618034,1.)
-		var a=i*2.39996+u*(.59+stage*.052+pct*.82)
-		var rad=(1.-u*u)*(315+i%7*39.)
-		var q=anchor+Vector2(rad*cos(a),rad*.5*sin(a)+70.-sin(u*PI)*80.)
-		var alpha=sin(u*PI)*(.49+.44*pct)
-		draw_texture_rect(haze,Rect2(q-Vector2.ONE*14.,Vector2.ONE*28.),false,Color(tone,alpha*.54))
-		draw_circle(q,1.5+(i%3)*.4,Color(tone.lerp(Color.WHITE,.57),alpha),true,-1,true)
+	var tone=jade.lerp(Color("ffdd8e"),smoothstep(.76,1.,energy))
+	var strength=energy*.56+minf(.23,.026*stage)+(.21 if field else 0.)
+	# Independent periods and positions prevent the motes from forming a rotating grid.
+	for i in 76:
+		var weight=clampf(22.+54.*strength-i,0.,1.)
+		if weight<=0.: break
+		var seed=fposmod(i*.75487766,.9999)
+		var u=fposmod(time/(5.6+3.7*seed)+i*.56984029,1.)
+		var radius=(1.-u*u)*(227.+fposmod(i*137.4,194.))
+		var angle=i*2.39996+u*(1.15+seed)+.16*breath
+		var p=Vector2(806,630)+Vector2(radius*cos(angle),.31*radius*sin(angle))
+		p.y-=sin(PI*u*.85)*(117.+fposmod(i*81.7,180.))
+		p.x-=breeze*14.*sin(u*PI)
+		var alpha=sin(u*PI)*(.47+.36*energy+.16*breath)*weight
+		var extent=9.+8.*seed
+		if night<.6:
+			draw_circle(p,2.45+seed,Color(.09,.37,.38,.26*alpha*(1.-night)),true,-1,true)
+		draw_texture_rect(haze,Rect2(p-Vector2.ONE*extent,Vector2.ONE*extent*2),false,Color(tone,alpha*.54))
+		draw_circle(p,1.+1.36*seed,Color(tone.lerp(Color.WHITE,.62),alpha),true,-1,true)
+	if show_ribbons:
+		for side in [-1.,1.]:
+			silk_arc(self,side,false,tone)
+
+# Wisps appear behind the figure, then pass over just the lower edge of the sleeves.
+func silk_arc(layer,side,near,tone):
+	var path=PackedVector2Array()
+	var shine=PackedColorArray()
+	var veil=PackedColorArray()
+	var rhythm=time*.91+side*1.73
+	var sweep=fposmod(time/6.8+side*.27,1.)
+	var strength=(.42+.35*breath+.23*energy)*(1.-tempest*.58)
+	for j in 49:
+		var u=j/48.
+		var taper=sin(u*PI)
+		var wobble=sin(5.9*u-rhythm)*(.55+.45*breeze)
+		var point:Vector2
+		if near:
+			point=Vector2(800.+side*lerpf(317.,24.,u),655.+51.*sin(PI*u*.79)-22.*u)
+			point.y+=taper*(14.*wobble-26.*breath)
+		else:
+			point=Vector2(800.+side*(225.+74.*sin(PI*u*1.52)+17.*wobble),665.-246.*u)
+			point.y+=taper*(21.*wobble-18.*breath)
+		var gleam_at=exp(-pow((sweep-u)*8.,2.))
+		var alpha=taper*strength
+		path.append(point)
+		shine.append(Color(tone.lerp(Color.WHITE,.55),alpha*(.39+.54*gleam_at)))
+		veil.append(Color(tone,alpha*(.092+.076*gleam_at)))
+	var marker=minf(47.9999,sweep*48.)
+	var index=floori(marker)
+	var star=path[index].lerp(path[index+1],marker-index)
+	layer.draw_polyline_colors(path,veil,9.5,true)
+	layer.draw_polyline_colors(path,shine,1.45,true)
+	layer.draw_texture_rect(haze,Rect2(star-Vector2.ONE*12.,Vector2.ONE*24.),false,Color(tone,sin(PI*sweep)*strength*.7))
+
+func nearer_light():
+	if not SettingsManager.interface_motion: return
+	var tone=jade.lerp(Color("ffe2a1"),smoothstep(.74,1.,energy))
+	if show_ribbons:
+		for side in [-1.,1.]:
+			silk_arc(foreground,side,true,tone)
+	# Golden specks float in from the cuffs. The eye line and hands remain unobstructed.
+	for i in 14:
+		var u=fposmod(time/(4.6+.28*(i%7))+i*.38196,1.)
+		var side=-1. if i%2==0 else 1.
+		var radius=lerpf(266.,31.,u)
+		var p=Vector2(812.+side*radius,647.-80.*u+18.*sin(u*TAU+i))
+		p.y+=sin(u*PI)*(i%4*13.-10.)
+		var alpha=sin(u*PI)*(.32+.36*energy+.28*breath)
+		foreground.draw_texture_rect(haze,Rect2(p-Vector2.ONE*10.,Vector2.ONE*20.),false,Color(tone,alpha*.48))
+		foreground.draw_circle(p,1.35,Color("ffefc1",alpha),true,-1,true)
 
 func _ready():
 	add_child(background)
 	_init_sky()
+	light_plate.size=Vector2(800,620)
+	light_plate.position=Vector2(400,156)
+	light_plate.mouse_filter=MOUSE_FILTER_IGNORE
+	light_plate.show_behind_parent=true
+	light_plate.material=ShaderMaterial.new()
+	light_plate.material.shader=preload("res://ui/retreat_light.gdshader")
+	add_child(light_plate)
 	add_child(adept)
 	adept.rig(HERO,SEAT)
+	add_child(foreground)
+	foreground.draw.connect(nearer_light)
 	set_sky(0)
 	background.display(Painting.CAVES[tile+1])
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -182,27 +259,8 @@ func _process(delta):
 
 func _draw():
 	var animated = SettingsManager.interface_motion
-	if show_mist and tile!=0:
-		for i in 6:
-			var x = 205+i*232+sin(time*TAU/42+i*1.6)*107
-			var y = 383+i%3*58+cos(time*TAU/32+i)*15
-			draw_texture_rect(haze,Rect2(x-318,y-61,636,122),false,Color("fff8ed23"))
-	var center=Vector2(799,674)
-	draw_texture_rect(haze,Rect2(514,635,573,78),false,Color("1c150edc"))
+	draw_texture_rect(haze,Rect2(535,638,516,63),false,Color("1c150ebf"))
 	draw_texture_rect(haze,Rect2(982,674,202,32),false,Color("180e05bf"))
-	# Qi flows in the plane of the floor, keeping the silhouette still and crisp.
-	if show_ribbons:
-		draw_set_transform(center,0,Vector2(1,.21))
-		for index in [0,1]:
-			var radius = 262.0+index*15
-			draw_arc(Vector2.ZERO,radius,0,TAU,160,Color("fff1b798"),2,true)
-			for j in 6:
-				var start = j*TAU/6+time*TAU/(21 if index==0 else -42)
-				draw_arc(Vector2.ZERO,radius,start,start+.31,20,Color("adfff3b0"),5.0,true)
-				var p=Vector2.from_angle(start)*radius
-				draw_circle(p,5,Color("fff8dd"),true,-1,true)
-		draw_set_transform(Vector2.ZERO)
-	if field: draw_field(center,animated)
 	aura(animated)
 	if animated and time-awakening<2.05: illumination((time-awakening)/2.05)
 	for id in decorations: draw_prop(id)
@@ -212,43 +270,21 @@ func _draw():
 	if animated: weather()
 
 
-func draw_field(at,animated):
-	var phase=fposmod(time,36.)*TAU/36. if animated else 0.
-	draw_texture_rect(haze,Rect2(at-Vector2(401,145),Vector2(802,244)),false,Color("91ffdc58"))
-	draw_set_transform(at,0.,Vector2(1.,.212))
-	for radius in [281.,295.,308.]:
-		draw_arc(Vector2.ZERO,radius,0.,TAU,150,Color("ffe3aab7"),1.8,true)
-	for i in 12:
-		var a=phase+TAU*i/12
-		var dir=Vector2.from_angle(a)
-		draw_arc(Vector2.ZERO,301.,a+.074,a+.445,18,Color("92f4e2cd"),4.,true)
-		var mid=dir*294
-		var edge=dir.orthogonal()*16.
-		draw_colored_polygon([dir*267.,mid+edge,dir*325.,mid-edge],Color("fff4caae"))
-		draw_colored_polygon([dir*277.,mid+edge*.6,dir*311.,mid-edge*.6],Color("239b85b2"))
-	draw_set_transform(Vector2.ZERO)
-	if animated:
-		for i in 18:
-			var a=phase+TAU*i/18
-			var origin=at+Vector2(301.*cos(a),63.*sin(a))
-			var t=fposmod(phase*6./TAU+i*.345,1.)
-			var point=origin-Vector2(0,t*(72+11*(i%3)))
-			draw_texture_rect(haze,Rect2(point-Vector2.ONE*9,Vector2.ONE*18),false,Color(.43,1.,.88,.72*sin(t*PI)))
-			draw_circle(point,1.6,Color(.91,1.,.84,.9*sin(t*PI)),true,-1,true)
-
 func incense(i):
 	var path = PackedVector2Array()
 	var colors = PackedColorArray()
 	for j in 61:
 		var u = j/60.0
-		var phase = u*12.0-time*TAU/8+i*.68
-		var bend = u*(29*sin(phase)+17*cos(phase*.5)-51*u)
-		path.append(Vector2(1098+bend+4*(i-1),612-186*u))
-		colors.append(Color(1,.98,.93,.52*(1-u)))
-	draw_polyline_colors(path,colors,3.4-i*.85,true)
+		var phase = u*10.8-time*1.31+i*.52
+		var bend = u*(24*sin(phase)+14*cos(phase*.54)-u*(36.+26.*breeze))
+		path.append(Vector2(1098+bend+3*(i-1),611-182*u))
+		colors.append(Color(.94,.98,1.,(.14 if i==0 else .31)*(1.-u*u)*(1.-u*.56)))
+	draw_polyline_colors(path,colors,[7.4,2.8,1.35][i],true)
 
 func awaken():
-	if SettingsManager.interface_motion: awakening = time
+	if SettingsManager.interface_motion:
+		held_energy=nearing
+		awakening=time
 
 func illumination(t):
 	var fade = sin(t*PI)
@@ -288,12 +324,27 @@ func weather():
 		var glow=Color(.85,.96,1.,rain*(.16+.026*(i%7))*sin(y*PI/656.))
 		draw_polyline_colors([p,p+streak*.73,p+streak],[Color(glow,0.),glow,Color(glow,glow.a*.72)],.91,true)
 	if tile==0: return
-	for i in 18:
-		var u=fposmod(time/1.97+i*.37,1.)
-		var x=211+fposmod(i*163.,1110.)
-		var y=622+sin(i*2.2)*53 if tile==-1 else (481+sin(i*2.2)*39)
-		if tile==1 and x<405: continue
-		if tile==2 and (x<450 or x>1250): continue
-		draw_set_transform(Vector2(x,y),0,Vector2(1,.205))
-		draw_arc(Vector2.ZERO,22*u,0,TAU,32,Color(.78,.94,1.,rain*.69*sin(PI*u)),1.6,true)
-	draw_set_transform(Vector2.ZERO)
+	# A new sample for each impact, including the ripple after the initial drop.
+	# Use the actual horizontal surfaces so no rings appear on the wall or the bridge.
+	var plane=Rect2(157,579,1271,108)
+	if tile==1: plane=Rect2(451,462,862,94)
+	if tile==2: plane=Rect2(425,445,790,72)
+	for i in 21:
+		var age=time/(1.26+.137*(i%6))+i*.61803
+		var mark=floorf(age)+i*17.
+		var u=fposmod(age,1.)
+		var hit=plane.position+plane.size*Vector2(fposmod(mark*.75488,1.),fposmod(mark*.56984,1.))
+		var reach=14.+9.*fposmod(mark*.34732,1.)
+		var bright=rain*(.3+.16*fposmod(mark*.25891,1.))
+		if u<.23:
+			var tip=hit-Vector2(1.2,5.)*sin(u*PI/.23)
+			draw_line(hit,tip,Color(.84,.97,1.,bright*(1.-u/.23)),1.2,true)
+		for lag in [0.,.21]:
+			if u<=lag: continue
+			var wave=(u-lag)/(1.-lag)
+			var radius=reach*(1.-pow(1.-wave,2.))
+			var opacity=bright*sin(PI*pow(wave,.66))*(1.-lag*2.)
+			var arc=PackedVector2Array()
+			for j in 29:
+				arc.append(hit+Vector2.from_angle(TAU*j/28.)*Vector2(radius,radius*.195))
+			draw_polyline(arc,Color(.78,.94,1.,opacity),1.08,true)

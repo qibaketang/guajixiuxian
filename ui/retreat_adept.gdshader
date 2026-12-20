@@ -7,33 +7,62 @@ uniform vec3 light_tint=vec3(1.);
 uniform float core=0.;
 uniform float power=0.;
 uniform float spark=0.;
+uniform float breath=.5;
+uniform float bloom=0.;
+
+float zone(float x,float a,float b,float c,float d){
+	return smoothstep(a,b,x)*(1.-smoothstep(c,d,x));
+}
 
 void vertex(){
 	vec2 uv=UV;
 	float t=breath_time;
-	float chest=sin(t*1.24-.6)+.13*sin(2.48*t-.9);
-	float seated=1.-smoothstep(.42,.82,uv.y);
-	float spine=1.-smoothstep(.105,.276,abs(uv.x-.52));
-	// Body anchored at knees, hair rooted at the crown. Phase lag travels to the free ends.
-	// Keep the face and topknot still. The collar and shoulders rise below the jaw.
-	float lift=chest*activity*seated*spine*smoothstep(.285,.429,uv.y);
-	VERTEX.y-=lift*1.75;
-	VERTEX.x+=(uv.x-.52)*lift*4.;
-	float hair=(1.-smoothstep(.04,.43,uv.x))*(1.-smoothstep(.42,.66,uv.y));
-	float silk=(smoothstep(.12,.48,abs(uv.x-.515)))*smoothstep(.40,.66,uv.y)*(1.-smoothstep(.86,.99,uv.y));
-	float sway=t*.98+uv.x*6.6+uv.y*2.;
-	float gust=(1.+wind_strength*.44)*activity;
-	VERTEX.y+=gust*(hair*(4.2*sin(sway)+1.4*sin(t*1.42+uv.x*14.))+silk*3.3*sin(sway-1.));
-	VERTEX.x+=gust*(hair*1.84*cos(sway+.21)+silk*2.13*sin(t*.81+uv.y*7.4));
+	// Lift the ribcage under the collar. Both hands, knees, seat and face stay put.
+	float rib=zone(uv.y,.283,.382,.448,.605)*zone(uv.x,.27,.395,.665,.78);
+	float side=abs(uv.x-.529);
+	float shoulder=zone(side,.06,.16,.19,.29)*zone(uv.y,.288,.37,.415,.665);
+	float lift=(breath-.48)*(rib*3.8+shoulder*1.8);
+	vec2 move=vec2((uv.x-.529)*lift*2.45,-lift);
+
+	// A bend propagates outwards from the tie. The two silk tails lag behind the hair.
+	float end=1.-smoothstep(.107,.458,uv.x);
+	float thin=1.-smoothstep(.232,.325,uv.y);
+	float hair=end*(1.-smoothstep(.395,.535,uv.y));
+	float lag=end*2.45+uv.y*4.4;
+	float crest=sin(t*1.04-lag)+.36*sin(t*1.68-1.65*lag);
+	float whip=sin(t*1.13-3.3*end+uv.y*10.)+.23*sin(t*2.-end*6.);
+	move.y+=hair*wind_strength*mix(7.8*crest,13.*whip,thin);
+	move.x+=hair*wind_strength*(2.2*cos(t*.97-lag)+1.5*thin*whip);
+
+	float train=(1.-smoothstep(.06,.353,uv.x))*zone(uv.y,.44,.53,.635,.79);
+	float hem=smoothstep(.25,.515,side)*zone(uv.y,.45,.69,.82,.906);
+	float silk=t*.815-uv.y*6.1+uv.x*9.6;
+	move.y+=wind_strength*(train*10.6*sin(silk+.36*crest)+hem*4.6*sin(silk-1.5));
+	move.x+=wind_strength*(train*3.8*cos(silk-.32)+hem*2.9*sin(t*.92+uv.y*4.));
+	VERTEX+=activity*move;
+}
+
+float light_spot(vec2 offset,float scale){
+	vec2 p=offset*vec2(1.333,1.)*scale;
+	return exp(-dot(p,p));
 }
 
 void fragment(){
 	vec4 tex=texture(TEXTURE,UV);
-	vec2 p=(UV-vec2(.524,.626))*vec2(1.335,1.);
-	float heart=exp(-dot(p,p)*63.);
-	float ridge=pow(max(0.,.63-UV.y),1.32);
 	vec3 c=tex.rgb*light_tint;
-	c+=core*heart*vec3(1.,.72,.25)*power*(.88+.12*sin(breath_time*1.24));
-	c+=vec3(.48,.62,1.)*spark*(ridge+.28*tex.r);
+	float pulse=breath*(.75+.25*breath);
+	// Warm reflected light follows the jade pendant and the tips of the fingers.
+	float pendant=light_spot(UV-vec2(.531,.601),18.);
+	float palm=light_spot(UV-vec2(.539,.722),14.);
+	float point=light_spot(UV-vec2(.539,.722),78.);
+	vec3 gold=vec3(1.,.75,.36);
+	c+=gold*(.23*pendant+.28*palm+point*.55)*(.08+.75*pulse+bloom*.92);
+	c+=core*light_spot(UV-vec2(.53,.599),7.6)*gold*power*(.25+.55*pulse+bloom);
+	// The bright thread catches light instead of brightening the whole sleeve.
+	float gold_thread=smoothstep(.085,.265,tex.r-tex.b)*smoothstep(.35,.80,tex.g);
+	float edge=zone(UV.y,.337,.479,.787,.903)*smoothstep(.09,.235,abs(UV.x-.53));
+	float trail=.5+.5*cos(18.*length((UV-vec2(.53,.64))*vec2(1.3,1.))-breath_time*1.15);
+	c+=gold*gold_thread*edge*(.14*trail*trail+.29*bloom);
+	c+=vec3(.48,.62,1.)*spark*(pow(max(0.,.63-UV.y),1.32)+.28*tex.r);
 	COLOR=vec4(min(c,vec3(1.)),tex.a);
 }

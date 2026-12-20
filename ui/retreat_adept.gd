@@ -1,7 +1,7 @@
 extends MeshInstance2D
 ## Anchors and cloth weights are evaluated on a fixed mesh in local portrait coordinates.
-const COLS=48
-const ROWS=36
+const COLS=96
+const ROWS=72
 
 func rig(image,rect):
 	position=rect.position
@@ -29,11 +29,13 @@ func rig(image,rect):
 	mesh=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 
-func illuminate(t,animate,light,wind,realm,phase,spark):
+func illuminate(t,animate,light,wind,realm,phase,spark,breath,bloom):
+	material.set_shader_parameter("breath",breath)
+	material.set_shader_parameter("bloom",bloom)
 	material.set_shader_parameter("breath_time",t)
 	material.set_shader_parameter("activity",1. if animate else 0.)
 	material.set_shader_parameter("light_tint",light)
 	material.set_shader_parameter("wind_strength",wind)
-	material.set_shader_parameter("core",1. if realm>=3 else 0.)
+	material.set_shader_parameter("core",1. if realm>=3 else .38)
 	material.set_shader_parameter("power",.18+.23*phase)
 	material.set_shader_parameter("spark",spark)
