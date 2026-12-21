@@ -6,6 +6,8 @@ const REALMS = ["realm_forest","realm_ravine","realm_mountain","realm_volcano","
 var location := ""
 
 static func fetch(key: String) -> Texture2D:
+	if key==CAVES[0]:
+		return load(SCENES+"cave_01_terrace_v04.png")
 	return load(SCENES+key+"_v03.png")
 
 func _init():

@@ -8,7 +8,7 @@ func run():
 	if not OS.get_environment("APPDATA").ends_with("ReleaseTour"):
 		quit(2)
 		return
-	assert(ProjectSettings.get_setting("application/config/version")=="0.35.1")
+	assert(ProjectSettings.get_setting("application/config/version")=="0.35.2")
 	var main=load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame

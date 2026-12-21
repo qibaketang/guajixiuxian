@@ -4,11 +4,18 @@ const Painting = preload("res://ui/scene_painting.gd")
 var background = Painting.new()
 var tile = -1:
 	set(value):
+		if value==tile: return
 		tile = value
 		background.display(Painting.CAVES[tile+1])
+		if is_node_ready(): _place_adept()
 const HERO = preload("res://assets/art/characters/adept_meditating_v03.png")
 const POT = preload("res://assets/art/items/censer_v03.png")
 const SEAT = Rect2(507,266,568,426)
+const PINE_BODY = preload("res://assets/art/characters/adept_still_v04.png")
+const PINE_SEAT = Rect2(507,251,568,426)
+const PineAir = preload("res://ui/pine_air.gd")
+const PineIncense = preload("res://ui/pine_incense.gd")
+var streamers = preload("res://ui/pine_wind.gd").new()
 const BURNER = Rect2(1045,594,107,107)
 const PROPS=[Rect2(390,453,160,160),Rect2(1155,545,145,132),Rect2(1308,563,138,138),Rect2(1290,500,176,192)]
 const Art=preload("res://ui/world_art.gd")
@@ -116,11 +123,13 @@ func _light():
 	fx.set_shader_parameter("rank_glow",smoothstep(3.,8.,float(stage)))
 	fx.set_shader_parameter("field",1. if field else 0.)
 	fx.set_shader_parameter("floor_visible",1. if show_ribbons else 0.)
+	fx.set_shader_parameter("engraved",tile==-1)
 	fx.set_shader_parameter("dim",1.-.43*w)
 	fx.set_shader_parameter("jade",Vector3(jade.r,jade.g,jade.b))
 	foreground.queue_redraw()
 	mat.set_shader_parameter("atmosphere",Vector4(night,warmth,clouds,rain))
 	mat.set_shader_parameter("location",tile+1)
+	mat.set_shader_parameter("pine_day",float(posmod(world_second+900,3600*30))/3600. if tile==-1 else -1.)
 	mat.set_shader_parameter("drift_enabled",show_mist)
 	mat.set_shader_parameter("tempest",w)
 	mat.set_shader_parameter("gleam",gleam)
@@ -128,6 +137,11 @@ func _light():
 	var light=Vector3.ONE.lerp(Vector3(.56,.76,.94),night)
 	light=light.lerp(Vector3(1.06,.945,.84),warmth).lerp(Vector3(.75,.88,.97),clouds*.67)
 	light=light.lerp(Vector3(.68,.8,.96),w)
+	if tile==-1:
+		light=light.lerp(Vector3(.85,.91,.99),night*.42)
+		streamers.flow(time,breeze,moving,light.lerp(Vector3.ONE,gleam*.2),warmth,breath)
+		adept.material.set_shader_parameter("dawn",warmth*(1.-clouds))
+		adept.material.set_shader_parameter("moon",night)
 	adept.illuminate(time,moving,light,breeze,stage,energy,gleam,breath,bloom)
 
 func aura(animated):
@@ -146,6 +160,7 @@ func aura(animated):
 		p.y-=sin(PI*u*.85)*(117.+fposmod(i*81.7,180.))
 		p.x-=breeze*14.*sin(u*PI)
 		var alpha=sin(u*PI)*(.47+.36*energy+.16*breath)*weight
+		if tile==-1: alpha*=.54+.32*energy
 		var extent=9.+8.*seed
 		if night<.6:
 			draw_circle(p,2.45+seed,Color(.09,.37,.38,.26*alpha*(1.-night)),true,-1,true)
@@ -163,6 +178,7 @@ func silk_arc(layer,side,near,tone):
 	var rhythm=time*.91+side*1.73
 	var sweep=fposmod(time/6.8+side*.27,1.)
 	var strength=(.42+.35*breath+.23*energy)*(1.-tempest*.58)
+	if tile==-1: strength*=.43+.21*energy
 	for j in 49:
 		var u=j/48.
 		var taper=sin(u*PI)
@@ -203,6 +219,15 @@ func nearer_light():
 		foreground.draw_texture_rect(haze,Rect2(p-Vector2.ONE*10.,Vector2.ONE*20.),false,Color(tone,alpha*.48))
 		foreground.draw_circle(p,1.35,Color("ffefc1",alpha),true,-1,true)
 
+func _place_adept():
+	var on_terrace: bool = tile==-1
+	streamers.visible=on_terrace
+	adept.texture=PINE_BODY if on_terrace else HERO
+	adept.position=PINE_SEAT.position if on_terrace else SEAT.position
+	adept.material.set_shader_parameter("layered",on_terrace)
+	_light()
+	queue_redraw()
+
 func _ready():
 	add_child(background)
 	_init_sky()
@@ -212,9 +237,12 @@ func _ready():
 	light_plate.show_behind_parent=true
 	light_plate.material=ShaderMaterial.new()
 	light_plate.material.shader=preload("res://ui/retreat_light.gdshader")
+	light_plate.material.set_shader_parameter("lotus",preload("res://assets/art/fx/cave_01_bloom_v04.png"))
 	add_child(light_plate)
+	add_child(streamers)
 	add_child(adept)
 	adept.rig(HERO,SEAT)
+	_place_adept()
 	add_child(foreground)
 	foreground.draw.connect(nearer_light)
 	set_sky(0)
@@ -259,13 +287,23 @@ func _process(delta):
 
 func _draw():
 	var animated = SettingsManager.interface_motion
-	draw_texture_rect(haze,Rect2(535,638,516,63),false,Color("1c150ebf"))
+	if tile==-1:
+		PineAir.draw(self)
+		draw_texture_rect(haze,Rect2(527,604,573,109),false,Color("15192384"))
+		draw_texture_rect(haze,Rect2(569,645,451,47),false,Color("160f09b8"))
+		draw_texture_rect(haze,Rect2(594,662,405,24),false,Color("190f0ac6"))
+		for x in [569.,998.]:
+			draw_texture_rect(haze,Rect2(x-74.,635,171,34),false,Color("120d0a9f"))
+	else:
+		draw_texture_rect(haze,Rect2(535,638,516,63),false,Color("1c150ebf"))
 	draw_texture_rect(haze,Rect2(982,674,202,32),false,Color("180e05bf"))
 	aura(animated)
 	if animated and time-awakening<2.05: illumination((time-awakening)/2.05)
 	for id in decorations: draw_prop(id)
 	draw_texture_rect(POT,BURNER,false,Color.WHITE.lerp(Color("a9c4dd"),night))
-	if show_smoke:
+	if tile==-1:
+		PineIncense.draw(self)
+	elif show_smoke:
 		for i in 3: incense(i)
 	if animated: weather()
 
@@ -289,6 +327,15 @@ func awaken():
 func illumination(t):
 	var fade = sin(t*PI)
 	var center = Vector2(799,489)
+	if tile==-1:
+		# The painted bloom is under the adept. Only sparks escape past its edge.
+		for i in 35:
+			var a=Vector2.from_angle(i*2.39996)
+			var at=center+a*(96.+i%8*13.+116.*(1.-pow(1.-t,2.)))-Vector2(0.,51.*t)
+			var trail=Rect2(at-Vector2(11,11),Vector2(22,22))
+			draw_texture_rect(haze,trail,false,Color(1.,.71,.25,.73*fade))
+			draw_circle(at,(1.5+i%3*.8)*fade,Color(1.,.96,.76,fade),true,-1,true)
+		return
 	var extent = 180+113*(1-pow(1-t,3))
 	draw_texture_rect(haze,Rect2(center-Vector2.ONE*332,Vector2.ONE*664),false,Color(1,.86,.52,fade*.88))
 	# Fine golden rings are broken into arcs like a compass around the adept.
@@ -322,6 +369,9 @@ func weather():
 		var p=Vector2(x,y)
 		var streak=Vector2(-drift,1.)*speed*(.024+.002*(i%9))
 		var glow=Color(.85,.96,1.,rain*(.16+.026*(i%7))*sin(y*PI/656.))
+		if tile==-1:
+			glow.a*=1.6
+			streak*=1.28
 		draw_polyline_colors([p,p+streak*.73,p+streak],[Color(glow,0.),glow,Color(glow,glow.a*.72)],.91,true)
 	if tile==0: return
 	# A new sample for each impact, including the ripple after the initial drop.
@@ -334,6 +384,7 @@ func weather():
 		var mark=floorf(age)+i*17.
 		var u=fposmod(age,1.)
 		var hit=plane.position+plane.size*Vector2(fposmod(mark*.75488,1.),fposmod(mark*.56984,1.))
+		if tile==-1 and hit.x>495. and hit.x<1152.: continue
 		var reach=14.+9.*fposmod(mark*.34732,1.)
 		var bright=rain*(.3+.16*fposmod(mark*.25891,1.))
 		if u<.23:

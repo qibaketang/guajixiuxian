@@ -30,8 +30,8 @@ func run():
 	game.enjoy_view()
 	game.set_process(false)
 	var start_time = game.meditation.time
-	# At 1280 × 720 the centre of the v03 topknot is at (633,263).
-	var head = Vector2i(633,263)
+	# Sample the v04 hair just above the jade forehead mark.
+	var head = Vector2i(633,248)
 	var previous_hair = Color.TRANSPARENT
 	var motion_free = 0
 	var max_change = 0.0
@@ -97,7 +97,7 @@ func tour(game,recording):
 	g.talent_id="talent_fuyuan_yellow"
 	g.crystal=316
 	var spots=[
-		["松风台",1,10,.31,222,Rect2i(1046,308,75,87)],
+		["松风台",1,10,.31,222,Rect2i(1072,316,52,48)],
 		["青云洞",2,2120,.52,135,Rect2i(985,313,66,77)],
 		["听雨洞",3,1398,.68,144,Rect2i(931,386,132,39)],
 		["聚灵洞府",4,3200,.94,144,Rect2i(354,204,52,64)],
@@ -174,6 +174,7 @@ func picture():
 	return root.get_texture().get_image()
 
 func change(a,b,area):
+	assert(Rect2i(Vector2i.ZERO,a.get_size()).encloses(area))
 	var total=0.
 	for x in range(area.position.x,area.end.x,2):
 		for y in range(area.position.y,area.end.y,2):

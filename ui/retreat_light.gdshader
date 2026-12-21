@@ -8,6 +8,8 @@ uniform float charge;
 uniform float bloom;
 uniform float rank_glow;
 uniform float field;
+uniform bool engraved=false;
+uniform sampler2D lotus : source_color, filter_linear_mipmap, repeat_disable;
 uniform float floor_visible=1.;
 uniform float dim=1.;
 uniform vec3 jade=vec3(.41,.94,.84);
@@ -34,7 +36,26 @@ void fragment(){
 
 	// Broken arcs of gold leaf gather from the sides, with a brighter crest above the crown.
 	float nimbus=max(warm,rank_glow*.45)*(1.-bloom*.7);
-	if (nimbus>.001 && r<284.) {
+	if (engraved) {
+		// At rest the painted lotus dissolves into the light. The full silhouette
+		// is only revealed on promotion, below the ribbon that names the new tier.
+		float reveal=.23*nimbus+.85*bloom;
+		if (reveal>.002) {
+			vec2 pos=p+vec2(0.,180.);
+			float spread=233.+2.*pulse+23.*bloom;
+			float rot=.053*sin(t*.148)+.04*bloom;
+			vec2 coord=.5+mat2(vec2(cos(rot),sin(rot)),vec2(-sin(rot),cos(rot)))*pos/(2.*spread);
+			if(max(abs(coord.x-.5),abs(coord.y-.5))<.5){
+				vec4 leaf=textureLod(lotus,coord,1.);
+				float foil=smoothstep(.12,.35,leaf.r-leaf.b);
+				float contour=smoothstep(.78,.985,leaf.a);
+				float edge=1.-smoothstep(.454,.5,length(coord-.5));
+				float weight=leaf.a*reveal*(.22+.56*foil+.27*contour)*edge;
+				paint+=leaf.rgb*vec3(1.,.967,.91)*weight;
+				alpha+=weight;
+			}
+		}
+	} else if (nimbus>.001 && r<284.) {
 		float angle=atan(offset.x,-offset.y+.001);
 		float radius=209.+9.*(1.-warm)+3.6*pulse;
 		float d=r-radius;
@@ -77,6 +98,8 @@ void fragment(){
 		float flash=ink(rad-282.,20.)*(.62*sweep+.46*sweep_b);
 		float bead=ink(abs(sin(6.*a))*44.+abs(rad-286.)*.34,3.15);
 		float tint=front*(.74+.24*pulse+.24*bloom)*max(floor_visible,field);
+		// Keep the inner light subordinate to the engraved stone.
+		if(engraved) tint*=.08+.14*pulse+.19*warm+.35*field;
 		float line=(petals*(.62+.38*pulse)+rim+bead*.86)*tint;
 		float mist=(pool+.11*fill+flash*.69+veins*.49)*tint;
 		paint+=mix(tone,IVORY,.52)*line+tone*mist+IVORY*trace*tint;

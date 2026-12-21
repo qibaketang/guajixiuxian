@@ -9,6 +9,9 @@ uniform float power=0.;
 uniform float spark=0.;
 uniform float breath=.5;
 uniform float bloom=0.;
+uniform bool layered=false;
+uniform float dawn=0.;
+uniform float moon=0.;
 
 float zone(float x,float a,float b,float c,float d){
 	return smoothstep(a,b,x)*(1.-smoothstep(c,d,x));
@@ -39,6 +42,12 @@ void vertex(){
 	float silk=t*.815-uv.y*6.1+uv.x*9.6;
 	move.y+=wind_strength*(train*10.6*sin(silk+.36*crest)+hem*4.6*sin(silk-1.5));
 	move.x+=wind_strength*(train*3.8*cos(silk-.32)+hem*2.9*sin(t*.92+uv.y*4.));
+	if(layered) {
+		// Hair, silk and ties now swing independently behind the still head.
+		move=vec2((uv.x-.529)*lift*2.45,-lift);
+		float edge_weight=zone(uv.y,.694,.81,.88,.95)*smoothstep(.286,.448,side);
+		move+=edge_weight*wind_strength*vec2(2.1*cos(silk),-3.6*(.52+.48*sin(silk)));
+	}
 	VERTEX+=activity*move;
 }
 
@@ -50,7 +59,7 @@ float light_spot(vec2 offset,float scale){
 void fragment(){
 	vec4 tex=texture(TEXTURE,UV);
 	vec3 c=tex.rgb*light_tint;
-	float pulse=breath*(.75+.25*breath);
+	float pulse=breath*(.75+.25*breath)*(layered ? .60 : 1.);
 	// Warm reflected light follows the jade pendant and the tips of the fingers.
 	float pendant=light_spot(UV-vec2(.531,.601),18.);
 	float palm=light_spot(UV-vec2(.539,.722),14.);
@@ -64,5 +73,16 @@ void fragment(){
 	float trail=.5+.5*cos(18.*length((UV-vec2(.53,.64))*vec2(1.3,1.))-breath_time*1.15);
 	c+=gold*gold_thread*edge*(.14*trail*trail+.29*bloom);
 	c+=vec3(.48,.62,1.)*spark*(pow(max(0.,.63-UV.y),1.32)+.28*tex.r);
+	if (layered) {
+		float alpha1=texture(TEXTURE,UV-vec2(.003,.002)).a;
+		float alpha2=texture(TEXTURE,UV-vec2(.011,.006)).a;
+		float rim=(1.-alpha1)*.58+(1.-alpha2)*.30;
+		float upper=1.-smoothstep(.66,.88,UV.y);
+		// The hair behind the nape occludes this section of the key light.
+		rim*=1.-.93*zone(UV.y,.16,.22,.37,.42)*zone(UV.x,.355,.41,.46,.495);
+		vec3 key=mix(vec3(1.,.746,.405),vec3(.58,.8,1.),moon);
+		c+=key*rim*upper*(.33+.66*dawn+.32*moon);
+		c+=key*upper*(1.-smoothstep(.31,.56,UV.x))*(.058+.08*dawn);
+	}
 	COLOR=vec4(min(c,vec3(1.)),tex.a);
 }
