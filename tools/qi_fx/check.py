@@ -43,7 +43,7 @@ def check_png(path, width, height):
         raise ValueError("PNG 像素流或扫描行异常")
 
 
-def check(root):
+def check(root, viewer_labels=False):
     frames = root / "02_序列帧"
     base = json.loads(Path(__file__).with_name("sequence.json").read_text(encoding="utf-8-sig"))
     actual = json.loads((frames / "sequence.json").read_text(encoding="utf-8-sig"))
@@ -51,6 +51,14 @@ def check(root):
     if not isinstance(fx_id, str) or not re.fullmatch(r"cave_01_qi_[a-z][a-z0-9_]{0,39}_v(?:0[1-9]|[1-9][0-9]+)", fx_id):
         raise ValueError("sequence.json 标识无效，示例 cave_01_qi_union_v26")
     base["id"] = fx_id
+    if viewer_labels:
+        # 仅允许更换章节名称。序号、帧号和清单其他字段仍按 v26 验证。
+        viewer = (root / "逐帧审片.html").read_text(encoding="utf-8-sig")
+        marks = re.findall(r'<button data-start="(\d+)">([^<>\s]{1,8})</button>', viewer)
+        if [n for n, _ in marks] != [str(m["frame"]) for m in base["markers"]]:
+            raise ValueError("逐帧审片页的六个定位点与模板不符")
+        for marker, (_, label) in zip(base["markers"], marks):
+            marker["label"] = label
     changed = [k for k in base.keys() | actual.keys() if k not in base or k not in actual
                or json.dumps(base[k], sort_keys=True) != json.dumps(actual[k], sort_keys=True)]
     if changed:
@@ -76,7 +84,9 @@ def check(root):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path, help="包含 02_序列帧 的样片根目录")
+    cli.add_argument("--viewer-labels", action="store_true", help="使用逐帧审片页上的六段标题校验主题稿")
     try:
-        check(cli.parse_args().root)
+        args = cli.parse_args()
+        check(args.root, args.viewer_labels)
     except (OSError, ValueError) as exc:
         cli.exit(1, f"校验失败，{exc}\n")

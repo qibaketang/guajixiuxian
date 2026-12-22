@@ -52,6 +52,8 @@ $baker = "$source/craft/bin/Release/net9.0-windows/Q.exe"
 python -X utf8 tools/qi_fx/check.py "$draft"
 ```
 
+题材导致分镜名称变化时，在本稿的 `sequence.json` 和 `逐帧审片.html` 里同步改名。例如水光爆开后只剩涟漪，末段可命名为「余波」。用 `python -X utf8 tools/qi_fx/check.py "$draft" --viewer-labels` 检查标题一致性。六个定位帧继续沿用 v26。
+
 ## 合成审片
 
 1. 在已导入资源的原工程采集松风台夜景。将 `$godot` 设为 Godot 4.6.3 控制台程序的实际路径。采集需要图形环境，使用独立 PowerShell 进程隔离临时目录和用户数据。首次可加 `-Sample` 核对单帧，正式合成需去掉该参数采集全部 360 帧。

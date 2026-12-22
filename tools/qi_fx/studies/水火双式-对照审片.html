@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水火双式 · 松风台</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e4c590;--ivory:#f5ecd9;--muted:#a9bcb4;--line:#dcc2913b}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:
+  radial-gradient(ellipse at 12% 35%,#16353591,transparent 58%),
+  radial-gradient(ellipse at 91% 33%,#4e292238,transparent 59%),#091213;
+  color:var(--ivory);font:16px/1.4 "Songti SC","STSong","SimSun",serif}
+main{width:min(95vw,2600px,max(83vw,calc((100svh - 255px)*3.2)));padding:24px 0}
+header{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:clamp(10px,2.25vh,42px)}
+header::before,header::after{content:"";width:18%;height:1px;background:linear-gradient(90deg,transparent,#d4bb896e)}
+header::after{transform:scaleX(-1)}
+h1,h2{margin:0;font-weight:normal}
+h1{font-family:"STKaiti","KaiTi",serif;font-size:clamp(25px,2.35vw,42px);letter-spacing:.22em}
+.seal{display:inline-block;vertical-align:middle;background:#9b4434;border:1px solid #bd6858;color:#fff1d2;
+  font:14px/1.5 "KaiTi",serif;letter-spacing:.1em;border-radius:2px;box-shadow:inset 0 0 0 2px #9b4434,inset 0 0 0 3px #e5ad9166;padding:3px 7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.5vw,35px)}
+figure{margin:0;min-width:0;--ink:#98dace}
+figure+figure{--ink:#ffb47c}
+figcaption{display:flex;gap:12px;align-items:center;margin-bottom:11px}
+h2{font-size:clamp(20px,1.65vw,32px);letter-spacing:.14em}
+figcaption svg{width:27px;height:27px;color:var(--ink);fill:currentColor;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ink) 30%,transparent))}
+figcaption a{margin-left:auto;text-decoration:none;color:var(--muted);padding:.3em 0 .3em 1em;font-size:14px}
+figcaption a:hover{color:var(--ink)}
+video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#060d0e;outline:1px solid var(--line);
+  box-shadow:0 18px 50px #0004;cursor:pointer}
+section{margin-top:16px}
+button,input{font:inherit;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;color:var(--ivory);
+  background:none;border:0;letter-spacing:.08em;white-space:nowrap;padding:4px 10px}
+button svg{width:18px;height:18px;fill:currentColor}
+button:hover,button[aria-pressed=true],button[aria-current=true]{color:var(--gold)}
+:focus-visible{outline:2px solid #f3cc89;outline-offset:3px}
+.row,nav,.actions,.rates{display:flex;align-items:center}
+.row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{gap:clamp(2px,.65vw,22px)}
+nav button{position:relative;color:var(--muted)}
+nav button[aria-current=true]::after{position:absolute;content:"";bottom:0;width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
+.rates{border-left:1px solid var(--line);padding-left:10px}
+.rates button{color:var(--muted);letter-spacing:0;font:15px/1 system-ui,sans-serif}
+.rates button[aria-pressed=true]{color:var(--gold)}
+#toggle{background:#e7cd9f;color:#202918;padding:6px 16px;border-radius:2px;font-weight:bold;margin-right:6px}
+#toggle:hover{background:#f6dfb8}
+#toggle[aria-pressed=true] .play,#toggle[aria-pressed=false] .pause{display:none}
+output{margin-left:12px;color:var(--muted);font:14px/1.3 Consolas,monospace;white-space:nowrap}
+output span{color:var(--ivory)}
+input{appearance:none;background:transparent;display:block;width:100%;margin:0 0 10px;height:24px;--at:0%}
+input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--at),#49605d var(--at))}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;margin-top:-4.5px;transform:rotate(45deg);
+  background:#f3ddb2;outline:1px solid #eac58888;outline-offset:3px}
+input::-moz-range-track{height:3px;background:#49605d}
+input::-moz-range-progress{height:3px;background:var(--gold)}
+input::-moz-range-thumb{background:var(--gold);border:0;width:12px;height:12px;transform:rotate(45deg);border-radius:0}
+footer{color:#98aaa2;text-align:center;font:13px/1.7 system-ui,sans-serif;margin-top:19px;letter-spacing:.05em}
+#status{color:#fcbd8e}
+@media(max-width:1060px){
+  main{width:95vw}nav{order:3;width:100%;justify-content:center}
+}
+@media(max-width:740px){
+  main{padding:16px 0;max-width:620px}.pair{grid-template-columns:1fr}figcaption{margin-bottom:6px}
+  section{position:sticky;bottom:0;background:#091313f7;margin:8px -2vw 0;padding:6px 2vw 12px}
+  .rates{padding:0;border:0}.rates button,nav button{padding:3px 5px}
+  #toggle{padding:5px 9px}output{margin-left:4px;font-size:12px}.row{gap:4px}footer{display:none}
+  header{gap:12px}header::before,header::after{width:12%}input{margin-bottom:2px}
+}
+</style>
+<main>
+  <header><h1>水火双式<span class="seal">松风台</span></h1></header>
+  <div class="pair">
+    <figure>
+      <figcaption>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 23C11 23 9 9 19 7Q28 6 29 15Q20 9 19 16C19 20 23 22 30 20Q21 30 9 25Q15 25 17 22Q12 23 15 16Q10 25 2 23M4 27Q13 30 27 25Q20 32 4 27M9 10Q10 4 15 4Q15 9 9 10"/></svg>
+        <h2>沧澜迸玉</h2>
+        <a href="松风台-沧澜迸玉序列帧-v27/逐帧审片.html" target="_blank" rel="noopener" aria-label="逐帧查看沧澜迸玉">逐帧查看 ↗</a>
+      </figcaption>
+      <video muted playsinline preload="auto" aria-label="沧澜迸玉，水光汇聚爆开，涟漪消散" src="松风台-沧澜迸玉序列帧-v27/沧澜迸玉.mp4"></video>
+    </figure>
+    <figure>
+      <figcaption>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 30C6 29 1 22 7 12Q7 17 10 18C8 11 21 10 16 1Q27 9 21 17Q26 15 26 11C32 24 24 29 18 30Q25 26 20 20Q19 24 16 25Q19 19 15 15C16 21 6 23 14 30"/></svg>
+        <h2>焚霄朱雀</h2>
+        <a href="松风台-焚霄朱雀序列帧-v28/逐帧审片.html" target="_blank" rel="noopener" aria-label="逐帧查看焚霄朱雀">逐帧查看 ↗</a>
+      </figcaption>
+      <video muted playsinline preload="auto" aria-label="焚霄朱雀，火光汇聚，朱雀展翼" src="松风台-焚霄朱雀序列帧-v28/焚霄朱雀.mp4"></video>
+    </figure>
+  </div>
+  <section aria-label="同步播放">
+    <input id="scrub" type="range" min="0" max="359" value="0" step="1" aria-label="同步定位两段影片">
+    <div class="row">
+      <div class="actions">
+        <button id="toggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 4H10V20H5Z M14 4H19V20H14Z"/></svg>
+          <span>播放</span>
+        </button>
+        <button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V10H10L7.3 7.3A7 7 0 1 1 5 13H3A9 9 0 1 0 5.9 5.9Z"/></svg>重看</button>
+        <output><span>0.00</span> / 12.00 s</output>
+      </div>
+      <nav aria-label="停在关键帧">
+        <button data-frame="30">吐纳</button><button data-frame="129">绕身</button><button data-frame="197">涌动</button>
+        <button data-frame="246">归一</button><button data-frame="280">迸发</button><button data-frame="305">余韵</button>
+      </nav>
+      <div class="rates" role="group" aria-label="播放速度">
+        <button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+  <footer>空格 播放与暂停　 ·　 ← → 逐帧　 ·　 点击段落停在关键帧</footer>
+</main>
+<script>
+'use strict';
+const videos = [...document.querySelectorAll('video')], [master, follower] = videos;
+const toggle = document.querySelector('#toggle'), scrub = document.querySelector('#scrub');
+const rates = [...document.querySelectorAll('[data-rate]')], marks = [...document.querySelectorAll('[data-frame]')];
+const statusLine = document.querySelector('#status'), time = document.querySelector('output span');
+const fps = 30, last = 359;
+let running = false, rate = 1, frame = 0, raf = 0, generation = 0;
+function draw(n) {
+  frame = Math.max(0, Math.min(last, n));
+  scrub.value = frame;
+  scrub.style.setProperty('--at', 100 * frame / last + '%');
+  scrub.setAttribute('aria-valuetext', '第' + (frame+1) + '帧');
+  time.textContent = (frame === last && master.ended ? 12 : frame / fps).toFixed(2);
+  const section = [0,90,165,217,252,294].findLastIndex(start => frame >= start);
+  marks.forEach((button,i) => button.setAttribute('aria-current', i === section));
+}
+function state(on) {
+  running = on;
+  toggle.setAttribute('aria-pressed', on);
+  toggle.querySelector('span').textContent = on ? '暂停' : '播放';
+}
+function stop() {
+  generation++;
+  state(false);
+  cancelAnimationFrame(raf);
+  videos.forEach(v => v.pause());
+}
+function jump(n) {
+  stop();
+  draw(n);
+  videos.forEach(v => v.currentTime = (frame + 0.25) / fps);
+}
+function tick() {
+  if (!running) return;
+  const n = Math.floor(master.currentTime * fps);
+  if (n !== frame) draw(n);
+  const delta = master.currentTime - follower.currentTime;
+  if (!master.seeking && !follower.seeking) {
+    if (Math.abs(delta) > 0.085) follower.currentTime = master.currentTime;
+    const correction = Math.abs(delta) < 0.018 ? 0 : Math.max(-0.075, Math.min(0.075, delta * 1.6));
+    if (Math.abs(follower.playbackRate - rate - correction) > 0.003) follower.playbackRate = rate + correction;
+  }
+  raf = requestAnimationFrame(tick);
+}
+function errorNotice() {
+  const broken = videos.filter(v => v.error);
+  if (!broken.length) return false;
+  stop();
+  statusLine.textContent = '无法读取' + broken.map(v => '《'+v.closest('figure').querySelector('h2').textContent+'》').join('和') + '，请检查同目录下的样片文件夹。';
+  return true;
+}
+async function play() {
+  if (errorNotice()) return;
+  if (frame === last || master.ended || follower.ended) jump(0);
+  const token = ++generation;
+  statusLine.textContent = '';
+  state(true);
+  try {
+    await Promise.all(videos.map(v => {v.playbackRate = rate; return v.play()}));
+    if (token === generation) tick();
+  } catch (error) {
+    if (token !== generation || errorNotice()) return;
+    stop();
+    if (error.name !== 'NotAllowedError') statusLine.textContent = '播放中断，请重试。';
+  }
+}
+function pauseOrPlay() { if (running) jump(Math.floor(master.currentTime * fps)); else play() }
+toggle.onclick = pauseOrPlay;
+document.querySelector('#replay').onclick = () => {jump(0); play()};
+scrub.oninput = () => jump(Number(scrub.value));
+marks.forEach(b => b.onclick = () => jump(Number(b.dataset.frame)));
+rates.forEach(b => b.onclick = () => {
+  rate = Number(b.dataset.rate);
+  rates.forEach(el => el.setAttribute('aria-pressed', el === b));
+  videos.forEach(v => v.playbackRate = rate);
+});
+master.onended = () => {
+  if (!running) return;
+  stop();
+  follower.currentTime = (last + 0.25) / fps;
+  draw(last);
+};
+videos.forEach(v => {v.onclick = pauseOrPlay; v.onerror = errorNotice});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.code === 'Space' && !e.target.matches('button,a')) {e.preventDefault(); if (!e.repeat) pauseOrPlay()}
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault(); jump(frame + (e.key === 'ArrowLeft' ? -1 : 1))}
+});
+document.addEventListener('visibilitychange', () => {if (document.hidden && running) pauseOrPlay()});
+draw(0);
+const requested = new URLSearchParams(location.search).get('frame');
+if (requested !== null && /^\d{1,3}$/.test(requested)) {
+  jump(Number(requested));
+} else if (!errorNotice() && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  play();
+}
+</script>
+</html>
