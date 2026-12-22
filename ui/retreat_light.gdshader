@@ -35,11 +35,11 @@ void fragment(){
 	alpha+=air;
 
 	// Broken arcs of gold leaf gather from the sides, with a brighter crest above the crown.
-	float nimbus=max(warm,rank_glow*.45)*(1.-bloom*.7);
+	float nimbus=.48*bloom;
 	if (engraved) {
-		// At rest the painted lotus dissolves into the light. The full silhouette
-		// is only revealed on promotion, below the ribbon that names the new tier.
-		float reveal=.23*nimbus+.85*bloom;
+		// The engraved motif is for discoveries and the storm threshold.
+		// Minor promotions have their own moving petals or tide.
+		float reveal=.85*bloom;
 		if (reveal>.002) {
 			vec2 pos=p+vec2(0.,180.);
 			float spread=233.+2.*pulse+23.*bloom;

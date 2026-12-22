@@ -50,6 +50,6 @@ void fragment() {
 		col = mid + clamp(col-mid+residual*response*.22,vec3(-.068),vec3(.068));
 		col = clamp(col,min(low,mid)-.014,max(high,mid)+.014);
 	}
-	if (retreat) col=sky_light(col,UV,TEXTURE);
+	if (retreat) col=sky_light(col,UV);
 	COLOR = vec4(clamp(col,0.,1.),1.);
 }

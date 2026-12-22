@@ -837,6 +837,7 @@ func _process(delta):
 		refresh()
 		return
 	var old_step = g.get_step()
+	var old_realm = g.realm
 	var was_ready = g.gate_ready()
 	var was_certain = was_ready and g.storm_charge>=g.Storm.capacity(g)
 	var old_power = g.get_power() if sim.r.fraction+delta>=1.0 else 0.0
@@ -847,7 +848,9 @@ func _process(delta):
 	if prev==sim.r.seconds: return
 	sim.daily()
 	if old_step!=g.get_step():
-		if page=="静修": meditation.awaken()
+		# Settlement can skip 100% or cross several layers in a single tick.
+		if page=="静修" and g.get_step()>old_step and g.realm==old_realm:
+			meditation.promote(g.get_step())
 		var unlocked = []
 		for k in g.SLOT_KEYS:
 			if g.OPEN_AT[g.SLOT_KEYS.find(k)]==g.realm and g.sub_level==1:

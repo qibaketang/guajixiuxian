@@ -47,7 +47,10 @@ var tempest=0.
 var gleam=0.
 var in_ritual=false
 var light_plate=ColorRect.new()
-var foreground=Node2D.new()
+var qi = preload("res://ui/qi_flow.gd").new()
+const PALM_UV = Vector2(.539,.722)
+var palm := Vector2.ZERO
+var motion_enabled := true
 var breath=.5
 var breeze=1.
 var bloom=0.
@@ -104,6 +107,7 @@ func _light():
 	var mat=background.material
 	var w=tempest if in_ritual else (.33 if waiting else 0.)
 	var moving=SettingsManager.interface_motion
+	motion_enabled=moving
 	# A single breath drives the shoulders, palm light and intake of motes.
 	var phase=time*TAU/5.6
 	breath=.5-.5*cos(phase+.19*sin(phase)) if moving else .44
@@ -126,7 +130,10 @@ func _light():
 	fx.set_shader_parameter("engraved",tile==-1)
 	fx.set_shader_parameter("dim",1.-.43*w)
 	fx.set_shader_parameter("jade",Vector3(jade.r,jade.g,jade.b))
-	foreground.queue_redraw()
+	qi.update(self,palm,moving)
+	mat.set_shader_parameter("qi_sky",qi.sky_shade())
+	adept.material.set_shader_parameter("qi_light",Vector4(qi.gather,qi.flash,qi.radiance,1. if qi.kind==qi.Form.MOON else 0.))
+	adept.material.set_shader_parameter("qi_charge",energy if moving else 0.)
 	mat.set_shader_parameter("atmosphere",Vector4(night,warmth,clouds,rain))
 	mat.set_shader_parameter("location",tile+1)
 	mat.set_shader_parameter("pine_day",float(posmod(world_second+900,3600*30))/3600. if tile==-1 else -1.)
@@ -144,86 +151,13 @@ func _light():
 		adept.material.set_shader_parameter("moon",night)
 	adept.illuminate(time,moving,light,breeze,stage,energy,gleam,breath,bloom)
 
-func aura(animated):
-	if not animated: return
-	var tone=jade.lerp(Color("ffdd8e"),smoothstep(.76,1.,energy))
-	var strength=energy*.56+minf(.23,.026*stage)+(.21 if field else 0.)
-	# Independent periods and positions prevent the motes from forming a rotating grid.
-	for i in 76:
-		var weight=clampf(22.+54.*strength-i,0.,1.)
-		if weight<=0.: break
-		var seed=fposmod(i*.75487766,.9999)
-		var u=fposmod(time/(5.6+3.7*seed)+i*.56984029,1.)
-		var radius=(1.-u*u)*(227.+fposmod(i*137.4,194.))
-		var angle=i*2.39996+u*(1.15+seed)+.16*breath
-		var p=Vector2(806,630)+Vector2(radius*cos(angle),.31*radius*sin(angle))
-		p.y-=sin(PI*u*.85)*(117.+fposmod(i*81.7,180.))
-		p.x-=breeze*14.*sin(u*PI)
-		var alpha=sin(u*PI)*(.47+.36*energy+.16*breath)*weight
-		if tile==-1: alpha*=.54+.32*energy
-		var extent=9.+8.*seed
-		if night<.6:
-			draw_circle(p,2.45+seed,Color(.09,.37,.38,.26*alpha*(1.-night)),true,-1,true)
-		draw_texture_rect(haze,Rect2(p-Vector2.ONE*extent,Vector2.ONE*extent*2),false,Color(tone,alpha*.54))
-		draw_circle(p,1.+1.36*seed,Color(tone.lerp(Color.WHITE,.62),alpha),true,-1,true)
-	if show_ribbons:
-		for side in [-1.,1.]:
-			silk_arc(self,side,false,tone)
-
-# Wisps appear behind the figure, then pass over just the lower edge of the sleeves.
-func silk_arc(layer,side,near,tone):
-	var path=PackedVector2Array()
-	var shine=PackedColorArray()
-	var veil=PackedColorArray()
-	var rhythm=time*.91+side*1.73
-	var sweep=fposmod(time/6.8+side*.27,1.)
-	var strength=(.42+.35*breath+.23*energy)*(1.-tempest*.58)
-	if tile==-1: strength*=.43+.21*energy
-	for j in 49:
-		var u=j/48.
-		var taper=sin(u*PI)
-		var wobble=sin(5.9*u-rhythm)*(.55+.45*breeze)
-		var point:Vector2
-		if near:
-			point=Vector2(800.+side*lerpf(317.,24.,u),655.+51.*sin(PI*u*.79)-22.*u)
-			point.y+=taper*(14.*wobble-26.*breath)
-		else:
-			point=Vector2(800.+side*(225.+74.*sin(PI*u*1.52)+17.*wobble),665.-246.*u)
-			point.y+=taper*(21.*wobble-18.*breath)
-		var gleam_at=exp(-pow((sweep-u)*8.,2.))
-		var alpha=taper*strength
-		path.append(point)
-		shine.append(Color(tone.lerp(Color.WHITE,.55),alpha*(.39+.54*gleam_at)))
-		veil.append(Color(tone,alpha*(.092+.076*gleam_at)))
-	var marker=minf(47.9999,sweep*48.)
-	var index=floori(marker)
-	var star=path[index].lerp(path[index+1],marker-index)
-	layer.draw_polyline_colors(path,veil,9.5,true)
-	layer.draw_polyline_colors(path,shine,1.45,true)
-	layer.draw_texture_rect(haze,Rect2(star-Vector2.ONE*12.,Vector2.ONE*24.),false,Color(tone,sin(PI*sweep)*strength*.7))
-
-func nearer_light():
-	if not SettingsManager.interface_motion: return
-	var tone=jade.lerp(Color("ffe2a1"),smoothstep(.74,1.,energy))
-	if show_ribbons:
-		for side in [-1.,1.]:
-			silk_arc(foreground,side,true,tone)
-	# Golden specks float in from the cuffs. The eye line and hands remain unobstructed.
-	for i in 14:
-		var u=fposmod(time/(4.6+.28*(i%7))+i*.38196,1.)
-		var side=-1. if i%2==0 else 1.
-		var radius=lerpf(266.,31.,u)
-		var p=Vector2(812.+side*radius,647.-80.*u+18.*sin(u*TAU+i))
-		p.y+=sin(u*PI)*(i%4*13.-10.)
-		var alpha=sin(u*PI)*(.32+.36*energy+.28*breath)
-		foreground.draw_texture_rect(haze,Rect2(p-Vector2.ONE*10.,Vector2.ONE*20.),false,Color(tone,alpha*.48))
-		foreground.draw_circle(p,1.35,Color("ffefc1",alpha),true,-1,true)
-
 func _place_adept():
 	var on_terrace: bool = tile==-1
 	streamers.visible=on_terrace
 	adept.texture=PINE_BODY if on_terrace else HERO
-	adept.position=PINE_SEAT.position if on_terrace else SEAT.position
+	var rect=PINE_SEAT if on_terrace else SEAT
+	adept.position=rect.position
+	palm=rect.position+PALM_UV*rect.size
 	adept.material.set_shader_parameter("layered",on_terrace)
 	_light()
 	queue_redraw()
@@ -242,9 +176,9 @@ func _ready():
 	add_child(streamers)
 	add_child(adept)
 	adept.rig(HERO,SEAT)
+	qi.attach(self)
+	visibility_changed.connect(_visibility_changed)
 	_place_adept()
-	add_child(foreground)
-	foreground.draw.connect(nearer_light)
 	set_sky(0)
 	background.display(Painting.CAVES[tile+1])
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -279,8 +213,20 @@ func draw_prop(id):
 			var point=r.get_center()+Vector2(-33.+i*8.+sin((time+i)*1.6)*8.,-t*(64+i*4))
 			draw_circle(point,1.7,Color(1.,.85,.49,.87*sin(t*PI)),true,-1,true)
 
+func _visibility_changed():
+	if not is_visible_in_tree():
+		qi.cancel()
+		awakening=-10.
+	elif is_node_ready():
+		_light()
+
 func _process(delta):
-	if not is_visible_in_tree() or not SettingsManager.interface_motion: return
+	if not is_visible_in_tree(): return
+	if motion_enabled!=SettingsManager.interface_motion:
+		awakening=-10.
+		_light()
+		queue_redraw()
+	if not SettingsManager.interface_motion: return
 	time += delta
 	_light()
 	queue_redraw()
@@ -297,7 +243,6 @@ func _draw():
 	else:
 		draw_texture_rect(haze,Rect2(535,638,516,63),false,Color("1c150ebf"))
 	draw_texture_rect(haze,Rect2(982,674,202,32),false,Color("180e05bf"))
-	aura(animated)
 	if animated and time-awakening<2.05: illumination((time-awakening)/2.05)
 	for id in decorations: draw_prop(id)
 	draw_texture_rect(POT,BURNER,false,Color.WHITE.lerp(Color("a9c4dd"),night))
@@ -319,8 +264,13 @@ func incense(i):
 		colors.append(Color(.94,.98,1.,(.14 if i==0 else .31)*(1.-u*u)*(1.-u*.56)))
 	draw_polyline_colors(path,colors,[7.4,2.8,1.35][i],true)
 
+func promote(step: int):
+	if not in_ritual and SettingsManager.interface_motion and is_visible_in_tree():
+		awakening=-10.
+		qi.begin(step,time)
+
 func awaken():
-	if SettingsManager.interface_motion:
+	if SettingsManager.interface_motion and qi.kind==qi.Form.NONE:
 		held_energy=nearing
 		awakening=time
 

@@ -23,4 +23,6 @@ func display(key: String):
 	if key!=location:
 		location = key
 		texture = fetch(key)
+		# Reuse the same image for rain reflections without passing TEXTURE as a sampler.
+		material.set_shader_parameter("terrace_plate",texture if key==CAVES[0] else null)
 	material.set_shader_parameter("detail_enabled",SettingsManager.scene_detail)

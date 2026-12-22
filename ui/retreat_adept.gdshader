@@ -12,6 +12,9 @@ uniform float bloom=0.;
 uniform bool layered=false;
 uniform float dawn=0.;
 uniform float moon=0.;
+// Inhale, palm flash, apparition and lunar tint share the retreat's clock.
+uniform vec4 qi_light = vec4(0.);
+uniform float qi_charge = 0.;
 
 float zone(float x,float a,float b,float c,float d){
 	return smoothstep(a,b,x)*(1.-smoothstep(c,d,x));
@@ -72,6 +75,20 @@ void fragment(){
 	float edge=zone(UV.y,.337,.479,.787,.903)*smoothstep(.09,.235,abs(UV.x-.53));
 	float trail=.5+.5*cos(18.*length((UV-vec2(.53,.64))*vec2(1.3,1.))-breath_time*1.15);
 	c+=gold*gold_thread*edge*(.14*trail*trail+.29*bloom);
+	// The forearm and knees reflect the moving tide. Keep the lifted light off the eyes.
+	vec3 aqua = vec3(.15,.87,.94);
+	vec3 amber = vec3(1.,.57,.20);
+	vec3 silk_color = mix(amber,vec3(.35,.81,1.),qi_light.w);
+	float cuff = light_spot(UV-vec2(.539,.722),4.4);
+	float chest = light_spot(UV-vec2(.532,.507),6.);
+	float under_chin = light_spot(UV-vec2(.548,.31),16.);
+	float cloth = .23+.81*tex.g;
+	float reflected = .15*moon+.08*qi_charge+.12*pulse+.14*qi_light.x+.44*qi_light.y;
+	c += amber * cloth * reflected * (cuff+.54*chest+.28*under_chin)*smoothstep(.266,.31,UV.y);
+	c += (aqua*qi_light.x+silk_color*qi_light.z)*edge*(.10+.27*gold_thread);
+	// Preserve the finger and robe folds when the moon and the core overlap.
+	float bounce = mix(.12,.072,qi_light.w);
+	c += silk_color*qi_light.z*cloth*bounce*(1.-.55*cuff);
 	c+=vec3(.48,.62,1.)*spark*(pow(max(0.,.63-UV.y),1.32)+.28*tex.r);
 	if (layered) {
 		float alpha1=texture(TEXTURE,UV-vec2(.003,.002)).a;
@@ -81,6 +98,7 @@ void fragment(){
 		// The hair behind the nape occludes this section of the key light.
 		rim*=1.-.93*zone(UV.y,.16,.22,.37,.42)*zone(UV.x,.355,.41,.46,.495);
 		vec3 key=mix(vec3(1.,.746,.405),vec3(.58,.8,1.),moon);
+		c += (aqua*qi_light.x+silk_color*qi_light.z)*rim*.84;
 		c+=key*rim*upper*(.33+.66*dawn+.32*moon);
 		c+=key*upper*(1.-smoothstep(.31,.56,UV.x))*(.058+.08*dawn);
 	}

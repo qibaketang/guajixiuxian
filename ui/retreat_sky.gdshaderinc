@@ -1,6 +1,8 @@
 // A separate weather pass on the landscape only. Never grade the HUD.
 uniform bool retreat = false;
 uniform sampler2D vapor : filter_linear_mipmap, repeat_enable;
+uniform sampler2D terrace_plate : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec2 qi_sky = vec2(0.0); // exposure, eclipse of the distant orb
 uniform vec4 atmosphere = vec4(0.0); // moonlight, amber light, cloud cover, rain
 uniform float sky_time = 0.0;
 uniform float tempest = 0.0;
@@ -131,7 +133,7 @@ vec3 landscape_motion(vec3 paint,vec2 uv) {
 
 // The engraved stone is kept dry near the cushion. Only the two low areas by the
 // edges reflect the painted sky, with a broken waterline and wind-driven ripples.
-vec3 pine_stone(vec3 paint,vec2 p,float luma,sampler2D plate) {
+vec3 pine_stone(vec3 paint,vec2 p,float luma) {
 	float floor_mask=smoothstep(557.,602.,p.y);
 	float t=sky_time;
 	float amber=smoothstep(.075,.193,paint.r-paint.b);
@@ -159,7 +161,7 @@ vec3 pine_stone(vec3 paint,vec2 p,float luma,sampler2D plate) {
 		float puddle=smoothstep(.44,.53,level*.66+grain*.34);
 		float ripple=vapor_at(p*vec2(.0063,.037)+vec2(t*.021,-t*.127))-.5;
 		vec2 reflected=vec2(p.x+ripple*21.,546.-(p.y-548.)*1.77+ripple*52.);
-		vec3 hills=textureLod(plate,clamp(reflected/vec2(1600.,900.),vec2(.01),vec2(.98)),1.35).rgb;
+		vec3 hills=textureLod(terrace_plate,clamp(reflected/vec2(1600.,900.),vec2(.01),vec2(.98)),1.35).rgb;
 		float wet=rain*(.13+.87*puddle)*(1.-.76*gilded);
 		paint=mix(paint,hills*vec3(.92,.98,1.02),wet*(.43+.27*(1.-luma)));
 		paint+=vec3(.16,.225,.26)*wet*smoothstep(.12,.35,ripple);
@@ -188,7 +190,7 @@ vec3 pine_lamps(vec3 col,vec3 paint,vec2 p,float night) {
 // One lunar cycle in thirty game days. Fractional days wrap at dawn. Both
 // discs have a separate rising interval so the light never jumps at midnight.
 vec3 pine_orb(vec3 col,vec3 paint,vec2 p) {
-	float clear=(1.-atmosphere.z)*(1.-tempest);
+	float clear=(1.-atmosphere.z)*(1.-tempest)*(1.-qi_sky.y);
 	if(clear<.001 || p.x>815. || p.y>514.) return col;
 	float d=fract(pine_day);
 	float eve=fract(d+.5);
@@ -229,10 +231,10 @@ vec3 pine_orb(vec3 col,vec3 paint,vec2 p) {
 	return col;
 }
 
-vec3 pine_grade(vec3 paint,vec2 uv,sampler2D plate) {
+vec3 pine_grade(vec3 paint,vec2 uv) {
 	vec2 p=uv*vec2(1600.,900.);
 	float luma=dot(paint,vec3(.245,.63,.125));
-	if(p.y>557.) paint=pine_stone(paint,p,luma,plate);
+	if(p.y>557.) paint=pine_stone(paint,p,luma);
 	float gray=atmosphere.z;
 	float dusk=atmosphere.y;
 	float night=atmosphere.x*(1.-.94*dusk);
@@ -265,7 +267,7 @@ vec3 pine_grade(vec3 paint,vec2 uv,sampler2D plate) {
 	return pine_lamps(col,paint,p,night);
 }
 
-vec3 sky_light(vec3 paint, vec2 uv,sampler2D plate) {
+vec3 sky_light(vec3 paint, vec2 uv) {
 	if(uv.y<.799) paint=landscape_motion(paint,uv);
 	float night=atmosphere.x, dusk=atmosphere.y, gray=atmosphere.z;
 	vec2 axis=(uv-vec2(.5,.057))*vec2(1.77778,1.);
@@ -278,7 +280,7 @@ vec3 sky_light(vec3 paint, vec2 uv,sampler2D plate) {
 	bool terrace=location==0 && pine_day>=0.;
 	vec3 col;
 	if(terrace) {
-		col=pine_grade(paint,uv,plate);
+		col=pine_grade(paint,uv);
 		night*=1.-.94*dusk;
 		// Keep the stars and ordinary cloud cover off the pine and palace.
 		court=smoothstep(.28,.84,luma)*smoothstep(-.108,.199,paint.b-paint.r);
@@ -342,5 +344,10 @@ vec3 sky_light(vec3 paint, vec2 uv,sampler2D plate) {
 	}
 	col=mix(col,col*vec3(.38,.48,.66)+vec3(.024,.023,.052),tempest*(.4+.6*smoothstep(.16,.5,uv.y)));
 	col+=gleam*vec3(.27,.32,.39)*(.2+.8*pow(1.-min(1.,abs(axis.x)),2.));
+	// Hold detail behind the silk on pale clouds without grading the character or HUD.
+	if (qi_sky.x>0.) {
+		float zone=1.-smoothstep(.29,1.,length((uv-vec2(.502,.47))*vec2(1.97,1.65)));
+		col*=vec3(1.)-mix(vec3(.55,.413,.31),vec3(.31,.245,.19),night)*qi_sky.x*zone;
+	}
 	return clamp(col,vec3(0.),vec3(1.));
 }
