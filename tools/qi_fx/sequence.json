@@ -1,0 +1,74 @@
+{
+  "id": "cave_01_qi_union_v26",
+  "status": "preview",
+  "frameCount": 360,
+  "startFrame": 0,
+  "endFrame": 359,
+  "fps": 30,
+  "durationSeconds": 12,
+  "loop": false,
+  "size": [
+    1024,
+    640
+  ],
+  "colorSpace": "sRGB",
+  "alpha": "straight",
+  "blend": "normal source over",
+  "pivotPixels": [
+    522.5,
+    406.8
+  ],
+  "pivotOrigin": "top left",
+  "location": "cave_01",
+  "designFrame": {
+    "viewport": [
+      1600,
+      900
+    ],
+    "rect": [
+      160,
+      50,
+      1280,
+      800
+    ],
+    "scale": 1.25
+  },
+  "layers": [
+    {
+      "name": "back",
+      "path": "back/%04d.png",
+      "order": "behind character"
+    },
+    {
+      "name": "front",
+      "path": "front/%04d.png",
+      "order": "above character, below HUD"
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "label": "吐纳"
+    },
+    {
+      "frame": 90,
+      "label": "灵绸"
+    },
+    {
+      "frame": 165,
+      "label": "旋涡"
+    },
+    {
+      "frame": 217,
+      "label": "归一"
+    },
+    {
+      "frame": 252,
+      "label": "爆发"
+    },
+    {
+      "frame": 294,
+      "label": "法相"
+    }
+  ]
+}

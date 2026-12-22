@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{名称}} · {{稿号}} · 松风台</title>
+<style>
+:root {
+  color-scheme: dark;
+  --gold:#ecd4a0; --jade:#9be6d9; --muted:#98adb8; --line:#5777804f;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+  --chrome:166px;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0; background:radial-gradient(ellipse at 38% 4%,#142c35 0%,#09161f 55%,#060e16 100%);
+  color:#e0ecec; font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;
+  min-height:100vh; min-height:100dvh; display:grid; place-items:center;
+}
+main {
+  width:min(1280px,96vw,max(570px,calc((100vh - var(--chrome))*1.6)));
+  width:min(1280px,96vw,max(570px,calc((100dvh - var(--chrome))*1.6)));
+  margin:8px auto;
+}
+:fullscreen main {width:min(99vw,calc((100dvh - var(--chrome))*1.6))}
+header,.cluster,.bar,nav,button {display:flex;align-items:center}
+header {height:50px;justify-content:space-between}
+h1 {font:normal 24px/1 var(--serif);letter-spacing:.17em;color:var(--gold);margin:0}
+.title {gap:15px}
+#size {font:12px var(--mono);color:var(--muted);white-space:nowrap}
+button,input {padding:0;margin:0;border:0;color:inherit;background:transparent;font:inherit}
+button {cursor:pointer;color:var(--muted);justify-content:center;min-height:32px;transition:color .15s}
+button:hover {color:white}
+button:focus-visible,input:focus-visible {outline:1px solid var(--jade);outline-offset:3px}
+nav {gap:clamp(14px,2vw,28px)}
+nav button {position:relative;font-size:14px;letter-spacing:.05em}
+nav button[aria-pressed=true] {color:var(--jade)}
+nav button[aria-pressed=true]:after {
+  content:"";position:absolute;bottom:0;left:10%;width:80%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--jade) 24%,var(--jade) 76%,transparent)
+}
+.stage {position:relative;aspect-ratio:8/5;background:#091429;isolation:isolate;cursor:pointer}
+.stage video,.stage img,#layers {
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
+}
+.notice {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:14px;max-width:95%;width:max-content;padding:12px 22px;
+  background:#091622ec;color:#f2debb;text-align:center;overflow-wrap:anywhere;
+}
+.timeline {position:relative;padding:0 7px;margin-top:5px}
+.chapters {height:32px;position:relative}
+.chapters button {
+  position:absolute;left:var(--at);transform:translateX(-50%);
+  padding:0 5px;font:15px/1 var(--serif);letter-spacing:.09em;white-space:nowrap;
+}
+.chapters button:first-child {transform:translateX(-5px)}
+.chapters button[aria-current=true] {color:var(--gold)}
+.track {position:relative;height:20px;display:flex;align-items:center}
+.rail,.rail b {height:2px;background:#34505a;display:block}
+.rail {width:100%}
+.rail b {background:linear-gradient(90deg,#58a99f,var(--jade))}
+.track i {position:absolute;left:var(--at);width:2px;height:6px;background:#b6c9c8;transform:translateX(-50%)}
+#scrub {
+  width:calc(100% + 12px);height:24px;position:absolute;left:-6px;
+  cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:none;
+}
+#scrub::-webkit-slider-thumb {-webkit-appearance:none;background:#fae2b3;width:12px;height:12px;border:1px solid #574c35;transform:rotate(45deg);box-shadow:0 0 8px #e3bb7844}
+#scrub::-moz-range-thumb {background:#fae2b3;width:10px;height:10px;border:1px solid #574c35;border-radius:0;transform:rotate(45deg)}
+#scrub::-moz-range-track {background:transparent}
+.bar {justify-content:space-between;min-height:43px;gap:10px}
+.controls {gap:3px}
+.controls button,.expand {width:34px;height:34px}
+button svg {width:18px;height:18px;fill:currentColor}
+#play {width:38px;height:38px;color:var(--gold);background:#e9cd9011;border-radius:50%}
+#play:hover {background:#e9cd9022}
+.position {margin-left:10px;color:var(--muted);font:14px var(--mono);gap:6px;white-space:nowrap}
+#num {width:5ch;font:15px var(--mono);text-align:center;color:#e7f4f5;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+#num:focus {color:var(--jade)}
+.hint {font-size:12px;color:#92a5ad;letter-spacing:.07em;white-space:nowrap}
+.speeds {gap:4px}
+.speeds button {font:14px var(--mono);width:45px}
+.speeds button[aria-pressed=true] {color:var(--jade);background:#76cebb13;border-radius:3px}
+.divider {margin:0 7px 0 11px;width:1px;height:15px;background:var(--line)}
+.expand svg {fill:none;stroke:currentColor;stroke-width:1.7}
+@media(max-width:820px),(max-height:620px) {.hint {display:none}}
+@media(max-width:610px) {
+  :root {--chrome:192px}
+  main {width:min(94vw,max(320px,calc((100dvh - var(--chrome))*1.6)))}
+  header {height:76px;flex-direction:column;justify-content:center;gap:6px}
+  h1 {font-size:20px} nav {width:100%;justify-content:space-around;gap:4px}
+  nav button {font-size:13px}.chapters button {font-size:12px;letter-spacing:0}
+  .controls button {width:25px} #play {width:30px;height:30px;min-height:30px}
+  .speeds button {width:36px;font-size:12px}
+  .position {margin-left:3px;gap:2px;font-size:12px} #num {font-size:13px}
+  .divider {margin:0 3px} .expand {width:25px}
+}
+@media(max-height:490px) and (orientation:landscape) {
+  :root {--chrome:124px}
+  main {margin:2px auto;width:min(96vw,max(345px,calc((100dvh - var(--chrome))*1.6)))}
+  header {height:34px;flex-direction:row;justify-content:space-between} .hint,#size {display:none} h1 {font-size:18px}
+  nav {width:auto;gap:10px} nav button {font-size:12px}
+  .timeline {margin-top:0} .bar {min-height:36px} .chapters {height:27px}
+  .chapters button {font-size:13px;letter-spacing:0}
+}
+</style>
+</head>
+<body>
+<main aria-label="松风台小境界晋升逐帧审片">
+  <header>
+    <div class="title cluster"><h1>{{名称}}</h1><span id="size">1280 × 800</span></div>
+    <nav aria-label="预览图层">
+      <button data-mode="movie" aria-pressed="true">合成影片</button>
+      <button data-mode="both" aria-pressed="false">前后叠层</button>
+      <button data-mode="front" aria-pressed="false">前层</button>
+      <button data-mode="back" aria-pressed="false">后层</button>
+    </nav>
+  </header>
+  <div class="stage" title="点击播放或暂停">
+    <video muted playsinline loop preload="auto" aria-label="{{名称}}，合成影片"></video>
+    <div id="layers" hidden></div>
+    <div class="notice" role="status" hidden></div>
+  </div>
+  <div class="timeline">
+    <div class="chapters" role="group" aria-label="跳转至阶段首帧">
+      <button data-start="0">吐纳</button><button data-start="90">灵绸</button>
+      <button data-start="165">旋涡</button><button data-start="217">归一</button>
+      <button data-start="252">爆发</button><button data-start="294">法相</button>
+    </div>
+    <div class="track">
+      <div class="rail"><b style="width:0"></b></div>
+      <input id="scrub" type="range" min="0" max="359" step="1" value="0" aria-label="逐帧定位">
+    </div>
+  </div>
+  <div class="bar">
+    <div class="cluster controls">
+      <button id="prev" title="上一帧（←）" aria-label="上一帧">
+        <svg viewBox="0 0 24 24"><path d="M5 4h2v16H5zm14 0v16L8 12z"/></svg>
+      </button>
+      <button id="play" title="播放（空格）" aria-label="播放">
+        <svg viewBox="0 0 24 24"><path id="symbol" d="M6 3l15 9-15 9z"/></svg>
+      </button>
+      <button id="next" title="下一帧（→）" aria-label="下一帧">
+        <svg viewBox="0 0 24 24"><path d="M17 4h2v16h-2zM5 4v16l11-8z"/></svg>
+      </button>
+      <label class="position cluster" title="输入帧号，按回车定位">
+        <input id="num" type="text" inputmode="numeric" maxlength="4" value="0000" aria-label="输入帧号，从零开始">
+        <span>/ 0359</span>
+      </label>
+    </div>
+    <div class="hint">空格 播放与暂停　 ·　 ← → 逐帧</div>
+    <div class="cluster">
+      <div class="cluster speeds" role="group" aria-label="播放速度">
+        <button data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button data-rate="1" aria-pressed="true">1×</button>
+      </div>
+      <span class="divider"></span>
+      <button class="expand" title="全屏" aria-label="全屏">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const movie = $('video'), layers = $('#layers'), scrub = $('#scrub'), num = $('#num');
+const chapters = all('[data-start]'), modes = all('[data-mode]'), rates = all('[data-rate]');
+const FPS = 30, LAST = 359, cache = new Map();
+let frame = 0, mode = 'movie', speed = 1, playing = false;
+let revision = 0, animation = 0, callback = null, seekPending = false;
+const pad = f => String(f).padStart(4, '0');
+const percent = f => (f * 100 / LAST) + '%';
+const clamp = f => Math.max(0, Math.min(LAST, Math.floor(f)));
+
+function notice(text) {
+  $('.notice').textContent = text;
+  $('.notice').hidden = !text;
+}
+function positionAt(f) {
+  frame = clamp(f);
+  scrub.value = frame;
+  $('.rail b').style.width = percent(frame);
+  if (document.activeElement !== num) num.value = pad(frame);
+  let active = chapters[0];
+  for (const ch of chapters) if (+ch.dataset.start <= frame) active = ch;
+  for (const ch of chapters) ch.setAttribute('aria-current', String(ch === active));
+  scrub.setAttribute('aria-valuetext', active.textContent + '，第 ' + frame + ' 帧');
+}
+function setTransport(on) {
+  playing = on;
+  const label = playing ? '暂停' : '播放';
+  $('#symbol').setAttribute('d', playing ? 'M5 4h5v16H5zm9 0h5v16h-5z' : 'M6 3l15 9-15 9z');
+  $('#play').title = label + '（空格）';
+  $('#play').setAttribute('aria-label', label);
+}
+function halt() {
+  ++revision;
+  cancelAnimationFrame(animation);
+  if (callback !== null) movie.cancelVideoFrameCallback(callback);
+  callback = null;
+  movie.pause();
+  setTransport(false);
+}
+function seekMovie() {
+  seekPending = movie.readyState < 1;
+  // 取帧内时间，避开文件时间基在帧交界的舍入误差。
+  if (!seekPending) movie.currentTime = (frame + 0.33) / FPS;
+}
+
+// 仅保留当前帧和相邻几帧。使用本地图片直接叠放，无需服务器或访问像素。
+function imageAt(side, f) {
+  const src = '02_序列帧/' + side + '/' + pad(f) + '.png';
+  if (cache.has(src)) {
+    const result = cache.get(src);
+    cache.delete(src);
+    cache.set(src, result);
+    return result;
+  }
+  const result = new Promise(resolve => {
+    const im = new Image();
+    im.alt = '';
+    im.draggable = false;
+    im.onload = () => {
+      if (im.decode) im.decode().then(() => resolve(im), () => resolve(im.naturalWidth ? im : null));
+      else resolve(im);
+    };
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+  cache.set(src, result);
+  if (cache.size > 12) cache.delete(cache.keys().next().value);
+  return result;
+}
+async function showLayers(target, ticket) {
+  const order = mode === 'both' ? ['back', 'front'] : [mode];
+  const images = await Promise.all(order.map(side => imageAt(side, target)));
+  // 快速拖动或切换图层时，前一次解码不能覆盖最新画面。
+  if (ticket !== revision) return false;
+  const missing = images.indexOf(null);
+  if (missing !== -1) {
+    halt();
+    layers.replaceChildren();
+    cache.clear();
+    notice('请检查 02_序列帧/' + order[missing] + '/' + pad(target) + '.png');
+    return false;
+  }
+  notice('');
+  layers.replaceChildren(...images);
+  positionAt(target);
+  for (const offset of [1, 2, 3, -1]) {
+    const index = (target + offset + LAST + 1) % (LAST + 1);
+    for (const side of order) imageAt(side, index);
+  }
+  return true;
+}
+function jump(target) {
+  halt();
+  positionAt(target);
+  if (mode === 'movie') seekMovie();
+  else {
+    const ticket = revision;
+    animation = requestAnimationFrame(() => showLayers(frame, ticket));
+  }
+}
+function followMovie(ticket) {
+  if (ticket !== revision) return;
+  if (movie.requestVideoFrameCallback && movie.cancelVideoFrameCallback) {
+    callback = movie.requestVideoFrameCallback((now, meta) => {
+      if (ticket !== revision) return;
+      positionAt(meta.mediaTime * FPS + 0.001);
+      followMovie(ticket);
+    });
+  } else {
+    animation = requestAnimationFrame(() => {
+      if (ticket !== revision) return;
+      positionAt(movie.currentTime * FPS + 0.001);
+      followMovie(ticket);
+    });
+  }
+}
+async function runSequence(ticket) {
+  if (!await showLayers(frame, ticket)) return;
+  let due = performance.now() + 1000 / (FPS * speed);
+  async function tick(now) {
+    if (ticket !== revision) return;
+    if (now >= due - 0.8) {
+      // 素材解码慢时延长这一帧，确保逐张显示两层同一时刻的原图。
+      if (!await showLayers((frame + 1) % (LAST + 1), ticket)) return;
+      due = Math.max(performance.now(), due + 1000 / (FPS * speed));
+    }
+    animation = requestAnimationFrame(tick);
+  }
+  animation = requestAnimationFrame(tick);
+}
+function toggle() {
+  if (playing) {
+    halt();
+    if (mode === 'movie') seekMovie();
+    return;
+  }
+  notice('');
+  const ticket = ++revision;
+  setTransport(true);
+  if (mode !== 'movie') {
+    runSequence(ticket);
+    return;
+  }
+  movie.playbackRate = speed;
+  movie.play().then(() => followMovie(ticket)).catch(err => {
+    if (ticket !== revision) return;
+    halt();
+    if (err.name !== 'NotAllowedError') notice('请检查同目录的 {{名称}}.mp4 是否可播放');
+  });
+}
+
+for (const tab of modes) {
+  tab.onclick = () => {
+    if (mode === tab.dataset.mode) return;
+    mode = tab.dataset.mode;
+    for (const button of modes) button.setAttribute('aria-pressed', String(tab === button));
+    notice('');
+    movie.hidden = mode !== 'movie';
+    layers.hidden = mode === 'movie';
+    layers.replaceChildren();
+    $('#size').textContent = (mode === 'movie') ? '1280 × 800' : '1024 × 640';
+    jump(frame);
+    if (mode === 'movie' && movie.error) notice('请检查同目录的 {{名称}}.mp4 是否可播放');
+  };
+}
+for (const rate of rates) {
+  rate.onclick = () => {
+    speed = +rate.dataset.rate;
+    movie.playbackRate = speed;
+    for (const el of rates) el.setAttribute('aria-pressed', String(el === rate));
+  };
+}
+for (const ch of chapters) {
+  const f = +ch.dataset.start;
+  ch.style.setProperty('--at', percent(f));
+  ch.title = '第 ' + pad(f) + ' 帧';
+  ch.onclick = () => jump(f);
+  if (f) {
+    const mark = document.createElement('i');
+    mark.style.setProperty('--at', percent(f));
+    scrub.before(mark);
+  }
+}
+scrub.oninput = () => jump(Number(scrub.value));
+num.onfocus = () => { halt(); num.select(); };
+num.onblur = () => {
+  if (/^\d+$/.test(num.value)) jump(Number(num.value));
+  num.value = pad(frame);
+};
+num.onkeydown = e => {
+  if (e.key === 'Escape') num.value = pad(frame);
+  if (e.key === 'Escape' || e.key === 'Enter') num.blur();
+};
+$('#play').onclick = $('.stage').onclick = toggle;
+$('#prev').onclick = () => jump(frame - 1);
+$('#next').onclick = () => jump(frame + 1);
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target === num) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) toggle(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    jump(frame + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+
+const expand = $('.expand');
+if (!document.fullscreenEnabled) {
+  expand.hidden = true;
+  $('.divider').hidden = true;
+}
+expand.onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+};
+document.onfullscreenchange = () => {
+  const label = document.fullscreenElement ? '退出全屏' : '全屏';
+  expand.title = label;
+  expand.setAttribute('aria-label', label);
+};
+movie.onloadedmetadata = () => { if (seekPending && mode === 'movie') seekMovie(); };
+movie.onerror = () => {
+  if (mode === 'movie') { halt(); notice('请检查同目录的 {{名称}}.mp4 是否可播放'); }
+};
+positionAt(0);
+movie.src = '{{名称}}.mp4';
+toggle();
+</script>
+</body>
+</html>
