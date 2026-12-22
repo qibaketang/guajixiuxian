@@ -2,6 +2,17 @@
 
 [画面规范与六段分镜](../../docs/art/静修晋升特效制作规范.md)　·　[万流归一 v26](../../docs/art/reference/qi_union_v26/万流归一.mp4)　·　[制作卡](制作卡.md)
 
+## 已接入的轻量小境界与水光
+
+0.35.4 的小境界使用[灵气初盈源码](studies/gentle_v29/03_制作记录/craft)独立生成 60 帧。新建空目录，复制该稿的 `03_制作记录` 和 `02_序列帧`，将[基准原画](../../docs/art/reference/qi_union_v26/01_原画)中的 silk.png、heart.png、pulse.png 放入 `01_原画`。用 .NET 9 编译 Q.csproj，在新目录执行 `Q.exe 草稿绝对路径`。水光母版使用[水光原稿和制作方法](studies/README.md)。以下步骤在主工程目录执行，输入分别是这两个母版的根目录。打包会更新对应的运行资源。
+
+```powershell
+& $godot --headless --path . --script res://tools/qi_fx/pack.gd -- gentle $gentleDraft
+& $godot --headless --path . --script res://tools/qi_fx/pack.gd -- tide $tideDraft
+```
+
+使用 Godot 4.6.3 编辑器程序。打包器检查每张源图和裁边范围。水光从 0096 帧起隔帧取样，最后为 0358 帧，保留原图分辨率。导出验证和演出时序见[实机记录](../../docs/art/静修与雷劫-v29.md)。下文是完整的 12 秒审片流程，短版使用上面的独立参数。
+
 ## 新建一式
 
 在含有 `project.godot` 的目录运行。建稿和验帧只用 Python 3 标准库。下面以「沧海生月」第 27 稿演示命名，实际制作时换成新名称、英文标识、稿号。

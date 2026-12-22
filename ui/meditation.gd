@@ -132,7 +132,10 @@ func _light():
 	fx.set_shader_parameter("jade",Vector3(jade.r,jade.g,jade.b))
 	qi.update(self,palm,moving)
 	mat.set_shader_parameter("qi_sky",qi.sky_shade())
-	adept.material.set_shader_parameter("qi_light",Vector4(qi.gather,qi.flash,qi.radiance,1. if qi.kind==qi.Form.MOON else 0.))
+	var tide: bool = qi.kind==qi.Form.TIDE
+	var strength := 1. if tide else .3
+	adept.material.set_shader_parameter("qi_light",Vector4(qi.gather*strength,qi.flash*strength,qi.radiance*strength,1. if tide else 0.))
+	fx.set_shader_parameter("tide",.4*qi.gather+.7*qi.flash+qi.radiance if tide else 0.)
 	adept.material.set_shader_parameter("qi_charge",energy if moving else 0.)
 	mat.set_shader_parameter("atmosphere",Vector4(night,warmth,clouds,rain))
 	mat.set_shader_parameter("location",tile+1)
@@ -264,10 +267,10 @@ func incense(i):
 		colors.append(Color(.94,.98,1.,(.14 if i==0 else .31)*(1.-u*u)*(1.-u*.56)))
 	draw_polyline_colors(path,colors,[7.4,2.8,1.35][i],true)
 
-func promote(step: int):
+func promote(_step: int):
 	if not in_ritual and SettingsManager.interface_motion and is_visible_in_tree():
 		awakening=-10.
-		qi.begin(step,time)
+		qi.begin(false,time)
 
 func awaken():
 	if SettingsManager.interface_motion and qi.kind==qi.Form.NONE:

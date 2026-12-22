@@ -31,7 +31,11 @@ func advance_fx(seconds: float):
 
 func idle(reason: String):
 	advance_fx(0.)
-	check(m.qi.kind==0 and m.qi.flash==0. and m.qi.reveal<0.,reason)
+	var q=m.qi
+	check(q.kind==q.Form.NONE and q.flash==0. and q.reveal<0. and q.sky_shade()==Vector2.ZERO,reason)
+	var frames=q.frames
+	check(frames.index==-1 and not frames.front.is_visible_in_tree() and not frames.back.is_visible_in_tree(),
+			reason+" (both planes clear)")
 
 func near_limit(layer: int):
 	g.cultivation=0.
@@ -42,25 +46,34 @@ func near_limit(layer: int):
 	g.recalculate_stats()
 	game.refresh()
 
-func promotion(layer: int,kind: int):
+func promotion(layer: int):
 	near_limit(layer)
 	var income=sim.sitting_rate
 	var total=g.total_cultivation()
 	tick()
 	check(g.realm==1 and g.sub_level==layer+1,"automatic minor promotion")
 	check(is_equal_approx(g.cultivation,income*.5),"overflow carried immediately")
-	advance_fx(.85)
-	check(m.qi.kind==kind and m.qi.gather>0. and m.qi.reveal<=0.,"gather before reveal")
-	advance_fx(.80)
-	check(m.qi.flash>0.,"palm flash during release")
-	advance_fx(1.1)
-	check(m.qi.kind==kind and m.qi.reveal>0.,"expected moon or lotus")
-	# A generic notification during the reveal cannot replace or restart it.
+	var q=m.qi
+	var start=m.time
+	advance_fx(.45)
+	check(q.kind==q.Form.GENTLE and q.gather>0. and q.reveal<=0.,"small promotion gathers on every layer")
+	var frames=q.frames
+	check(frames.front.is_visible_in_tree() and frames.back.is_visible_in_tree(),"both planes visible")
+	check(frames.front.texture!=null and frames.front.texture==frames.back.texture,"one shared frame texture")
+	check(frames.front.region_enabled and frames.back.region_enabled and
+			not frames.front.region_rect.intersects(frames.back.region_rect),"separate front and back frame regions")
+	advance_fx(.36)
+	check(q.flash>.9 and frames.index==24,"single palm pulse at frame 24")
+	advance_fx(.27)
+	check(q.kind==q.Form.GENTLE and q.reveal>0. and q.radiance>.95,"soft release on both odd and even layers")
+	# A generic notification during the release cannot replace or restart it.
 	m.awaken()
 	advance_fx(.25)
-	check(m.qi.kind==kind and m.qi.reveal>0.,"notification preserves reveal")
-	advance_fx(2.2)
-	idle("promotion expired after 5.1 s")
+	check(q.kind==q.Form.GENTLE and q.reveal>0. and frames.index>38,"notification preserves release")
+	advance_fx(start+1.99-m.time)
+	check(frames.index==59,"last frame before cutoff")
+	advance_fx(.02)
+	idle("promotion expired after 2 s")
 	check(is_equal_approx(g.total_cultivation(),total+income),"visual clock does not advance cultivation")
 
 func run():
@@ -87,22 +100,22 @@ func run():
 	sim.r.still_seconds=sim.still_thresholds[0]-1
 	tick()
 	check(sim.discoveries.has("still") and g.sub_level==1,"ordinary stillness discovery")
-	advance_fx(2.6)
+	advance_fx(.4)
 	idle("discovery does not play a promotion")
 	sim.r.still_seconds=sim.still_thresholds[1]-1
-	promotion(1,1)
+	promotion(1)
 	check(sim.discoveries.has("still"),"discovery and promotion on one tick")
-	promotion(2,2)
+	promotion(2)
 
 	near_limit(3)
 	tick()
-	advance_fx(2.3)
+	advance_fx(1.15)
 	check(m.qi.kind!=0,"promotion active before leaving retreat")
 	game.enter("realm_forest",false)
 	check(not m.is_visible_in_tree(),"battle hides retreat")
 	game.enter("",false)
 	check(m.is_visible_in_tree(),"return to retreat")
-	idle("no stale reveal after changing scenes")
+	idle("no stale release after changing scenes")
 
 	near_limit(4)
 	tick()
@@ -115,12 +128,12 @@ func run():
 	check(g.sub_level==6,"motion off does not block progression")
 	idle("no promotion while motion is off")
 	settings.interface_motion=true
-	advance_fx(2.4)
+	advance_fx(.4)
 	idle("motion on does not replay a skipped promotion")
 
 	m.in_ritual=true
 	m.promote(1)
-	advance_fx(2.6)
+	advance_fx(.4)
 	idle("trial lighting is separate from minor promotions")
 	m.in_ritual=false
 
@@ -131,7 +144,7 @@ func run():
 	g.storm_charge=g.Storm.capacity(g)-sim.sitting_rate*.5
 	tick()
 	check(g.Storm.status(g).odds==1000,"full trial charge")
-	advance_fx(2.6)
+	advance_fx(.4)
 	idle("full trial charge is not a minor promotion")
 
 	game.queue_free()

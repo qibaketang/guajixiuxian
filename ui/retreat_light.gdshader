@@ -6,6 +6,7 @@ uniform float clock_s;
 uniform float breath;
 uniform float charge;
 uniform float bloom;
+uniform float tide;
 uniform float rank_glow;
 uniform float field;
 uniform bool engraved=false;
@@ -111,6 +112,12 @@ void fragment(){
 			paint+=mix(GOLD,IVORY,.4)*seal;
 			alpha+=seal;
 		}
+	}
+	if(tide>.001) {
+		float ripple=sin(.055*p.x+.016*p.y+t*3.)*sin(.06*p.y-.025*p.x-t*4.);
+		float shore=ink(p.x,379.)*ink(p.y+23.,97.)*(.18+.064*ripple)*tide;
+		paint+=vec3(.21,.86,1.)*shore;
+		alpha+=shore;
 	}
 	COLOR=vec4(paint/max(.001,alpha),clamp(alpha*dim,0.,1.));
 }

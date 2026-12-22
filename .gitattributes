@@ -4,6 +4,7 @@
 *.godot text eol=lf
 *.bat text eol=crlf
 *.png binary
+*.qifx binary
 *.ogg binary
 *.wav binary
 *.ttf binary

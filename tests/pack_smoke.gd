@@ -8,13 +8,23 @@ func run():
 	if not OS.get_environment("APPDATA").ends_with("ReleaseTour"):
 		quit(2)
 		return
-	assert(ProjectSettings.get_setting("application/config/version")=="0.35.3")
+	assert(ProjectSettings.get_setting("application/config/version")=="0.35.4")
 	var main=load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
 	main.set_process(false)
 	var visit=load("res://ui/visit_scroll.gd")
 	main.start(0,true)
+	var sequence=main.meditation.qi.frames
+	for tide in [false,true]:
+		var opened=sequence.open(tide)
+		assert(opened)
+		var count=sequence.TIDE_COUNT if tide else sequence.GENTLE_COUNT
+		for frame in count:
+			var decoded=sequence.sample(float(frame)/sequence.FPS,main.meditation.palm,1.)
+			assert(decoded and sequence.index==frame)
+		sequence.clear()
+		print("PACK PASS sequence ",count)
 	main.g.talent_id="talent_fuyuan_yellow"
 	main.sim.refresh()
 	main.sim.advance(60)

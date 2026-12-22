@@ -46,8 +46,7 @@ func sample(art,i):
 	art.set_sky(CLOCK)
 	art.qi._back.hide()
 	art.qi._front.hide()
-	art.qi._moon.hide()
-	art.qi._lotus.hide()
+	art.qi.frames.clear()
 
 func render():
 	if DisplayServer.get_name()=="headless" or not OS.get_environment("APPDATA").ends_with("StageReview") or not DirAccess.dir_exists_absolute(folder):

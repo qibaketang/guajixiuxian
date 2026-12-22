@@ -12,7 +12,7 @@ uniform float bloom=0.;
 uniform bool layered=false;
 uniform float dawn=0.;
 uniform float moon=0.;
-// Inhale, palm flash, apparition and lunar tint share the retreat's clock.
+// Gather, palm flash, release and water tint follow the sequence clock.
 uniform vec4 qi_light = vec4(0.);
 uniform float qi_charge = 0.;
 
@@ -84,9 +84,9 @@ void fragment(){
 	float under_chin = light_spot(UV-vec2(.548,.31),16.);
 	float cloth = .23+.81*tex.g;
 	float reflected = .15*moon+.08*qi_charge+.12*pulse+.14*qi_light.x+.44*qi_light.y;
-	c += amber * cloth * reflected * (cuff+.54*chest+.28*under_chin)*smoothstep(.266,.31,UV.y);
+	c += silk_color * cloth * reflected * (cuff+.54*chest+.28*under_chin)*smoothstep(.266,.31,UV.y);
 	c += (aqua*qi_light.x+silk_color*qi_light.z)*edge*(.10+.27*gold_thread);
-	// Preserve the finger and robe folds when the moon and the core overlap.
+	// Keep fabric detail when the wave crosses the hands.
 	float bounce = mix(.12,.072,qi_light.w);
 	c += silk_color*qi_light.z*cloth*bounce*(1.-.55*cuff);
 	c+=vec3(.48,.62,1.)*spark*(pow(max(0.,.63-UV.y),1.32)+.28*tex.r);

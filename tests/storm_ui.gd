@@ -21,9 +21,36 @@ func run():
 	await hit(find_button("引动雷劫",view.storm))
 	assert(view.storm.phase=="casting" and g.realm==3)
 	await hit(view.storm.skip)
-	assert(view.storm.phase=="result")
+	assert(view.storm.phase=="result" and not view.storm.tide_started)
+	assert(view.storm.field.qi.frames.index==-1)
 	key(KEY_ESCAPE)
 	await frames(4)
+	# Fast-forward an isolated trial to the post-strike sequence. Skip or
+	# disable motion during the surge and ensure neither path rerolls the gate.
+	for disable in [false,true]:
+		view.leave()
+		await frames(4)
+		load("res://ui/visit_scroll.gd").begin(view,5)
+		await frames(5)
+		view.open_storm()
+		var preview=view.storm
+		preview.confirm()
+		for i in preview.result.bolts:
+			preview._process(preview.duration/preview.result.bolts+.1)
+		assert(preview.tide_started and preview.strike==preview.result.bolts)
+		await frames(7)
+		assert(preview.field.qi.kind==preview.field.qi.Form.TIDE)
+		if disable:
+			prefs.interface_motion=false
+			await frames(3)
+		else:
+			await hit(preview.skip)
+		assert(preview.phase=="result" and preview.field.qi.frames.index==-1 and g.realm==3)
+		prefs.interface_motion=true
+		await frames(3)
+		assert(preview.field.qi.kind==preview.field.qi.Form.NONE)
+		key(KEY_ESCAPE)
+		await frames(4)
 	view.leave()
 	await frames(5)
 	await hit(find_button("试游天南"))
@@ -82,6 +109,7 @@ func run():
 	rite.result=loss
 	rite.play_result()
 	while rite.phase=="casting": await process_frame
+	assert(not rite.tide_started and rite.field.qi.frames.index==-1)
 	await shot("渡劫失败")
 	await hit(find_button("继续修行",rite))
 	await frames(3)
@@ -109,7 +137,7 @@ func run():
 	while rite.strike<3: await process_frame
 	await frames(2)
 	await snap("金丹雷劫")
-	while rite.phase=="casting": await process_frame
+	await check_tide(rite)
 	await shot("渡劫成功")
 	await hit(find_button("继续修行",view.storm))
 	await frames(3)
@@ -126,6 +154,7 @@ func run():
 	prefs.interface_motion=false
 	await hit(find_button("引动雷劫",view.storm))
 	assert(view.storm.phase=="result" and g.realm==4 and sim.current()=="realm_forest")
+	assert(not view.storm.tide_started and view.storm.field.qi.frames.index==-1)
 	key(KEY_ESCAPE)
 	await frames(4)
 	assert(not is_instance_valid(view.storm) and not view.storm_button.visible)
@@ -156,7 +185,7 @@ func run():
 	view.previous_tick=Time.get_ticks_msec()
 	view.set_process(true)
 	rite=view.storm
-	while rite.phase=="casting": await process_frame
+	await check_tide(rite)
 	assert(rite.strike==9 and g.realm==9 and sim.r.seconds-t<=1)
 	await shot("九重天劫-结果")
 	key(KEY_ESCAPE)
@@ -169,6 +198,24 @@ func run():
 	await root.get_node("AudioManager").drain()
 	print("STORM UI PASS | weather, 3 standard resolutions, trial, cancel, skip, result persisted, battle, reduced motion")
 	quit()
+
+func check_tide(rite):
+	var count=0
+	var prev=-1
+	var q=rite.field.qi
+	while rite.phase=="casting":
+		if q.kind==q.Form.TIDE:
+			assert(rite.result.won and rite.strike==rite.result.bolts and rite.timer>=rite.duration)
+			assert(q.frames.index>=prev and q.frames.index<q.Frames.TIDE_COUNT)
+			assert(q.frames.front.texture!=null and q.frames.front.texture==q.frames.back.texture)
+			if prev<92 and q.frames.index>=92:
+				await snap("渡劫灵潮-"+str(rite.strike))
+			prev=q.frames.index
+			count+=1
+		await process_frame
+	assert(count>0 and prev>=120 and rite.phase=="result")
+	assert(q.frames.index==-1 and q.frames.front.texture==null and q.frames.back.texture==null)
+	print("TIDE PASS | ",rite.strike," strikes, ",count," updates, last frame ",prev)
 
 func cycles():
 	var scene=view.meditation

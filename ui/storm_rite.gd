@@ -29,6 +29,8 @@ var impact
 var lines=[]
 var duration=0.
 var spacing=0.
+var tide_started=false
+var sounded=false
 
 func setup(view,bg):
 	v=view
@@ -140,8 +142,20 @@ func _process(delta):
 			update_gate()
 		return
 	if phase!="casting": return
+	if not SettingsManager.interface_motion:
+		finish()
+		return
 	timer+=delta
 	since+=delta
+	if tide_started:
+		var elapsed=timer-duration
+		if elapsed>=field.qi.TIDE_FLASH and not sounded:
+			sounded=true
+			AudioManager.play_sfx("breakthrough")
+			caption.text="晋入"+result.after
+		if elapsed>=field.qi.TIDE_DURATION or field.qi.kind!=field.qi.Form.TIDE:
+			finish()
+		return
 	if strike<result.bolts and timer>=(3.4 if result.bolts==1 else 1.85)+strike*spacing:
 		strike+=1
 		since=0.
@@ -153,7 +167,19 @@ func _process(delta):
 	field.tempest=smoothstep(0.,1.6,timer)*(1.-smoothstep(.1,1.6,final)*(.96 if result.won else .51))
 	field.gleam=.56*exp(-since*6.)+.045*field.tempest
 	flash.queue_redraw()
-	if timer>=duration: finish()
+	if timer>=duration and strike==result.bolts:
+		# Settlement was saved before the first strike. Only an uninterrupted
+		# victory can enter this sequence. Skip always goes straight to finish().
+		if result.won and field.qi.begin(true,field.time):
+			tide_started=true
+			timer=duration
+			flash.hide()
+			field.tempest=0.
+			field.gleam=0.
+			field.sync(v.sim)
+			caption.text="劫云已散    ·    灵潮汇聚"
+		else:
+			finish()
 
 # The forked discharge keeps a continuous path across frames. Deflection decreases
 # at each subdivision so the trunk reads clearly against moving clouds.
@@ -236,9 +262,10 @@ func finish():
 	skip.queue_free()
 	field.tempest=0. if result.won else .43
 	field.gleam=0.
+	field.qi.cancel()
 	field.sync(v.sim)
-	if result.won: field.awaken()
-	AudioManager.play_sfx("breakthrough" if result.won else "lose")
+	if not sounded:
+		AudioManager.play_sfx("breakthrough" if result.won else "lose")
 	var banner=v.glaze(326,572,948,302,true,self)
 	banner.scenery=false
 	var tint=Style.GOLD if result.won else Style.PEACH
